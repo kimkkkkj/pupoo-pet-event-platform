@@ -6,6 +6,7 @@ import { eventApi } from "../../../app/http/eventApi";
 import { toPublicAssetUrl } from "../../../shared/utils/publicAssetUrl";
 import PageHeader from "../components/PageHeader";
 import { CalendarDays, Check, ChevronLeft, Info, Lock, MapPin } from "lucide-react";
+import { withBase } from "../../../shared/config/basePath";
 
 
 // 카카오페이 말풍선 마크
@@ -281,7 +282,7 @@ export default function Checkout() {
             {error && (
               <div className="ck-error">
                 {error}
-                {error.includes("결제 내역") && <a href="/registration/paymenthistory">결제 내역 확인 &rarr;</a>}
+                {error.includes("결제 내역") && <a href={withBase("/registration/paymenthistory")}>결제 내역 확인 &rarr;</a>}
               </div>
             )}
 

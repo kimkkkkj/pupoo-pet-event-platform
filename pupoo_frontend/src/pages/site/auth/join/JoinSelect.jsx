@@ -5,6 +5,7 @@ import { NaverBrandMark } from "../../../../shared/ui/NaverBrandMark";
 import { resolveGoogleRedirectUri } from "../googleRedirectUri";
 import { Mail, PartyPopper, PawPrint, Trophy } from "lucide-react";
 import AuthSplitLayout, { AUTH_IMAGES } from "../AuthSplitLayout";
+import { appOrigin, withBase } from "../../../../shared/config/basePath";
 
 const KakaoIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -109,9 +110,9 @@ export default function JoinSelect() {
   const KAKAO_REST_KEY = import.meta.env.VITE_KAKAO_REST_KEY;
   const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   const NAVER_CLIENT_ID = import.meta.env.VITE_NAVER_CLIENT_ID;
-  const kakaoRedirectUri = `${window.location.origin}/auth/kakao/callback`;
+  const kakaoRedirectUri = `${appOrigin()}/auth/kakao/callback`;
   const googleRedirectUri = resolveGoogleRedirectUri();
-  const naverRedirectUri = `${window.location.origin}/naver/callback`;
+  const naverRedirectUri = `${appOrigin()}/naver/callback`;
 
   const handleKakaoContinue = () => {
     tokenStore.clear();
@@ -243,7 +244,7 @@ export default function JoinSelect() {
         <div className="as-foot">
           이미 계정이 있으신가요?
           <a
-            href="/auth/login"
+            href={withBase("/auth/login")}
             onClick={(e) => {
               e.preventDefault();
               navigate("/auth/login");

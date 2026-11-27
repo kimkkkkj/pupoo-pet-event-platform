@@ -14,6 +14,7 @@ import {
 import ds from "../shared/designTokens";
 import { axiosInstance } from "../../../app/http/axiosInstance";
 import { EmptyState } from "../shared/adminUi";
+import { withBase } from "../../../shared/config/basePath";
 
 const PAGE_SIZE = 20;
 
@@ -265,7 +266,7 @@ export default function RefundManage() {
 
   const openEvent = useCallback((eventId) => {
     if (!eventId) return;
-    window.open(`/program/all/${eventId}`, "_blank", "noopener,noreferrer");
+    window.open(withBase(`/program/all/${eventId}`), "_blank", "noopener,noreferrer");
   }, []);
 
   const handleAction = useCallback(

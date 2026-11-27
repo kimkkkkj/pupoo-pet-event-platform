@@ -25,6 +25,7 @@ import ds from "../shared/designTokens";
 import { countAdminStatuses, resolveAdminStatus } from "../shared/adminStatus";
 import { axiosInstance } from "../../../app/http/axiosInstance";
 import { getToken, clearToken } from "../../../api/noticeApi";
+import { withBase } from "../../../shared/config/basePath";
 const HomeDashboard = lazy(() => import("./HomeDashboard"));
 const TodayDashboard = lazy(() => import("./TodayDashboard"));
 const AdminChatBot = lazy(() => import("./AdminChatBot"));
@@ -521,7 +522,7 @@ export default function Dashboard() {
 
   const logout = () => {
     clearToken();
-    window.location.href = "/admin/login";
+    window.location.href = withBase("/admin/login");
   };
   const contentPadX = isHandset ? 14 : isTablet ? 22 : 32;
 
@@ -582,7 +583,7 @@ export default function Dashboard() {
             title="관리자 홈으로"
             style={{ display: "flex", alignItems: "center", padding: 0, border: "none", background: "none", cursor: "pointer" }}
           >
-            <img src="/logo_white7.png" alt="pupoo" style={{ height: 24, objectFit: "contain" }} />
+            <img src={withBase("/logo_white7.png")} alt="pupoo" style={{ height: 24, objectFit: "contain" }} />
           </button>
           <span
             style={{

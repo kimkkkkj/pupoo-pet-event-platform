@@ -8,6 +8,7 @@ import {
   clearAllSocialJoinState,
   setSocialJoinState,
 } from "./socialJoinStorage";
+import { appOrigin } from "../../../shared/config/basePath";
 
 const NAVER_CODE_GUARD_KEY = "naver_oauth_code_guard";
 const NAVER_STATE_KEY = "naver_oauth_state";
@@ -53,7 +54,7 @@ export default function NaverCallback() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
-  const redirectUri = `${window.location.origin}${location.pathname}`;
+  const redirectUri = `${appOrigin()}${location.pathname}`;
 
   const resolvePostLoginRedirect = () => {
     const target = sessionStorage.getItem("post_login_redirect") || "/";

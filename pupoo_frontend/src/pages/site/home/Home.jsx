@@ -11,6 +11,7 @@ import {
   createImageFallbackHandler,
   resolveImageUrl,
 } from "../../../shared/utils/publicAssetUrl";
+import { BASE_PATH } from "../../../shared/config/basePath";
 
 /* 행사 카드에 순환 적용할 대체 이미지를 준비한다. */
 const DOG_IMGS = [
@@ -26,7 +27,8 @@ const DOG_IMGS = [
 const dogImg = (id) => DOG_IMGS[Math.abs(Number(id) || 0) % DOG_IMGS.length];
 
 /* 히어로 배경 영상: VITE_MEDIA_BASE_URL(S3) + 경로. 배열 순서대로 재생한다. */
-const MEDIA_BASE_URL = getConfiguredBaseUrl(import.meta.env.VITE_MEDIA_BASE_URL);
+// 미디어 주소가 없으면 public/video 를 앱 경로(BASE_PATH) 기준으로 쓴다.
+const MEDIA_BASE_URL = getConfiguredBaseUrl(import.meta.env.VITE_MEDIA_BASE_URL) || BASE_PATH;
 const HOME_HERO_VIDEOS = [
   { src: buildAssetUrl(MEDIA_BASE_URL, "/video/video1.mp4") },
   { src: buildAssetUrl(MEDIA_BASE_URL, "/video/video2.mp4") },

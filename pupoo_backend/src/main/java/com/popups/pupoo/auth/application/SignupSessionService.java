@@ -74,6 +74,7 @@ public class SignupSessionService {
     private final String emailProvider;
     private final boolean refreshCookieSecure;
     private final int refreshCookieMaxAgeSeconds;
+    private final String refreshCookiePath;
 
     public SignupSessionService(
             SignupSessionRepository signupSessionRepository,
@@ -97,7 +98,8 @@ public class SignupSessionService {
             @Value("${auth.sms.provider:dev}") String smsProvider,
             @Value("${auth.email.provider:dev}") String emailProvider,
             @Value("${auth.refresh.cookie.secure:true}") boolean refreshCookieSecure,
-            @Value("${auth.refresh.cookie.max-age-seconds:1209600}") int refreshCookieMaxAgeSeconds
+            @Value("${auth.refresh.cookie.max-age-seconds:1209600}") int refreshCookieMaxAgeSeconds,
+            @Value("${auth.refresh.cookie.path:/api/auth}") String refreshCookiePath
     ) {
         this.signupSessionRepository = signupSessionRepository;
         this.userService = userService;
@@ -121,6 +123,7 @@ public class SignupSessionService {
         this.emailProvider = emailProvider;
         this.refreshCookieSecure = refreshCookieSecure;
         this.refreshCookieMaxAgeSeconds = refreshCookieMaxAgeSeconds;
+        this.refreshCookiePath = refreshCookiePath;
     }
 
     /**
@@ -496,7 +499,7 @@ public class SignupSessionService {
         ResponseCookie cookie = ResponseCookie.from(REFRESH_COOKIE_NAME, token)
                 .httpOnly(true)
                 .secure(RefreshCookieRequestSupport.shouldUseSecureAttribute(refreshCookieSecure))
-                .path("/api/auth")
+                .path(refreshCookiePath)
                 .sameSite("Lax")
                 .maxAge(refreshCookieMaxAgeSeconds)
                 .build();

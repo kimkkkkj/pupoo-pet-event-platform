@@ -181,3 +181,7 @@ pupoo_frontend/.claude/
 db/pupoo_seed_v6.6_FULL_backup.sql
 db/pupoo_seed_v6.6_practical_image_urls_rewritten.sql
 db/pupoo_ai_seed_v6.6_practical_generated.sql
+
+# 단일 서버 배포 비밀값 (deploy/*.env.example 만 커밋)
+deploy/backend.env
+deploy/ai.env

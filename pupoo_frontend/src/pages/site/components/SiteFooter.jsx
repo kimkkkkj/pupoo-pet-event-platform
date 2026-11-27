@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { withBase } from "../../../shared/config/basePath";
 
 const NAV_LINKS = [
   { label: "개인정보처리방침", to: "/policy/privacypolicy" },
@@ -55,7 +56,7 @@ const Footer = () => (
           borderBottom: "1px solid #2e2e2e",
         }}>
           <Link to="/" style={{ flexShrink: 0 }}>
-            <img src="/bottom_logo.png" alt="Pupoo" style={{ height: 24, width: "auto", display: "block", opacity: 0.8 }} />
+            <img src={withBase("/bottom_logo.png")} alt="Pupoo" style={{ height: 24, width: "auto", display: "block", opacity: 0.8 }} />
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             {SNS.map((s) =>
@@ -132,7 +133,7 @@ const Footer = () => (
           {/* 로고 */}
           <Link to="/" className="flex-shrink-0">
             <img
-              src="/bottom_logo.png"
+              src={withBase("/bottom_logo.png")}
               alt="Pupoo"
               style={{ height: 28, width: "auto", display: "block", opacity: 0.8 }}
             />

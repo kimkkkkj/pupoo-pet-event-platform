@@ -7,6 +7,7 @@ import {
   clearAllSocialJoinState,
   setSocialJoinState,
 } from "./socialJoinStorage";
+import { appOrigin } from "../../../shared/config/basePath";
 
 const KAKAO_CODE_GUARD_KEY = "kakao_oauth_code_guard";
 
@@ -51,7 +52,7 @@ export default function KakaoCallback() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
-  const redirectUri = `${window.location.origin}/auth/kakao/callback`;
+  const redirectUri = `${appOrigin()}/auth/kakao/callback`;
 
   const resolvePostLoginRedirect = () => {
     const target = sessionStorage.getItem("post_login_redirect") || "/";
