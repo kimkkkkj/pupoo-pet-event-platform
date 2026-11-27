@@ -34,9 +34,10 @@ const PROVIDERS = {
 };
 
 const css = `
-  .sj { min-height: 100vh; background: #fff; color: #111827;
+  /* 헤더 아래 남은 화면의 세로 가운데에 놓아 위아래 여백을 맞춘다 */
+  .sj { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: #fff; color: #111827;
         font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, sans-serif;
-        padding: calc(var(--pupoo-site-header-offset, 92px) + 56px) 20px 80px; }
+        padding: calc(var(--pupoo-site-header-offset, 92px) + 48px) 20px 48px; }
   .sj *, .sj *::before, .sj *::after { box-sizing: border-box; font-family: inherit; }
   .sj-box { width: 100%; max-width: 400px; margin: 0 auto; }
   .sj-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
@@ -63,7 +64,7 @@ const css = `
   .sj-sub:disabled { opacity: .5; cursor: default; }
   .sj-loading { padding: 80px 0; text-align: center; font-size: 15px; color: #6b7280; }
   @media (max-width: 640px) {
-    .sj { padding-top: calc(var(--pupoo-site-header-offset, 72px) + 32px); }
+    .sj { justify-content: flex-start; padding: calc(var(--pupoo-site-header-offset, 72px) + 32px) 20px 40px; }
     .sj-title { font-size: 23px; margin-bottom: 28px; }
   }
 `;
