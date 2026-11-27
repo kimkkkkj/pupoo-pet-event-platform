@@ -21,170 +21,133 @@ import {
 } from "lucide-react";
 
 const styles = `
-  .mp { --ink: #1c1917; --sub: #57534e; --mute: #a8a29e; --line: #e7e5e0; --soft: #f5f5f3; --accent: #5E8F2A; --accent-soft: #f1f6ea;
-        background: #f7f7f5; min-height: 100vh; color: var(--ink);
+  .mp { --ink: #1c1917; --sub: #57534e; --mute: #a8a29e; --line: #e7e5e0; --soft: #f5f5f3; --accent: #5E8F2A; --accent-ink: #4a7420; --accent-soft: #f1f6ea; --warn: #b91c1c;
+        background: #fff; min-height: 100vh; color: var(--ink);
         font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif; }
   .mp * { box-sizing: border-box; }
-  .mp-wrap { width: min(1400px, calc(100% - 40px)); margin: 0 auto; padding: calc(var(--pupoo-site-header-offset, 92px) + 36px) 0 96px; }
+  .mp-wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: calc(var(--pupoo-site-header-offset, 92px) + 44px) 0 110px;
+             display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 56px; align-items: start; }
 
-  /* 프로필 */
-  .mp-profile { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 30px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
-  .mp-me { display: flex; align-items: center; gap: 20px; min-width: 0; }
-  .mp-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; flex-shrink: 0; }
-  .mp-hello { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: var(--mute); }
-  .mp-name { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; }
-  .mp-meta { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; color: var(--sub); }
-  .mp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .mp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; white-space: nowrap; }
+  /* 왼쪽 메뉴 */
+  .mp-side { position: sticky; top: calc(var(--pupoo-site-header-offset, 92px) + 24px); }
+  .mp-page-title { margin: 0 0 22px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+  .mp-me { padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+  .mp-me-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+  .mp-me-mail { margin-top: 4px; font-size: 13.5px; color: var(--sub); word-break: break-all; }
+  .mp-me-edit { margin-top: 10px; padding: 0; border: none; background: none; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .mp-me-edit:hover { color: var(--ink); }
+  .mp-qr { width: 100%; height: 44px; margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .mp-qr:hover { background: var(--accent-ink); }
+  .mp-menu-group { padding: 18px 0 12px; border-bottom: 1px solid var(--line); }
+  .mp-menu-group h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--mute); }
+  .mp-menu-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border: none; background: none; font-family: inherit; font-size: 15.5px; font-weight: 600; color: var(--sub); cursor: pointer; text-align: left; }
+  .mp-menu-item:hover { color: var(--ink); }
+  .mp-menu-item.on { color: var(--accent-ink); font-weight: 800; }
+  .mp-menu-item .cnt { font-size: 14px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .mp-menu-item .new { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--warn); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .mp-mtabs { display: none; }
+
+  /* 본문 */
+  .mp-main { min-width: 0; }
+  .mp-section + .mp-section { margin-top: 52px; }
+  .mp-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .mp-sec-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .mp-sec-title .num { margin-left: 6px; color: var(--accent); }
+  .mp-more { border: none; background: none; padding: 0; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .mp-more:hover { color: var(--ink); }
+  .mp-hint { margin: 12px 0 0; font-size: 14px; color: var(--sub); }
+  .mp-alert { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; padding: 12px 16px; border-radius: 10px; border: 1px solid #efd9c7; background: #fdf6f0; color: #8a4a1c; font-size: 14.5px; font-weight: 600; }
+
+  /* 나의 현황 */
+  .mp-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .mp-sum { padding: 18px 22px; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+  .mp-sum + .mp-sum { border-left: 1px solid var(--line); }
+  .mp-sum-label { font-size: 14px; font-weight: 600; color: var(--sub); }
+  .mp-sum:hover .mp-sum-label { color: var(--ink); }
+  .mp-sum-value { margin-top: 4px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .mp-sum-value.warn { color: var(--warn); }
+  .mp-sum-value small { margin-left: 2px; font-size: 14px; font-weight: 700; color: var(--sub); }
+
+  /* 목록 */
+  .mp-list { list-style: none; margin: 0; padding: 0; }
+  .mp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .mp-row.with-thumb { grid-template-columns: 60px minmax(0, 1fr) auto; }
+  .mp-thumb { width: 60px; height: 80px; border-radius: 6px; object-fit: cover; background: var(--soft); display: block; }
+  .mp-row-name { font-size: 16.5px; font-weight: 700; word-break: keep-all; }
+  .mp-row-sub { margin-top: 4px; font-size: 14px; color: var(--sub); line-height: 1.5; }
+  .mp-row-sub.mute { color: var(--mute); }
+  .mp-row-end { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .mp-tag { display: inline-block; margin-bottom: 6px; padding: 2px 7px; border: 1px solid currentColor; border-radius: 4px; background: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+  .mp-tag.ok { color: var(--accent-ink); }
+  .mp-tag.wait { color: var(--warn); }
+  .mp-tag.off { color: var(--mute); }
+  .mp-dday { min-width: 56px; text-align: right; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .mp-dday.live { color: var(--accent-ink); }
+  .mp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #d6d3cd; background: #fff; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
   .mp-btn:hover { border-color: var(--ink); }
   .mp-btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
   .mp-btn.dark:hover { background: #000; }
-  .mp-btn.sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+  .mp-btn.sm { height: 34px; padding: 0 12px; font-size: 13.5px; }
+  .mp-btn.danger { background: var(--warn); border-color: var(--warn); color: #fff; }
   .mp-btn:disabled { opacity: .5; cursor: default; }
-
-  /* 탭 */
-  .mp-tabs { display: flex; gap: 28px; margin: 26px 0 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .mp-tabs::-webkit-scrollbar { display: none; }
-  .mp-tab { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 14px 0 16px; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 700; color: var(--mute); cursor: pointer; white-space: nowrap; }
-  .mp-tab:hover { color: var(--sub); }
-  .mp-tab.on { color: var(--ink); }
-  .mp-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
-  .mp-tab em { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
-
-  .mp-alert { display: flex; gap: 8px; align-items: center; margin-bottom: 18px; padding: 13px 16px; border-radius: 12px; border: 1px solid #efd9c7; background: #fdf6f0; color: #8a4a1c; font-size: 14.5px; font-weight: 600; }
-
-  /* 패널 */
-  .mp-stack { display: flex; flex-direction: column; gap: 18px; }
-  .mp-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .mp-panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; }
-  .mp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
-  .mp-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-  .mp-note { margin: 5px 0 0; font-size: 14.5px; color: var(--sub); }
-  .mp-more { border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--sub); cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
-  .mp-more:hover { color: var(--ink); }
-
-  /* 숫자 */
-  .mp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
-  .mp-stat { padding: 22px 26px; border: none; background: none; text-align: left; font-family: inherit; cursor: pointer; }
-  .mp-stat + .mp-stat { border-left: 1px solid var(--line); }
-  .mp-stat:hover .mp-stat-label { color: var(--ink); }
-  .mp-stat-label { font-size: 15px; font-weight: 700; color: var(--sub); }
-  .mp-stat-value { margin-top: 6px; font-size: 36px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .mp-stat-value small { font-size: 16px; font-weight: 700; color: var(--sub); margin-left: 3px; }
-
-  /* 목록 */
-  .mp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .mp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 2px; border-bottom: 1px solid var(--line); }
-  .mp-row.with-thumb { grid-template-columns: 64px minmax(0, 1fr) auto; }
-  .mp-thumb { width: 64px; height: 80px; border-radius: 10px; object-fit: cover; background: var(--soft); }
-  .mp-row-name { font-size: 17px; font-weight: 700; word-break: keep-all; }
-  .mp-row-sub { margin-top: 4px; font-size: 14px; color: var(--sub); line-height: 1.5; }
-  .mp-row-end { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .mp-state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; white-space: nowrap; }
-  .mp-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); }
-  .mp-state.ok { color: #3f7d3a; } .mp-state.ok i { background: #3f7d3a; }
-  .mp-state.wait { color: #b91c1c; } .mp-state.wait i { background: #dc2626; }
-  .mp-state.off { color: var(--mute); }
-  .mp-dday { min-width: 64px; text-align: right; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .mp-dday.live { color: #3f7d3a; }
-  .mp-dday.past { color: var(--mute); font-size: 14.5px; }
-  .mp-link-btn { border: none; background: none; padding: 6px 8px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--sub); cursor: pointer; }
-  .mp-link-btn:hover { background: var(--soft); color: var(--ink); }
+  .mp-link-btn { border: none; background: none; padding: 4px 2px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; }
+  .mp-link-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .mp-link-btn:disabled { opacity: .5; cursor: default; }
+  .mp-empty { padding: 44px 0; text-align: center; font-size: 15px; color: var(--sub); border-bottom: 1px solid var(--line); }
+  .mp-empty .mp-btn { margin-top: 14px; }
+
+  .mp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; }
+  .mp-cols .mp-section + .mp-section { margin-top: 0; }
 
   /* 반려동물 */
-  .mp-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .mp-pet { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 18px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-align: center; }
-  .mp-pet-name { font-size: 19px; font-weight: 800; }
-  .mp-pet-info { font-size: 14.5px; color: var(--sub); }
-  .mp-pet-add { justify-content: center; border: 1.5px dashed #cbc7bf; color: var(--sub); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; min-height: 220px; }
+  .mp-pet-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .mp-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
+  .mp-pet { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-align: center; }
+  .mp-pet-name { margin-top: 4px; font-size: 17px; font-weight: 800; }
+  .mp-pet-info { font-size: 14px; color: var(--sub); }
+  .mp-pet-add { justify-content: center; border: 1px dashed #c9c5bd; color: var(--sub); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 200px; }
   .mp-pet-add:hover { border-color: var(--ink); color: var(--ink); }
-  .mp-pet-row { display: flex; align-items: center; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
-  .mp-pet-row:first-child { border-top: 1px solid var(--line); }
 
   /* 관심 구독 */
-  .mp-interests { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .mp-interest { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--sub); cursor: pointer; transition: border-color .15s; }
-  .mp-interest:hover { border-color: #c9c5bd; }
-  .mp-interest.on { border-color: var(--ink); color: var(--ink); background: #fafaf8; }
-  .mp-interest .chk { margin-left: auto; color: var(--mute); }
-  .mp-interest.on .chk { color: var(--accent); }
+  .mp-sub-title { margin: 28px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 800; }
+  .mp-int-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .mp-int-main svg { flex-shrink: 0; color: var(--sub); }
 
-  /* 관심 구독 탭 */
-  .mp-int { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
-  .mp-int-side { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--pupoo-site-header-offset, 92px) + 16px); }
-  .mp-int-group + .mp-int-group { margin-top: 26px; }
-  .mp-int-group-head { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 12px; }
-  .mp-int-group-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-  .mp-int-group-head span { font-size: 13.5px; color: var(--mute); }
-  .mp-int-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-  .mp-int-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 176px; padding: 20px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .mp-int-card:hover { border-color: #c9c5bd; box-shadow: 0 8px 20px rgba(28, 25, 23, .06); transform: translateY(-1px); }
-  .mp-int-card.on { border-color: var(--accent); background: #fbfdf8; }
-  .mp-int-icon { width: 46px; height: 46px; border-radius: 13px; background: var(--soft); color: var(--sub); display: flex; align-items: center; justify-content: center; }
-  .mp-int-card.on .mp-int-icon { background: var(--accent-soft); color: var(--accent); }
-  .mp-int-name { margin-top: 4px; font-size: 17px; font-weight: 800; color: var(--ink); }
-  .mp-int-desc { font-size: 14px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
-  .mp-int-state { margin-top: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 800; color: var(--ink); }
-  .mp-int-state.on { color: var(--accent); }
-  .mp-int-samples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .mp-int-samples li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: var(--soft); }
-  .mp-int-samples li.on { background: var(--accent-soft); }
-  .mp-int-sample-icon { width: 32px; height: 32px; border-radius: 10px; background: #fff; color: var(--sub); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .mp-int-samples li.on .mp-int-sample-icon { color: var(--accent); }
-  .mp-int-sample-text { font-size: 14.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
-  .mp-int-sample-tag { margin-top: 4px; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--sub); }
-  .mp-int-summary-num { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
-  .mp-int-summary-num small { font-size: 16px; font-weight: 700; color: var(--sub); margin-left: 4px; }
-  @media (max-width: 1000px) {
-    .mp-int { grid-template-columns: 1fr; }
-    .mp-int-side { position: static; }
-  }
-  @media (max-width: 560px) {
-    .mp-int-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .mp-int-card { min-height: 0; padding: 16px 14px; }
-    .mp-int-desc { font-size: 13px; }
-  }
-
-  /* 구독 확인 창 */
+  /* 구독 설정 창 */
   .mp-dim { position: fixed; inset: 0; z-index: 3000; background: rgba(28, 25, 23, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .mp-dialog { width: min(420px, 100%); padding: 28px 26px 22px; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .2); text-align: center; }
-  .mp-dialog-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
-  .mp-dialog-title { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
-  .mp-dialog-desc { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--sub); word-break: keep-all; }
-  .mp-dialog-warn { margin: -6px 0 14px; font-size: 13.5px; font-weight: 600; color: #b91c1c; }
+  .mp-dialog { width: min(400px, 100%); padding: 26px 24px 20px; border-radius: 14px; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .18); }
+  .mp-dialog-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+  .mp-dialog-desc { margin: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--sub); word-break: keep-all; }
+  .mp-dialog-warn { margin: -6px 0 14px; font-size: 13.5px; font-weight: 600; color: var(--warn); }
   .mp-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-  .mp-channel { display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 15px; font-weight: 700; color: var(--sub); cursor: pointer; }
+  .mp-channel { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border-radius: 8px; border: 1px solid var(--line); font-size: 14.5px; font-weight: 700; color: var(--sub); cursor: pointer; }
   .mp-channel input { width: 16px; height: 16px; accent-color: var(--accent); }
   .mp-channel.on { border-color: var(--ink); color: var(--ink); }
   .mp-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .mp-btn.danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-  .mp-toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 3100; display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); animation: mp-toast-in .25s ease; }
+  .mp-toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 3100; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); }
   .mp-toast svg { color: #a3d977; }
-  @keyframes mp-toast-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-  .mp-empty { padding: 36px 12px; text-align: center; font-size: 15px; color: var(--sub); line-height: 1.7; }
-  .mp-empty strong { display: block; margin-bottom: 4px; font-size: 16.5px; color: var(--ink); }
-
-  @media (max-width: 1000px) { .mp-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) {
-    .mp-wrap { width: calc(100% - 28px); padding-top: calc(var(--pupoo-site-header-offset, 72px) + 16px); }
-    .mp-profile { padding: 22px 18px; }
-    .mp-avatar { width: 56px; height: 56px; font-size: 24px; }
-    .mp-name { font-size: 23px; }
-    .mp-actions { width: 100%; }
-    .mp-actions .mp-btn { flex: 1; }
-    .mp-tabs { gap: 20px; }
-    .mp-tab { font-size: 16px; }
-    .mp-stats { grid-template-columns: 1fr 1fr; }
-    .mp-stat:nth-child(3) { border-left: none; }
-    .mp-stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .mp-stat { padding: 18px; }
-    .mp-stat-value { font-size: 30px; }
-    .mp-panel { padding: 22px 18px; }
+  @media (max-width: 900px) {
+    .mp-wrap { grid-template-columns: 1fr; gap: 0; width: calc(100% - 32px); padding-top: calc(var(--pupoo-site-header-offset, 72px) + 20px); }
+    .mp-side { position: static; }
+    .mp-page-title { display: none; }
+    .mp-me { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-bottom: none; padding-bottom: 0; }
+    .mp-me-text { flex: 1; min-width: 0; }
+    .mp-qr { width: auto; padding: 0 16px; margin-top: 0; }
+    .mp-menu-group { display: none; }
+    .mp-mtabs { display: flex; gap: 20px; margin: 18px 0 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+    .mp-mtabs::-webkit-scrollbar { display: none; }
+    .mp-mtab { position: relative; padding: 12px 0 14px; border: none; background: none; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--mute); white-space: nowrap; cursor: pointer; }
+    .mp-mtab.on { color: var(--ink); }
+    .mp-mtab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
+    .mp-cols { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+    .mp-cols .mp-section { margin-top: 44px; }
+    .mp-summary { grid-template-columns: 1fr 1fr; }
+    .mp-sum:nth-child(3) { border-left: none; }
+    .mp-sum:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .mp-row.with-thumb { grid-template-columns: 52px minmax(0, 1fr); }
     .mp-row.with-thumb .mp-row-end { grid-column: 2; }
-    .mp-thumb { width: 52px; height: 66px; }
+    .mp-thumb { width: 52px; height: 70px; }
   }
 `;
 
@@ -1154,315 +1117,267 @@ export default function MyPage() {
     <div className="mp-empty"><strong>{title}</strong>{desc}{action ? <div style={{ marginTop: 14 }}>{action}</div> : null}</div>
   );
 
+  const waitCount = regRows.filter((r) => r.status === "APPLIED").length;
+  const okCount = regRows.filter((r) => r.status === "APPROVED").length;
+  const MENU = [
+    {
+      title: "나의 행사",
+      items: [
+        { key: "overview", label: "마이페이지 홈" },
+        { key: "events", label: "신청 행사", count: regRows.length },
+        { key: "history", label: "참여 기록", count: participationRows.length },
+      ],
+    },
+    {
+      title: "나의 활동",
+      items: [
+        { key: "pets", label: "반려동물", count: pets.length },
+        { key: "notifications", label: "알림", badge: unreadCount },
+        { key: "interests", label: "관심 구독", count: activeSubscriptions.length },
+      ],
+    },
+  ];
+  const secHead = (title, count, more) => (
+    <div className="mp-sec-head">
+      <h2 className="mp-sec-title">{title}{count != null ? <span className="num">{count}</span> : null}</h2>
+      {more || null}
+    </div>
+  );
+  const moreBtn = (label, onClick) => (
+    <button type="button" className="mp-more" onClick={onClick}>{label}<ChevronRight size={15} /></button>
+  );
+  const emptyRow = (text, action) => (
+    <div className="mp-empty">{text}{action ? <div>{action}</div> : null}</div>
+  );
+  const regRow = (r, withApplied = false) => (
+    <li key={r.key} className="mp-row with-thumb">
+      {r.image ? <img className="mp-thumb" src={r.image} alt="" /> : <span className="mp-thumb" />}
+      <div>
+        <span className={`mp-tag ${r.tone}`}>{r.text}</span>
+        <div className="mp-row-name">{r.name}</div>
+        <div className="mp-row-sub">{[r.period, r.place].filter(Boolean).join(" · ")}</div>
+        {withApplied ? <div className="mp-row-sub mute">신청일 {fmtDateTime(r.appliedAt)}</div> : null}
+      </div>
+      <div className="mp-row-end">
+        {r.dday.text && r.tone !== "off" ? <span className={`mp-dday ${r.dday.cls}`}>{r.dday.text}</span> : null}
+        {regAction(r)}
+      </div>
+    </li>
+  );
+
   return (
     <div className="mp">
       <style>{styles}</style>
       <main className="mp-wrap">
-        {/* 프로필 */}
-        <section className="mp-profile">
+        {/* 왼쪽: 내 정보 + 메뉴 */}
+        <aside className="mp-side">
+          <h1 className="mp-page-title">마이페이지</h1>
           <div className="mp-me">
-            <div className="mp-avatar">{toInitial(profile?.nickname, profile?.email)}</div>
-            <div style={{ minWidth: 0 }}>
-              <p className="mp-hello">마이페이지</p>
-              <h1 className="mp-name">{profile?.nickname || "회원"}님</h1>
-              <p className="mp-meta">
-                <span>{profile?.email || "-"}</span>
-                {profile?.createdAt ? <span>{fmtDate(profile.createdAt)} 가입</span> : null}
-              </p>
+            <div className="mp-me-text">
+              <div className="mp-me-name">{profile?.nickname || "회원"}님</div>
+              <div className="mp-me-mail">{profile?.email || "-"}</div>
+              <button type="button" className="mp-me-edit" onClick={() => navigate("/mypage/profile")}>회원정보 수정</button>
             </div>
+            <button type="button" className="mp-qr" onClick={openQrCheckin}><QrCode size={17} />내 입장 QR</button>
           </div>
-          <div className="mp-actions">
-            <button type="button" className="mp-btn" onClick={() => navigate("/mypage/profile")}><Settings size={17} />회원정보 수정</button>
-            <button type="button" className="mp-btn dark" onClick={openQrCheckin}><QrCode size={17} />내 입장 QR</button>
-          </div>
-        </section>
-
-        {/* 탭 */}
-        <nav className="mp-tabs" aria-label="마이페이지 메뉴">
-          {MP_TABS.map((t) => (
-            <button key={t.key} type="button" className={`mp-tab${activeTab === t.key ? " on" : ""}`} onClick={() => setActiveTab(t.key)}>
-              {t.label}{t.badge > 0 ? <em>{t.badge > 99 ? "99+" : t.badge}</em> : null}
-            </button>
-          ))}
-        </nav>
-
-        {error ? <div className="mp-alert"><AlertCircle size={16} />{error}</div> : null}
-
-        {/* 한눈에 보기 */}
-        {activeTab === "overview" ? (
-          <div className="mp-stack">
-            <div className="mp-stats">
-              {[
-                { label: "신청 행사", value: statRequested, unit: "건", tab: "events" },
-                { label: "참여 완료", value: statCompleted, unit: "건", tab: "history" },
-                { label: "입장 기록", value: statQrUsed, unit: "회", tab: "history" },
-                { label: "작성 후기", value: reviewCount, unit: "개", tab: null },
-              ].map((s) => (
-                <button key={s.label} type="button" className="mp-stat" onClick={() => (s.tab ? setActiveTab(s.tab) : navigate("/community/review"))}>
-                  <div className="mp-stat-label">{s.label}</div>
-                  <div className="mp-stat-value">{loading ? "–" : s.value}<small>{s.unit}</small></div>
+          {MENU.map((group) => (
+            <div key={group.title} className="mp-menu-group">
+              <h3>{group.title}</h3>
+              {group.items.map((it) => (
+                <button key={it.key} type="button" className={`mp-menu-item${activeTab === it.key ? " on" : ""}`} onClick={() => setActiveTab(it.key)}>
+                  <span>{it.label}</span>
+                  {it.badge > 0 ? <span className="new">{it.badge > 99 ? "99+" : it.badge}</span> : it.count != null && !loading ? <span className="cnt">{it.count}</span> : null}
                 </button>
               ))}
             </div>
+          ))}
+        </aside>
 
-            <div className="mp-grid">
-              <section className="mp-panel">
-                <div className="mp-head">
-                  <div>
-                    <h2 className="mp-title">다가오는 일정</h2>
-                    <p className="mp-note">신청한 행사 중 아직 끝나지 않은 일정이에요.</p>
-                  </div>
-                  <button type="button" className="mp-more" onClick={() => setActiveTab("events")}>전체 보기<ChevronRight size={16} /></button>
+        <div className="mp-main">
+          {/* 모바일 메뉴 */}
+          <nav className="mp-mtabs" aria-label="마이페이지 메뉴">
+            {MENU.flatMap((g) => g.items).map((it) => (
+              <button key={it.key} type="button" className={`mp-mtab${activeTab === it.key ? " on" : ""}`} onClick={() => setActiveTab(it.key)}>
+                {it.key === "overview" ? "홈" : it.label}
+              </button>
+            ))}
+          </nav>
+
+          {error ? <div className="mp-alert"><AlertCircle size={16} />{error}</div> : null}
+
+          {/* 마이페이지 홈 */}
+          {activeTab === "overview" ? (
+            <>
+              <section className="mp-section">
+                {secHead("나의 현황")}
+                <div className="mp-summary">
+                  {[
+                    { label: "결제 대기", value: waitCount, unit: "건", warn: waitCount > 0, go: () => setActiveTab("events") },
+                    { label: "참가 확정", value: okCount, unit: "건", go: () => setActiveTab("events") },
+                    { label: "참여 완료", value: statCompleted, unit: "건", go: () => setActiveTab("history") },
+                    { label: "작성 후기", value: reviewCount, unit: "개", go: () => navigate("/community/review") },
+                  ].map((s) => (
+                    <button key={s.label} type="button" className="mp-sum" onClick={s.go}>
+                      <div className="mp-sum-label">{s.label}</div>
+                      <div className={`mp-sum-value${s.warn ? " warn" : ""}`}>{loading ? "–" : s.value}<small>{s.unit}</small></div>
+                    </button>
+                  ))}
                 </div>
-                {upcoming.length === 0 ? empty("다가오는 일정이 없어요", "관심 있는 행사에 참가 신청해 보세요.", <button type="button" className="mp-btn sm" onClick={() => navigate("/registration/apply")}>행사 둘러보기</button>) : (
-                  <ul className="mp-list">
-                    {upcoming.map((r) => (
-                      <li key={r.key} className="mp-row">
-                        <div>
-                          <span className={`mp-state ${r.tone}`}><i />{r.text}</span>
-                          <div className="mp-row-name" style={{ marginTop: 6 }}>{r.name}</div>
-                          <div className="mp-row-sub">{[r.period, r.place].filter(Boolean).join(" · ")}</div>
-                        </div>
-                        <div className="mp-row-end">
-                          <span className={`mp-dday ${r.dday.cls}`}>{r.dday.text}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </section>
 
-              <div className="mp-stack">
-                <section className="mp-panel">
-                  <div className="mp-head">
-                    <h2 className="mp-title">반려동물</h2>
-                    <button type="button" className="mp-more" onClick={() => setActiveTab("pets")}>관리<ChevronRight size={16} /></button>
-                  </div>
-                  {pets.length === 0 ? empty("등록된 반려동물이 없어요", "반려동물을 등록하면 행사 신청이 빨라져요.", <button type="button" className="mp-btn sm" onClick={() => navigate("/mypage/pets/new")}>반려동물 등록</button>) : (
-                    <div>
-                      {pets.slice(0, 3).map((pet) => (
-                        <div key={pet?.petId} className="mp-pet-row">
-                          <PetAvatar src={pet?.imageUrl} name={pet?.petName} size={48} background="#f1f6ea" iconColor="#5E8F2A" />
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div className="mp-row-name" style={{ fontSize: 16 }}>{pet?.petName || "이름 없음"}</div>
-                            <div className="mp-row-sub" style={{ marginTop: 2 }}>{petInfo(pet)}</div>
-                          </div>
-                          <button type="button" className="mp-link-btn" onClick={() => navigate(`/mypage/pets/${pet?.petId}/edit`)}>수정</button>
+              <section className="mp-section">
+                {secHead("예정된 행사", null, moreBtn("전체 보기", () => setActiveTab("events")))}
+                {upcoming.length === 0
+                  ? emptyRow("예정된 행사가 없습니다.", <button type="button" className="mp-btn sm" onClick={() => navigate("/registration/apply")}>행사 둘러보기</button>)
+                  : <ul className="mp-list">{upcoming.map((r) => regRow(r))}</ul>}
+              </section>
+
+              <div className="mp-cols">
+                <section className="mp-section">
+                  {secHead("반려동물", null, moreBtn("관리", () => setActiveTab("pets")))}
+                  {pets.length === 0
+                    ? emptyRow("등록된 반려동물이 없습니다.", <button type="button" className="mp-btn sm" onClick={() => navigate("/mypage/pets/new")}>반려동물 등록</button>)
+                    : pets.slice(0, 3).map((pet) => (
+                      <div key={pet?.petId} className="mp-pet-row">
+                        <PetAvatar src={pet?.imageUrl} name={pet?.petName} size={44} background="#f1f6ea" iconColor="#5E8F2A" />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div className="mp-row-name" style={{ fontSize: 15.5 }}>{pet?.petName || "이름 없음"}</div>
+                          <div className="mp-row-sub" style={{ marginTop: 2 }}>{petInfo(pet)}</div>
                         </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                <section className="mp-panel">
-                  <div className="mp-head">
-                    <h2 className="mp-title">최근 알림</h2>
-                    <button type="button" className="mp-more" onClick={() => setActiveTab("notifications")}>전체 보기<ChevronRight size={16} /></button>
-                  </div>
-                  {notifications.length === 0 ? empty("새 알림이 없어요", "결제·행사 소식이 오면 여기에 모여요.") : (
-                    <ul className="mp-list">{notifications.slice(0, 3).map((n) => notiRow(n))}</ul>
-                  )}
-                </section>
-              </div>
-            </div>
-          </div>
-        ) : null}
-
-        {/* 신청 행사 */}
-        {activeTab === "events" ? (
-          <section className="mp-panel">
-            <div className="mp-head">
-              <div>
-                <h2 className="mp-title">신청 행사 <span style={{ color: "var(--mute)", fontWeight: 700 }}>{regRows.length}</span></h2>
-                <p className="mp-note">결제 대기 중인 행사는 결제를 마쳐야 참가가 확정돼요.</p>
-              </div>
-              <button type="button" className="mp-more" onClick={() => navigate("/registration/applyhistory")}>신청 내역 조회<ChevronRight size={16} /></button>
-            </div>
-            {regRows.length === 0 ? empty("신청한 행사가 없어요", "관심 있는 행사에 참가 신청해 보세요.", <button type="button" className="mp-btn sm" onClick={() => navigate("/registration/apply")}>행사 둘러보기</button>) : (
-              <ul className="mp-list">
-                {regRows.map((r) => (
-                  <li key={r.key} className="mp-row with-thumb">
-                    {r.image ? <img className="mp-thumb" src={r.image} alt="" /> : <span className="mp-thumb" />}
-                    <div>
-                      <span className={`mp-state ${r.tone}`}><i />{r.text}</span>
-                      <div className="mp-row-name" style={{ marginTop: 6 }}>{r.name}</div>
-                      <div className="mp-row-sub">{[r.period, r.place].filter(Boolean).join(" · ")}</div>
-                      <div className="mp-row-sub" style={{ color: "var(--mute)" }}>신청 {fmtDateTime(r.appliedAt)}</div>
-                    </div>
-                    <div className="mp-row-end">
-                      {r.dday.text && r.tone !== "off" ? <span className={`mp-dday ${r.dday.cls}`}>{r.dday.text}</span> : null}
-                      {regAction(r)}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ) : null}
-
-        {/* 참여 기록 */}
-        {activeTab === "history" ? (
-          <section className="mp-panel">
-            <div className="mp-head">
-              <div>
-                <h2 className="mp-title">참여 기록 <span style={{ color: "var(--mute)", fontWeight: 700 }}>{participationRows.length}</span></h2>
-                <p className="mp-note">입장 QR로 부스에 들른 기록이에요.</p>
-              </div>
-            </div>
-            {participationRows.length === 0 ? empty("아직 참여 기록이 없어요", "행사장에서 입장 QR을 찍으면 방문 기록이 쌓여요.") : (
-              <ul className="mp-list">
-                {participationRows.map((row) => (
-                  <li key={`history-${row.eventId}`} className="mp-row">
-                    <div>
-                      <div className="mp-row-name">{row.eventName}</div>
-                      <div className="mp-row-sub">{[row.location, `최근 방문 ${fmtDateTime(row.lastVisitedAt)}`].filter(Boolean).join(" · ")}</div>
-                    </div>
-                    <div className="mp-row-end" style={{ textAlign: "right" }}>
-                      <div>
-                        <div className="mp-dday" style={{ minWidth: 0 }}>{row.totalVisits}회</div>
-                        <div className="mp-row-sub" style={{ margin: 0 }}>부스 {row.boothCount}곳</div>
+                        <button type="button" className="mp-link-btn" onClick={() => navigate(`/mypage/pets/${pet?.petId}/edit`)}>수정</button>
                       </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ) : null}
+                    ))}
+                </section>
 
-        {/* 반려동물 */}
-        {activeTab === "pets" ? (
-          <section className="mp-panel">
-            <div className="mp-head">
-              <div>
-                <h2 className="mp-title">반려동물 <span style={{ color: "var(--mute)", fontWeight: 700 }}>{pets.length}</span></h2>
-                <p className="mp-note">콘테스트·체험 신청 때 등록한 반려동물을 바로 고를 수 있어요.</p>
+                <section className="mp-section">
+                  {secHead("최근 알림", null, moreBtn("전체 보기", () => setActiveTab("notifications")))}
+                  {notifications.length === 0
+                    ? emptyRow("새 알림이 없습니다.")
+                    : <ul className="mp-list">{notifications.slice(0, 3).map((n) => notiRow(n))}</ul>}
+                </section>
               </div>
-            </div>
-            <div className="mp-pets">
-              {pets.map((pet) => (
-                <div key={pet?.petId} className="mp-pet">
-                  <PetAvatar src={pet?.imageUrl} name={pet?.petName} size={96} radius={24} background="#f1f6ea" iconColor="#5E8F2A" />
-                  <div className="mp-pet-name">{pet?.petName || "이름 없음"}</div>
-                  <div className="mp-pet-info">{petInfo(pet)}</div>
-                  <button type="button" className="mp-btn sm" onClick={() => navigate(`/mypage/pets/${pet?.petId}/edit`)}>정보 수정</button>
-                </div>
-              ))}
-              <button type="button" className="mp-pet mp-pet-add" onClick={() => navigate("/mypage/pets/new")}>
-                <PawPrint size={28} />반려동물 등록
-              </button>
-            </div>
-          </section>
-        ) : null}
+            </>
+          ) : null}
 
-        {/* 알림 */}
-        {activeTab === "notifications" ? (
-          <section className="mp-panel">
-            <div className="mp-head">
-              <div>
-                <h2 className="mp-title">알림 <span style={{ color: "var(--mute)", fontWeight: 700 }}>{notifications.length}</span></h2>
-                <p className="mp-note">보기를 누르면 관련 화면으로 이동하고 읽음 처리돼요.</p>
-              </div>
-            </div>
-            {notifications.length === 0 ? empty("받은 알림이 없어요", "결제·행사 소식이 오면 여기에 모여요.") : (
-              <ul className="mp-list">{notifications.map((n) => notiRow(n, true))}</ul>
-            )}
-          </section>
-        ) : null}
+          {/* 신청 행사 */}
+          {activeTab === "events" ? (
+            <section className="mp-section">
+              {secHead("신청 행사", regRows.length, moreBtn("신청 내역 조회", () => navigate("/registration/applyhistory")))}
+              {waitCount > 0 ? <p className="mp-hint">결제 대기 중인 행사는 결제를 마쳐야 참가가 확정됩니다.</p> : null}
+              {regRows.length === 0
+                ? emptyRow("신청한 행사가 없습니다.", <button type="button" className="mp-btn sm" onClick={() => navigate("/registration/apply")}>행사 둘러보기</button>)
+                : <ul className="mp-list">{regRows.map((r) => regRow(r, true))}</ul>}
+            </section>
+          ) : null}
 
-        {/* 관심 구독 */}
-        {activeTab === "interests" ? (() => {
-          const rows = interests.filter((r) => r?.isActive !== false);
-          const nameOf = (r) => String(r?.interestName || "").toUpperCase();
-          const eventNames = INTEREST_GROUPS[0].names;
-          const grouped = [
-            { ...INTEREST_GROUPS[0], rows: rows.filter((r) => eventNames.includes(nameOf(r))) },
-            { ...INTEREST_GROUPS[1], rows: rows.filter((r) => !eventNames.includes(nameOf(r))) },
-          ].filter((g) => g.rows.length);
-          const subscribedNames = new Set(rows.filter((r) => activeSubscriptionMap.has(Number(r?.interestId))).map(nameOf));
-          const samples = INTEREST_SAMPLES.filter((smp) => rows.some((r) => nameOf(r) === smp.name));
-          const channelSummary = (() => {
-            const on = new Set();
-            activeSubscriptions.forEach((sub) => {
-              const opt = getChannelOptions(Number(sub?.interestId), sub);
-              if (opt.allowInapp) on.add("앱 알림");
-              if (opt.allowEmail) on.add("이메일");
-              if (opt.allowSms) on.add("문자");
-            });
-            return [...on].join(" · ");
-          })();
+          {/* 참여 기록 */}
+          {activeTab === "history" ? (
+            <section className="mp-section">
+              {secHead("참여 기록", participationRows.length)}
+              {participationRows.length === 0 ? emptyRow("아직 참여 기록이 없습니다.") : (
+                <ul className="mp-list">
+                  {participationRows.map((row) => (
+                    <li key={`history-${row.eventId}`} className="mp-row">
+                      <div>
+                        <div className="mp-row-name">{row.eventName}</div>
+                        <div className="mp-row-sub">{[row.location, `최근 방문 ${fmtDateTime(row.lastVisitedAt)}`].filter(Boolean).join(" · ")}</div>
+                      </div>
+                      <div className="mp-row-end" style={{ textAlign: "right" }}>
+                        <div>
+                          <div className="mp-dday" style={{ minWidth: 0 }}>{row.totalVisits}회</div>
+                          <div className="mp-row-sub" style={{ margin: 0 }}>부스 {row.boothCount}곳</div>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ) : null}
 
-          return (
-            <div className="mp-int">
-              <section className="mp-panel">
-                <div className="mp-head">
-                  <div>
-                    <h2 className="mp-title">관심 구독 <span style={{ color: "var(--mute)", fontWeight: 700 }}>{activeSubscriptions.length}</span></h2>
-                    <p className="mp-note">관심 있는 주제를 고르면 새 소식을 알림으로 보내드려요. 카드를 누르면 구독하거나 관리할 수 있어요.</p>
+          {/* 반려동물 */}
+          {activeTab === "pets" ? (
+            <section className="mp-section">
+              {secHead("반려동물", pets.length)}
+              <div className="mp-pets">
+                {pets.map((pet) => (
+                  <div key={pet?.petId} className="mp-pet">
+                    <PetAvatar src={pet?.imageUrl} name={pet?.petName} size={88} radius={20} background="#f1f6ea" iconColor="#5E8F2A" />
+                    <div className="mp-pet-name">{pet?.petName || "이름 없음"}</div>
+                    <div className="mp-pet-info">{petInfo(pet)}</div>
+                    <button type="button" className="mp-btn sm" style={{ marginTop: 4 }} onClick={() => navigate(`/mypage/pets/${pet?.petId}/edit`)}>정보 수정</button>
                   </div>
-                </div>
-                {subscriptionError ? <div className="mp-alert"><AlertCircle size={16} />{subscriptionError}</div> : null}
-                {rows.length === 0 ? empty("구독할 수 있는 주제가 없어요", "잠시 후 다시 확인해 주세요.") : grouped.map((g) => (
-                  <div key={g.key} className="mp-int-group">
-                    <div className="mp-int-group-head">
-                      <h3>{g.title}</h3>
-                      <span>{g.note}</span>
-                    </div>
-                    <div className="mp-int-grid">
+                ))}
+                <button type="button" className="mp-pet mp-pet-add" onClick={() => navigate("/mypage/pets/new")}>
+                  <PawPrint size={24} />반려동물 등록
+                </button>
+              </div>
+            </section>
+          ) : null}
+
+          {/* 알림 */}
+          {activeTab === "notifications" ? (
+            <section className="mp-section">
+              {secHead("알림", notifications.length)}
+              {notifications.length === 0 ? emptyRow("받은 알림이 없습니다.") : (
+                <ul className="mp-list">{notifications.map((n) => notiRow(n, true))}</ul>
+              )}
+            </section>
+          ) : null}
+
+          {/* 관심 구독 */}
+          {activeTab === "interests" ? (() => {
+            const rows = interests.filter((r) => r?.isActive !== false);
+            const nameOf = (r) => String(r?.interestName || "").toUpperCase();
+            const eventNames = INTEREST_GROUPS[0].names;
+            const grouped = [
+              { ...INTEREST_GROUPS[0], rows: rows.filter((r) => eventNames.includes(nameOf(r))) },
+              { ...INTEREST_GROUPS[1], rows: rows.filter((r) => !eventNames.includes(nameOf(r))) },
+            ].filter((g) => g.rows.length);
+
+            return (
+              <section className="mp-section">
+                {secHead("관심 구독", activeSubscriptions.length)}
+                {subscriptionError ? <div className="mp-alert" style={{ marginTop: 16 }}><AlertCircle size={16} />{subscriptionError}</div> : null}
+                {rows.length === 0 ? emptyRow("구독할 수 있는 주제가 없습니다.") : grouped.map((g) => (
+                  <div key={g.key}>
+                    <h3 className="mp-sub-title">{g.title}</h3>
+                    <ul className="mp-list">
                       {g.rows.map((row) => {
                         const interestId = Number(row?.interestId);
                         const on = activeSubscriptionMap.has(interestId);
                         const saving = !!subscriptionSavingMap[interestId];
                         const IconComp = INTEREST_ICON[nameOf(row)] || Star;
+                        const open = () => setSubDialog({ row, confirmUnsub: false });
                         return (
-                          <button key={interestId} type="button" className={`mp-int-card${on ? " on" : ""}`} disabled={saving} onClick={() => setSubDialog({ row, confirmUnsub: false })}>
-                            <span className="mp-int-icon"><IconComp size={24} strokeWidth={1.8} /></span>
-                            <span className="mp-int-name">{interestLabel(row?.interestName)}</span>
-                            <span className="mp-int-desc">{INTEREST_DESC[nameOf(row)] || "관련 소식을 보내드려요"}</span>
-                            <span className={`mp-int-state${on ? " on" : ""}`}>
-                              {on ? <><CheckCircle2 size={16} />구독 중</> : "+ 구독하기"}
-                            </span>
-                          </button>
+                          <li key={interestId} className="mp-row">
+                            <div className="mp-int-main">
+                              <IconComp size={20} strokeWidth={1.8} />
+                              <div style={{ minWidth: 0 }}>
+                                <div className="mp-row-name" style={{ fontSize: 15.5 }}>{interestLabel(row?.interestName)}</div>
+                                <div className="mp-row-sub" style={{ marginTop: 2 }}>{INTEREST_DESC[nameOf(row)] || "관련 소식을 보내드려요"}</div>
+                              </div>
+                            </div>
+                            <div className="mp-row-end">
+                              {on ? (
+                                <>
+                                  <span className="mp-tag ok" style={{ marginBottom: 0 }}>구독 중</span>
+                                  <button type="button" className="mp-link-btn" disabled={saving} onClick={open}>설정</button>
+                                </>
+                              ) : (
+                                <button type="button" className="mp-btn sm" disabled={saving} onClick={open}>구독</button>
+                              )}
+                            </div>
+                          </li>
                         );
                       })}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </section>
-
-              <aside className="mp-int-side">
-                <section className="mp-panel">
-                  <h3 className="mp-title" style={{ fontSize: 18 }}>이런 알림이 와요</h3>
-                  <p className="mp-note" style={{ marginBottom: 14 }}>구독한 주제의 새 소식이 오면 이렇게 알려드려요.</p>
-                  <ul className="mp-int-samples">
-                    {samples.map((smp) => {
-                      const IconComp = INTEREST_ICON[smp.name] || Star;
-                      const on = subscribedNames.has(smp.name);
-                      return (
-                        <li key={smp.name} className={on ? "on" : ""}>
-                          <span className="mp-int-sample-icon"><Bell size={16} /></span>
-                          <div>
-                            <div className="mp-int-sample-text">{smp.text}</div>
-                            <div className="mp-int-sample-tag"><IconComp size={13} />{interestLabel(smp.name)}{on ? " · 구독 중" : ""}</div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-                <section className="mp-panel mp-int-summary">
-                  <div className="mp-int-summary-num">{activeSubscriptions.length}<small>개 구독 중</small></div>
-                  <p className="mp-note" style={{ margin: 0 }}>
-                    {activeSubscriptions.length ? `${channelSummary || "앱 알림"}으로 받고 있어요.` : "아직 구독한 주제가 없어요. 관심 있는 카드를 눌러 보세요."}
-                  </p>
-                  {activeSubscriptions.length ? (
-                    <button type="button" className="mp-btn sm" style={{ marginTop: 14 }} onClick={() => setActiveTab("notifications")}>받은 알림 보기</button>
-                  ) : null}
-                </section>
-              </aside>
-            </div>
-          );
-        })() : null}
+            );
+          })() : null}
+        </div>
       </main>
 
       {subDialog ? (() => {
@@ -1496,7 +1411,6 @@ export default function MyPage() {
                 </>
               ) : (
                 <>
-                  <div className="mp-dialog-icon"><IconComp size={26} strokeWidth={1.8} /></div>
                   <h3 className="mp-dialog-title">{subscribed ? `${label} 구독 중이에요` : `${label} 소식을 받아볼까요?`}</h3>
                   <p className="mp-dialog-desc">{subscribed ? "받는 방법을 바꾸면 바로 저장돼요." : `새 ${label} 소식이 올라오면 알려드려요. 받을 방법을 골라 주세요.`}</p>
                   <div className="mp-channels">
