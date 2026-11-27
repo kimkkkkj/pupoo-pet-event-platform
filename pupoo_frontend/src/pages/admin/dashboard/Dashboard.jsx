@@ -53,9 +53,10 @@ const DASHBOARD_TARGET_EVENT = "pupoo-admin-dashboard-target";
 
 
 const globalStyles = `
-.adm-site-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: ${ds.rs}px;
-  border: 1px solid ${ds.line}; color: ${ds.ink2}; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
-.adm-site-link:hover { background: ${ds.lineSoft}; color: ${ds.ink}; border-color: rgba(255,255,255,.16); }
+.adm-site-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: ${ds.rs}px;
+  border: 1px solid #3D4550; background: #262C33; color: ${ds.ink}; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; }
+.adm-site-link:hover { background: #2F363E; border-color: #5A6470; }
+.adm-site-link:focus-visible { outline: 2px solid ${ds.brand}; outline-offset: 2px; }
 @keyframes bellRing {
   0%   { transform: rotate(0deg); }
   10%  { transform: rotate(14deg); }
@@ -823,7 +824,7 @@ export default function Dashboard() {
           </div>
           {!isHandset && <TodayDate />}
           <a
-            href="/"
+            href={withBase("/")}
             target="_blank"
             rel="noopener noreferrer"
             className="adm-site-link"
