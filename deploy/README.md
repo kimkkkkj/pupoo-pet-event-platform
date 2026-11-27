@@ -86,7 +86,7 @@ git clone https://github.com/kimkkkkj/pupoo-pet-event-platform.git
 cd pupoo-pet-event-platform
 git checkout feature/ai-poster
 
-sudo bash deploy/server-setup.sh   # Docker 설치 + 스왑 2GB + 방화벽(22/80/443)
+sudo bash deploy/server-setup.sh   # Docker 설치 + 스왑 4GB + 방화벽(22/80/443)
 exit                                # 다시 접속해야 docker 그룹이 적용됨
 ```
 - 저장소가 private 이면 `git clone` 할 때 GitHub 아이디와 **Personal Access Token**(비밀번호 자리에 입력)이 필요하다.
@@ -206,7 +206,7 @@ docker compose up -d
 - **HTTPS 인증서 발급 실패**: `docker compose logs web` 확인. DNS A 레코드가 고정 IP인지, Cloudflare 구름이 회색인지, Lightsail 방화벽에 80·443 이 열려 있는지 확인.
 - **화면은 나오는데 목록이 비어 있음 / 404**: 브라우저 개발자도구 Network 에서 요청 주소가 `/pupoo/api/...` 인지 확인. `/api/...` 로 나가면 web 이미지를 다시 빌드한다 (`docker compose up -d --build web`).
 - **새로고침하면 로그인이 풀림**: 응답 헤더의 `Set-Cookie` 에 `Path=/pupoo/api/auth` 와 `Secure` 가 있는지 확인.
-- **빌드 중 서버가 멈춤**: 메모리 부족. `free -h` 로 스왑 2GB 가 잡혀 있는지 확인하고, 한 번에 하나씩 빌드한다: `docker compose build backend && docker compose build ai && docker compose build web && docker compose up -d`
+- **빌드 중 서버가 멈춤**: 메모리 부족. `free -h` 로 스왑 4GB 가 잡혀 있는지 확인하고, 한 번에 하나씩 빌드한다: `docker compose build backend && docker compose build ai && docker compose build web && docker compose up -d`
 - **backend가 계속 재시작됨**: `docker compose logs backend` 에서 DB 접속 오류나 필수 환경 변수 누락을 확인.
 - **인증 메일 실패 (`SES email failed`)**: 로그의 reason 확인. `not verified` 면 도메인 인증 미완료 또는 아직 샌드박스(받는 주소 미인증), `AccessDenied` 면 IAM 권한/키, 리전이 SES 도메인을 만든 리전과 같은지 확인.
 - **메일이 스팸함으로 감**: DKIM Verified 상태와 `_dmarc` TXT 레코드 확인.

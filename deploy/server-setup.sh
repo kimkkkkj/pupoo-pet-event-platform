@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lightsail Ubuntu 24.04 새 서버에서 1회 실행: Docker 설치 + 스왑 2GB + 방화벽
+# Lightsail Ubuntu 24.04 새 서버에서 1회 실행: Docker 설치 + 스왑 4GB + 방화벽
 #   sudo bash deploy/server-setup.sh
 set -euo pipefail
 
@@ -16,9 +16,9 @@ TARGET_USER="${SUDO_USER:-ubuntu}"
 usermod -aG docker "$TARGET_USER" || true
 systemctl enable --now docker
 
-echo "== 스왑 2GB (메모리 2GB 서버에서 Java 빌드/실행 안정화) =="
+echo "== 스왑 4GB (메모리 2GB 서버에서 빌드 중 백엔드가 강제 종료되지 않게) =="
 if ! swapon --show | grep -q '/swapfile'; then
-  fallocate -l 2G /swapfile
+  fallocate -l 4G /swapfile
   chmod 600 /swapfile
   mkswap /swapfile
   swapon /swapfile
