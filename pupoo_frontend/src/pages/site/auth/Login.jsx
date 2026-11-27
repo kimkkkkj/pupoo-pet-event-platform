@@ -380,10 +380,13 @@ const LoginPage = ({ leftBgImage = null }) => {
             <GoogleIcon />
             <span>Google로 로그인</span>
           </SocialButton>
-          <SocialButton onClick={handleNaverLogin} style={{ background: "#03C75A", color: "#FFFFFF" }}>
-            <NaverBrandMark size={20} rounded={4} background="#FFFFFF" color="#03C75A" />
-            <span>네이버로 로그인</span>
-          </SocialButton>
+          {/* 네이버 키가 없으면(검수 전 배포 등) 버튼을 숨긴다 */}
+          {NAVER_CLIENT_ID ? (
+            <SocialButton onClick={handleNaverLogin} style={{ background: "#03C75A", color: "#FFFFFF" }}>
+              <NaverBrandMark size={20} rounded={4} background="#FFFFFF" color="#03C75A" />
+              <span>네이버로 로그인</span>
+            </SocialButton>
+          ) : null}
         </div>
 
         <div className="as-foot">

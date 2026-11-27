@@ -218,7 +218,8 @@ export default function JoinSelect() {
         <div className="as-divider">SNS 계정으로 가입</div>
 
         <div className="js-social-row">
-          {socialProviders.map((provider) => {
+          {/* 네이버 키가 없으면(검수 전 배포 등) 네이버 버튼을 숨긴다 */}
+          {socialProviders.filter((p) => p.id !== "naver" || NAVER_CLIENT_ID).map((provider) => {
             const Icon = provider.icon;
             return (
               <button
