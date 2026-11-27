@@ -267,6 +267,17 @@ def _build_provider() -> PosterImageProvider:
         )
 
         return build_bedrock_provider()
+    if provider_name == "cloudflare":
+        from pupoo_ai.app.features.poster.provider.cloudflare_image_provider import (
+            CloudflarePosterImageProvider,
+        )
+
+        return CloudflarePosterImageProvider(
+            account_id=settings.poster_cf_account_id,
+            api_token=settings.poster_cf_api_token,
+            cf_model=settings.poster_cf_model,
+            timeout_seconds=settings.poster_timeout_seconds,
+        )
     if provider_name in {"free", "pollinations"}:
         from pupoo_ai.app.features.poster.provider.free_image_provider import (
             FreePosterImageProvider,
