@@ -5,6 +5,9 @@ import com.popups.pupoo.common.exception.ErrorCode;
 import com.popups.pupoo.user.domain.model.User;
 import com.popups.pupoo.user.dto.UserCreateRequest;
 import com.popups.pupoo.user.persistence.UserRepository;
+import com.popups.pupoo.user.social.domain.enums.SocialProvider;
+import com.popups.pupoo.user.social.domain.model.SocialAccount;
+import com.popups.pupoo.user.social.persistence.SocialAccountRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -21,13 +24,15 @@ import static org.mockito.Mockito.when;
 class UserServiceTest {
 
     private UserRepository userRepository;
+    private SocialAccountRepository socialAccountRepository;
     private UserService userService;
 
     @BeforeEach
     void setUp() {
         userRepository = mock(UserRepository.class);
         PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
-        userService = new UserService(userRepository, passwordEncoder);
+        socialAccountRepository = mock(SocialAccountRepository.class);
+        userService = new UserService(userRepository, passwordEncoder, socialAccountRepository);
     }
 
     @Test
@@ -44,6 +49,22 @@ class UserServiceTest {
 
         assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.DUPLICATE_PHONE);
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    void duplicatePhoneMessageTellsWhichSocialAccountWasUsed() {
+        when(userRepository.countByNormalizedPhoneVariants(any(), any())).thenReturn(1L);
+        when(userRepository.findUserIdsByNormalizedPhoneVariants(any(), any())).thenReturn(java.util.List.of(7L));
+        when(socialAccountRepository.findAllByUserId(7L))
+                .thenReturn(java.util.List.of(new SocialAccount(7L, SocialProvider.NAVER, "uid")));
+
+        BusinessException exception = assertThrows(
+                BusinessException.class,
+                () -> userService.validateSignupAvailability("", "tester", "010-1234-5678")
+        );
+
+        assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.DUPLICATE_PHONE);
+        assertThat(exception.getMessage()).isEqualTo("이미 네이버 계정으로 가입된 전화번호입니다. 네이버로 로그인해 주세요.");
     }
 
     @Test

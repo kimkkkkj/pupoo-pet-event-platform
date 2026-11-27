@@ -36,6 +36,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
     long countByNormalizedPhoneVariants(@Param("normalizedPhone") String normalizedPhone,
                                         @Param("alternatePhone") String alternatePhone);
 
+    @Query(value = """
+            select u.user_id
+              from users u
+             where replace(replace(replace(u.phone, '-', ''), ' ', ''), '+', '') in (:normalizedPhone, :alternatePhone)
+            """, nativeQuery = true)
+    List<Long> findUserIdsByNormalizedPhoneVariants(@Param("normalizedPhone") String normalizedPhone,
+                                                    @Param("alternatePhone") String alternatePhone);
+
     @Query("select u.showPet from User u where u.userId = :userId")
     Boolean findShowPetByUserId(@Param("userId") Long userId);
 
