@@ -528,6 +528,9 @@ def main():
         i = j + 1
 
     with open(OUT, "w", encoding="utf-8") as f:
+        # mysql 클라이언트 기본 문자셋(latin1)에서도 한글이 깨지지 않게
+        if not out_lines or not out_lines[0].startswith("SET NAMES"):
+            f.write("SET NAMES utf8mb4;\n")
         f.write("\n".join(out_lines))
 
     # report
