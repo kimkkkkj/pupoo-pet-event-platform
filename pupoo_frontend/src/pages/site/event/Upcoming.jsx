@@ -388,15 +388,27 @@ export default function Upcoming() {
       returnUrl: location?.pathname || "/",
     });
 
+    // 참가비가 있을 때만 결제 화면으로 간다 (무료 행사는 신청만으로 끝)
+    const goNext = (doneMessage) => {
+      if (amount > 0) navigate(`/payment/checkout?${params.toString()}`);
+      else window.alert(doneMessage);
+    };
+
     setSubmittingId(ev.id);
     try {
       await axiosInstance.post("/api/event-registrations", {
         eventId: Number(ev.id),
       });
-      navigate(`/payment/checkout?${params.toString()}`);
+      goNext("사전신청이 완료되었습니다.");
     } catch (e) {
-      if (e?.response?.status === 409) {
-        navigate(`/payment/checkout?${params.toString()}`);
+      const errorCode =
+        e?.response?.data?.error?.code || e?.response?.data?.errorCode;
+      if (e?.response?.status === 409 && errorCode === "E4093") {
+        // 신청 기간이 아닌 행사 (종료·마감 등)
+        window.alert("지금은 신청할 수 없는 행사입니다.");
+      } else if (e?.response?.status === 409) {
+        // 이미 신청한 행사: 결제가 남아 있으면 이어서 결제
+        goNext("이미 신청한 행사입니다.");
       } else if (e?.response?.status === 401) {
         navigate("/auth/login", {
           state: { from: `${location.pathname}${location.search}` },
