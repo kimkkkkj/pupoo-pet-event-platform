@@ -1,0 +1,54 @@
+# kgjdev.com 한 도메인에서 경로로 프로젝트를 나눈다
+#   kgjdev.com/pupoo/       → 푸푸 프론트 (SPA)
+#   kgjdev.com/pupoo/api/*  → 푸푸 백엔드 (/pupoo 를 떼고 /api/* 로 전달)
+#   kgjdev.com/mama/        → 다른 프로젝트 (나중에 아래 주석 블록을 풀어서 추가)
+# DOMAIN, BASE_PATH 는 docker-compose.yml 에서 환경 변수로 들어온다 (예: kgjdev.com, /pupoo)
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# /pupoo → /pupoo/
+	redir {$BASE_PATH} {$BASE_PATH}/ 308
+
+	# 백엔드 API / 업로드 이미지
+	@pupoo_backend path {$BASE_PATH}/api/* {$BASE_PATH}/uploads/* {$BASE_PATH}/static/*
+	handle @pupoo_backend {
+		uri strip_prefix {$BASE_PATH}
+		reverse_proxy backend:8080
+	}
+
+	# 프론트(SPA): 없는 경로는 index.html 로 넘겨 React Router 가 처리
+	handle_path {$BASE_PATH}/* {
+		root * /srv/pupoo
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+
+	# 다른 프로젝트 예시 (같은 서버에서 컨테이너로 띄울 때)
+	# redir /mama /mama/ 308
+	# handle_path /mama/* {
+	# 	reverse_proxy mama-web:80
+	# }
+
+	# 루트는 지금은 푸푸로 보낸다 (나중에 포트폴리오 소개 페이지로 바꾸기 쉽게 302)
+	handle / {
+		redir {$BASE_PATH}/ 302
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+
+# www.kgjdev.com → kgjdev.com
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

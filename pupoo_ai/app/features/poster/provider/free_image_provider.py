@@ -47,12 +47,14 @@ _PIL_FORMAT = {"png": "PNG", "jpeg": "JPEG", "webp": "WEBP"}
 
 # 한글 지원 폰트 후보(로컬 Windows 우선, 컨테이너/리눅스 폴백)
 _FONT_BOLD_CANDIDATES = [
+    "/usr/share/fonts/truetype/nanum/NanumSquareB.ttf",
     r"C:\Windows\Fonts\malgunbd.ttf",
-    r"C:\Windows\Fonts\malgun.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
     "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+    r"C:\Windows\Fonts\malgun.ttf",
 ]
 _FONT_REGULAR_CANDIDATES = [
+    "/usr/share/fonts/truetype/nanum/NanumSquareR.ttf",
     r"C:\Windows\Fonts\malgun.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
@@ -156,8 +158,8 @@ class FreePosterImageProvider:
     @staticmethod
     def _space_hint(template: str) -> str:
         if template == "top":
-            return "Keep the upper third calm and simple, like open sky or soft blur, with the animals in the lower two thirds."
-        return "Keep the lower third calm and simple, like soft grass or blur, with the animals in the upper two thirds."
+            return "Main subject in the lower half, simple open sky or soft blur in the top third."
+        return "Main subject in the upper half, simple soft ground or blur in the bottom third."
 
     # --- 배경 생성 -------------------------------------------------
     def _translate_to_english(self, text: str) -> str:
@@ -232,35 +234,29 @@ class FreePosterImageProvider:
             return text
 
     def _background_prompt(self, request: PosterProviderRequest, template: str = "band") -> str:
-        # 사용자가 입력한 프롬프트(extraPrompt→tone)와 설명(description→subtitle)을 장면의 주연으로 사용한다.
-        # 주의: 한글 제목은 모델이 깨진 글자로 그리므로 장면 묘사에는 넣지 않는다.
+        # 사용자가 입력한 프롬프트(extraPrompt→tone)와 설명(description→subtitle)을 그림의 주인공으로 맨 앞에 둔다.
+        # 한글 제목은 모델이 깨진 글자로 그리므로 장면 묘사에는 넣지 않는다.
+        # 프롬프트가 길면 무료 모델이 앞부분만 따르거나 요청이 실패하므로 짧게 유지한다.
         direction = (request.tone or "").strip()
         desc = (request.overlay_subtitle or "").strip()
         colors = ", ".join(c for c in [request.primary_color, request.secondary_color] if c)
 
-        default_scene = "cute happy dogs and cats at a warm festive outdoor pet event, pastel bokeh lights"
-        scene_bits = [b for b in [direction, desc] if b]
-        scene_raw = ", ".join(scene_bits)
+        default_scene = "happy dogs and cats playing together at a sunny outdoor pet festival"
+        scene_raw = ", ".join(b for b in [direction, desc] if b)
         scene = self._translate_to_english(scene_raw) if scene_raw else default_scene
-        # 번역에 실패해 한글이 남으면 모델이 엉뚱한 장면(사람 등)을 그리므로 기본 장면을 쓴다.
+        # 번역에 실패해 한글이 남으면 모델이 엉뚱한 장면을 그리므로 기본 장면을 쓴다.
         if _has_korean(scene):
             scene = default_scene
 
         parts = [
-            # 어떤 분위기를 입력해도 주인공은 반려동물이 되도록 문장 앞에 고정한다.
-            "A premium illustrated poster background for a pet festival, featuring adorable dogs and cats as the main subject.",
-            f"Scene and mood: {scene}.",
-            "Clean modern illustration, soft cinematic lighting, high detail, cohesive composition.",
+            f"{scene.rstrip('.')}.",
+            "Cute pet-themed festival poster illustration, adorable animals, soft warm lighting, rich detail, clean composition.",
         ]
         if colors:
-            parts.append(f"Color palette: {colors}.")
+            parts.append(f"Color palette {colors}.")
         parts.append(self._space_hint(template))
-        parts.append(
-            "CRITICAL: a pure decorative background only. "
-            "Absolutely no text, no letters, no hangul, no words, no numbers, "
-            "no signs, no banners, no posters, no flags, no labels, no logos, no watermark anywhere."
-        )
-        return " ".join(parts)
+        parts.append("No text, no letters, no words, no logos, no watermark.")
+        return " ".join(parts)[:900]
 
     def _fetch_background(
         self, request: PosterProviderRequest, width: int, height: int, template: str = "band"
@@ -369,6 +365,15 @@ class FreePosterImageProvider:
         return self._compose_band(background, request, width, height)
 
     @staticmethod
+    def _soft_text(canvas: Image.Image, xy: tuple[int, int], text: str, font, fill="#FFFFFF") -> None:
+        """글자 뒤에 부드럽게 번지는 그림자를 깔고 글자를 쓴다 (사진 위에서도 읽히게)."""
+        shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).text((xy[0], xy[1] + 2), text, font=font, fill=(0, 0, 0, 150))
+        radius = max(4, getattr(font, "size", 40) // 12)
+        canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(radius)))
+        ImageDraw.Draw(canvas).text(xy, text, font=font, fill=fill)
+
+    @staticmethod
     def _line_h(font: ImageFont.ImageFont) -> int:
         ascent, descent = font.getmetrics()
         return ascent + descent
@@ -460,8 +465,7 @@ class FreePosterImageProvider:
         y += eyebrow_h + gap
 
         for line in title_lines:
-            draw.text((margin + 3, y + 3), line, font=title_font, fill=(0, 0, 0, 120))
-            draw.text((margin, y), line, font=title_font, fill="#FFFFFF")
+            self._soft_text(canvas, (margin, y), line, title_font)
             y += title_lh
         y += gap
 
@@ -487,7 +491,7 @@ class FreePosterImageProvider:
         strip_h = int(height * 0.13)
         canvas = Image.alpha_composite(
             background.convert("RGBA"),
-            self._scrim(width, height, from_y=int(height * 0.46), to_y=int(height * 0.04), max_alpha=205),
+            self._scrim(width, height, from_y=int(height * 0.5), to_y=0, max_alpha=165),
         )
         draw = ImageDraw.Draw(canvas)
         margin = int(width * 0.08)
@@ -507,14 +511,13 @@ class FreePosterImageProvider:
         title_font, title_lines = self._fit_title(draw, title, max_w, width // 8, width // 13)
         title_lh = int(self._line_h(title_font) * 1.06)
         for line in title_lines:
-            draw.text((margin + 3, y + 3), line, font=title_font, fill=(0, 0, 0, 120))
-            draw.text((margin, y), line, font=title_font, fill="#FFFFFF")
+            self._soft_text(canvas, (margin, y), line, title_font)
             y += title_lh
 
         # 아래: 흰 정보 띠 (날짜 | 장소)
         top = height - strip_h
         draw.rectangle([0, top, width, height], fill="#FFFFFF")
-        draw.rectangle([0, top, int(width * 0.018), height], fill=accent)
+        draw.rectangle([0, top, width, top + max(4, height // 300)], fill=accent)
         value_font = _load_font(max(18, width // 26), bold=True)
         cy = top + strip_h // 2
         items = [v for v in [date_text, location] if v]

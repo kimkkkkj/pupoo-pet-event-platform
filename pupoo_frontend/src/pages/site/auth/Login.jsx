@@ -8,6 +8,7 @@ import { clearAllSocialJoinState } from "./socialJoinStorage";
 import { resolveGoogleRedirectUri } from "./googleRedirectUri";
 import { Bell, CalendarCheck, Eye, EyeOff, Lock, Mail, PawPrint } from "lucide-react";
 import AuthSplitLayout from "./AuthSplitLayout";
+import { appOrigin, withBase } from "../../../shared/config/basePath";
 
 // 아이디 저장: 체크하고 로그인하면 이메일을 이 브라우저에 기억한다
 const SAVED_EMAIL_KEY = "pupoo_saved_email";
@@ -111,9 +112,9 @@ const LoginPage = ({ leftBgImage = null }) => {
   const location = useLocation();
   const { login } = useAuth();
 
-  const kakaoRedirectUri = `${window.location.origin}/auth/kakao/callback`;
+  const kakaoRedirectUri = `${appOrigin()}/auth/kakao/callback`;
   const KAKAO_REST_KEY = import.meta.env.VITE_KAKAO_REST_KEY;
-  const naverRedirectUri = `${window.location.origin}/naver/callback`;
+  const naverRedirectUri = `${appOrigin()}/naver/callback`;
   const NAVER_CLIENT_ID = import.meta.env.VITE_NAVER_CLIENT_ID;
   const resolvePostLoginRedirect = () => {
     const target =
@@ -348,7 +349,7 @@ const LoginPage = ({ leftBgImage = null }) => {
             아이디 저장
           </label>
           <a
-            href="/auth/find-password"
+            href={withBase("/auth/find-password")}
             className="as-link"
             onClick={(e) => {
               e.preventDefault();
@@ -379,16 +380,19 @@ const LoginPage = ({ leftBgImage = null }) => {
             <GoogleIcon />
             <span>Google로 로그인</span>
           </SocialButton>
-          <SocialButton onClick={handleNaverLogin} style={{ background: "#03C75A", color: "#FFFFFF" }}>
-            <NaverBrandMark size={20} rounded={4} background="#FFFFFF" color="#03C75A" />
-            <span>네이버로 로그인</span>
-          </SocialButton>
+          {/* 네이버 키가 없으면(검수 전 배포 등) 버튼을 숨긴다 */}
+          {NAVER_CLIENT_ID ? (
+            <SocialButton onClick={handleNaverLogin} style={{ background: "#03C75A", color: "#FFFFFF" }}>
+              <NaverBrandMark size={20} rounded={4} background="#FFFFFF" color="#03C75A" />
+              <span>네이버로 로그인</span>
+            </SocialButton>
+          ) : null}
         </div>
 
         <div className="as-foot">
           아직 회원이 아니신가요?
           <a
-            href="/auth/join/joinselect"
+            href={withBase("/auth/join/joinselect")}
             onClick={(e) => {
               e.preventDefault();
               navigate("/auth/join/joinselect");

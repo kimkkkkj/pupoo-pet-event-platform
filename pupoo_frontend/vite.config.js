@@ -21,7 +21,14 @@ function escapeRegex(value) {
 const apiPrefix = normalizeProxyPrefix(process.env.VITE_API_BASE_URL, "/api");
 const aiPrefix = normalizeProxyPrefix(process.env.VITE_AI_BASE_URL, "/internal");
 
+// 하위 경로 배포용 (예: VITE_BASE_PATH=/pupoo → kgjdev.com/pupoo). 비우면 루트("/").
+function normalizeBasePath(value) {
+  const trimmed = String(value || "").trim().replace(/^\/+|\/+$/g, "");
+  return trimmed ? `/${trimmed}/` : "/";
+}
+
 export default defineConfig({
+  base: normalizeBasePath(process.env.VITE_BASE_PATH),
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

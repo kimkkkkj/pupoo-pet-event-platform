@@ -1,3 +1,5 @@
+-- docker-entrypoint-initdb.d 의 mysql 클라이언트는 기본 latin1 이라 한글이 깨진다 → 반드시 첫 줄에서 utf8mb4 지정
+SET NAMES utf8mb4;
 SET SQL_SAFE_UPDATES = 0;
 SET FOREIGN_KEY_CHECKS = 0;
 DELETE FROM ai_prediction_logs;

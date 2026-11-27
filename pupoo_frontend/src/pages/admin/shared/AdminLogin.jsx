@@ -8,6 +8,7 @@ import {
   clearToken,
   adminNoticeApi,
 } from "../../../api/noticeApi";
+import { withBase } from "../../../shared/config/basePath";
 
 const BRAND = "#0459F7";
 const BRAND_DARK = "#0348C9";
@@ -82,7 +83,7 @@ export default function AdminLogin() {
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 400, margin: "0 20px" }}>
         {/* 로고 */}
         <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <img src="/bottom_logo.png" alt="PuPoo" style={{ height: 44, objectFit: "contain", display: "block", margin: "0 auto" }} />
+          <img src={withBase("/bottom_logo.png")} alt="PuPoo" style={{ height: 44, objectFit: "contain", display: "block", margin: "0 auto" }} />
           <div style={{ fontSize: 13.5, color: "rgba(255,255,255,0.72)", marginTop: 8, fontWeight: 500 }}>
             반려동물 행사 관리 플랫폼
           </div>

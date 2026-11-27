@@ -14,6 +14,7 @@ import { adminNoticeApi, getToken, clearToken } from "./api/noticeApi";
 
 import { getSocialJoinState } from "./pages/site/auth/socialJoinStorage";
 import { installImageFallback } from "./shared/utils/imageFallback";
+import { withBase } from "./shared/config/basePath";
 
 const Dashboard = lazy(() => import("./pages/admin/dashboard/Dashboard"));
 const BoardManage = lazy(() => import("./pages/admin/board/boardManage"));
@@ -243,7 +244,7 @@ function LegacyProgramRedirect() {
 // 브라우저 탭: 관리자 화면은 사용자 사이트와 헷갈리지 않게 제목을 바꾸고 파비콘을 뺀다.
 const SITE_TITLE = "pupoo | 반려동물과 함께 가는 행사";
 const ADMIN_TITLE = "pupoo 관리자 | 운영 콘솔";
-const SITE_FAVICON = "/favicon2.ico";
+const SITE_FAVICON = withBase("/favicon2.ico");
 
 function DocumentMeta() {
   const { pathname } = useLocation();

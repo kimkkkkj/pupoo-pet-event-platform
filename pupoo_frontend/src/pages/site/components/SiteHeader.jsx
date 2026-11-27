@@ -9,6 +9,7 @@ import {
 } from "../../../app/http/notificationApi";
 import { eventApi } from "../../../app/http/eventApi";
 import { toPublicAssetUrl } from "../../../shared/utils/publicAssetUrl";
+import { withBase } from "../../../shared/config/basePath";
 
 const FONT = "'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
 
@@ -35,7 +36,7 @@ const megaMenuData = {
       },
     ],
     promo: {
-      image: "/promo_event.jpg",
+      image: withBase("/promo_event.jpg"),
       title: "행사 안내",
       desc: "Pupoo의 주요 행사와 프로그램을 한눈에 확인하세요.",
       icon: "event",
@@ -60,7 +61,7 @@ const megaMenuData = {
       },
     ],
     promo: {
-      image: "/promo_community.jpg",
+      image: withBase("/promo_community.jpg"),
       title: "커뮤니티",
       desc: "참여 후기와 유용한 정보를 커뮤니티에서 확인하세요.",
       icon: "community",
@@ -83,7 +84,7 @@ const megaMenuData = {
       },
     ],
     promo: {
-      image: "/promo_registration.jpg",
+      image: withBase("/promo_registration.jpg"),
       title: "참가 신청",
       desc: "참가 신청부터 현장 이용까지 빠르게 확인하세요.",
       icon: "registration",
@@ -102,7 +103,7 @@ const megaMenuData = {
       },
     ],
     promo: {
-      image: "/promo_realtime.jpg",
+      image: withBase("/promo_realtime.jpg"),
       title: "실시간 현황",
       desc: "행사장의 주요 지표를 실시간으로 확인할 수 있습니다.",
       icon: "realtime",
@@ -1231,7 +1232,7 @@ export default function PupooHeader() {
               }}
             >
               <img
-                src={isLight ? "/logo_white7.png" : "/logo_olive7.png"}
+                src={withBase(isLight ? "/logo_white7.png" : "/logo_olive7.png")}
                 alt="Pupoo"
                 style={{
                   height: isMobile ? 26 : isTablet ? 28 : 34,

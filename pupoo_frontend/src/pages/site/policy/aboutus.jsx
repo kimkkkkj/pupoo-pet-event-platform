@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { withBase } from "../../../shared/config/basePath";
 
 const FONT = "'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
 
@@ -821,7 +822,7 @@ export default function AboutUs() {
           <p className="au-cta-desc">
             Pupoo와 함께 더 나은<br className="au-mob-br" /> 행사 경험을 시작하세요.
           </p>
-          <a href="/registration/apply" style={{ textDecoration: "none" }}>
+          <a href={withBase("/registration/apply")} style={{ textDecoration: "none" }}>
             <button className="au-cta-btn" type="button">
               시작하기
               <span style={{ fontSize: 20 }}>→</span>

@@ -1,0 +1,9 @@
+# web.Dockerfile 전용: 프론트 소스와 Caddyfile 만 빌드 context 로 보낸다
+*
+!pupoo_frontend/
+!deploy/Caddyfile
+pupoo_frontend/node_modules
+pupoo_frontend/dist
+pupoo_frontend/.env*
+pupoo_frontend/.idea
+pupoo_frontend/.claude

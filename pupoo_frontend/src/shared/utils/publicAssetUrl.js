@@ -1,4 +1,5 @@
 import { buildAssetUrl, getConfiguredAssetBaseUrl } from "../config/requestUrl";
+import { withBase } from "../config/basePath";
 
 const ABSOLUTE_URL_RE = /^https?:\/\//i;
 const SPECIAL_URL_RE = /^(data|blob):/i;
@@ -69,10 +70,15 @@ export function toPublicAssetUrl(rawUrl) {
   }
 
   if (!shouldUseCdnBase(raw)) {
-    return raw;
+    return withBase(raw);
   }
 
-  return buildAssetUrl(CDN_BASE_URL, raw);
+  return withAppBase(buildAssetUrl(CDN_BASE_URL, raw));
+}
+
+// CDN 주소가 없을 때 /uploads·/static 같은 상대경로는 앱 경로(/pupoo) 아래로 보낸다.
+function withAppBase(url) {
+  return CDN_BASE_URL ? url : withBase(url);
 }
 
 export function resolveImageUrl(
@@ -86,7 +92,7 @@ export function resolveImageUrl(
   }
 
   if (shouldUseCdnBase(raw)) {
-    return buildAssetUrl(CDN_BASE_URL, raw);
+    return withAppBase(buildAssetUrl(CDN_BASE_URL, raw));
   }
 
   return toPublicAssetUrl(rawUrl) || toPublicAssetUrl(fallbackUrl) || fallbackUrl;

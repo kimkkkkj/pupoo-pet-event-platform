@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     poster_free_base_url: str = "https://image.pollinations.ai/prompt"
     poster_free_model: str = "flux"
     poster_free_token: str = ""
+    # "cloudflare": Cloudflare Workers AI FLUX (무료 한도 하루 1만 뉴런 ≈ 100장 이상)
+    poster_cf_account_id: str = ""
+    poster_cf_api_token: str = ""
+    poster_cf_model: str = "@cf/black-forest-labs/flux-1-schnell"
     poster_default_width: int = 400
     poster_default_height: int = 847
     poster_storage_prefix: str = "posters/generated"

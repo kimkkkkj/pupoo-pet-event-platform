@@ -7,6 +7,7 @@ import {
   clearAllSocialJoinState,
   setSocialJoinState,
 } from "./socialJoinStorage";
+import SocialAuthPending from "./SocialAuthPending";
 import { resolveGoogleRedirectUri } from "./googleRedirectUri";
 
 const GOOGLE_CODE_GUARD_KEY = "google_oauth_code_guard";
@@ -151,55 +152,5 @@ export default function GoogleCallback() {
     run();
   }, [location.search, login, navigate, redirectUri]);
 
-  return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        background:
-          "linear-gradient(135deg, #f8faf5 0%, #f0f4e8 50%, #e8edd9 100%)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 99999,
-        fontFamily: "'Pretendard Variable', 'Pretendard', -apple-system, sans-serif",
-      }}
-    >
-      <div
-        style={{
-          width: 80,
-          height: 80,
-          borderRadius: 24,
-          background: "#fff",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          marginBottom: 24,
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            width: 36,
-            height: 36,
-            border: "3px solid #e5e7eb",
-            borderTopColor: "#90C450",
-            borderRadius: "50%",
-            animation: "gcb-spin .8s cubic-bezier(.4,0,.2,1) infinite",
-          }}
-        />
-      </div>
-      <div style={{ fontSize: 18, fontWeight: 700, color: "#1a1a1a", marginBottom: 6 }}>
-        구글 로그인 처리 중
-      </div>
-      <div style={{ fontSize: 14, color: "#9ca3af" }}>
-        계정을 확인하고 있습니다.
-      </div>
-      <style>{`
-        @keyframes gcb-spin { to { transform: rotate(360deg); } }
-      `}</style>
-    </div>
-  );
+  return <SocialAuthPending provider="google" />;
 }

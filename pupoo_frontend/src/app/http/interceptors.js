@@ -4,11 +4,22 @@ import {
   hasRecoverableSession,
   recoverSessionAccessToken,
 } from "./authSession";
+import { BASE_PATH } from "../../shared/config/basePath";
+
+// 하위 경로 배포(/pupoo/api/...)에서도 경로 판별은 /api/... 기준으로 한다.
+function stripBasePath(path) {
+  if (BASE_PATH && path.startsWith(`${BASE_PATH}/api/`)) {
+    return path.slice(BASE_PATH.length);
+  }
+  return path;
+}
 
 function normalizeUrlPath(url) {
-  return String(url || "")
-    .replace(/^https?:\/\/[^/]+/i, "")
-    .split("?")[0];
+  return stripBasePath(
+    String(url || "")
+      .replace(/^https?:\/\/[^/]+/i, "")
+      .split("?")[0],
+  );
 }
 
 function matchesPrefix(path, prefixes = []) {

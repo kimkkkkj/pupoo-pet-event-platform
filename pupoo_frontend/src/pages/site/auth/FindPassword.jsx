@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { KeyRound, Mail, MailCheck, ShieldCheck, Smartphone } from "lucide-react";
 import { authApi } from "./api/authApi";
 import AuthSplitLayout, { AUTH_IMAGES } from "./AuthSplitLayout";
+import { withBase } from "../../../shared/config/basePath";
 
 const PASSWORD_RESET_CONTEXT_KEY = "password_reset_context";
 
@@ -209,7 +210,7 @@ export default function FindPassword() {
       <div className="as-foot">
         비밀번호가 기억나셨나요?
         <a
-          href="/auth/login"
+          href={withBase("/auth/login")}
           onClick={(e) => {
             e.preventDefault();
             navigate("/auth/login");

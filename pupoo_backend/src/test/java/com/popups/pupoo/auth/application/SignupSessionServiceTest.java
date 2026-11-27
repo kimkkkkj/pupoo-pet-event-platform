@@ -68,7 +68,8 @@ class SignupSessionServiceTest {
                 "dev",
                 "dev",
                 true,
-                1209600
+                1209600,
+                "/api/auth"
         );
     }
 

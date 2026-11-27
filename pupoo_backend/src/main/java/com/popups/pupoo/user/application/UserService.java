@@ -10,6 +10,10 @@ import com.popups.pupoo.user.dto.UserCreateRequest;
 import com.popups.pupoo.user.dto.UserMeResponse;
 import com.popups.pupoo.user.dto.UserUpdateRequest;
 import com.popups.pupoo.user.persistence.UserRepository;
+import com.popups.pupoo.user.social.domain.enums.SocialProvider;
+import com.popups.pupoo.user.social.persistence.SocialAccountRepository;
+
+import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,13 +32,16 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final SocialAccountRepository socialAccountRepository;
 
     public UserService(
             UserRepository userRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            SocialAccountRepository socialAccountRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.socialAccountRepository = socialAccountRepository;
     }
 
     @Transactional(readOnly = true)
@@ -42,6 +49,40 @@ public class UserService {
         String value = nickname == null ? "" : nickname.trim();
         if (value.isBlank()) return false;
         return !userRepository.existsByNickname(value);
+    }
+
+    /**
+     * 이미 가입된 전화번호일 때, 어느 방법(카카오·구글·네이버·이메일)으로 가입했는지 알려 주는 문구를 만든다.
+     */
+    private String duplicatePhoneMessage(String normalizedPhone) {
+        try {
+            List<Long> userIds = userRepository.findUserIdsByNormalizedPhoneVariants(
+                    normalizedPhone, toAlternatePhone(normalizedPhone));
+            if (userIds == null || userIds.isEmpty()) {
+                return DUPLICATE_PHONE_MESSAGE;
+            }
+            List<String> providers = socialAccountRepository.findAllByUserId(userIds.get(0)).stream()
+                    .map(account -> providerLabel(account.getProvider()))
+                    .distinct()
+                    .toList();
+            if (providers.isEmpty()) {
+                return "이미 이메일로 가입된 전화번호입니다. 이메일로 로그인해 주세요.";
+            }
+            String joined = String.join("·", providers);
+            return "이미 " + joined + " 계정으로 가입된 전화번호입니다. " + providers.get(0) + "로 로그인해 주세요.";
+        } catch (RuntimeException e) {
+            return DUPLICATE_PHONE_MESSAGE;
+        }
+    }
+
+    private static String providerLabel(SocialProvider provider) {
+        if (provider == null) return "소셜";
+        return switch (provider) {
+            case KAKAO -> "카카오";
+            case GOOGLE -> "구글";
+            case NAVER -> "네이버";
+            case APPLE -> "애플";
+        };
     }
 
     @Transactional(readOnly = true)
@@ -55,7 +96,7 @@ public class UserService {
         }
         if (!normalizedPhone.isBlank()
                 && userRepository.countByNormalizedPhoneVariants(normalizedPhone, toAlternatePhone(normalizedPhone)) > 0) {
-            throw new BusinessException(ErrorCode.DUPLICATE_PHONE, DUPLICATE_PHONE_MESSAGE);
+            throw new BusinessException(ErrorCode.DUPLICATE_PHONE, duplicatePhoneMessage(normalizedPhone));
         }
         if (!nicknameValue.isBlank() && userRepository.existsByNickname(nicknameValue)) {
             throw new BusinessException(ErrorCode.DUPLICATE_NICKNAME, DUPLICATE_NICKNAME_MESSAGE);

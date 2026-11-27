@@ -25,6 +25,7 @@ import ds from "../shared/designTokens";
 import { countAdminStatuses, resolveAdminStatus } from "../shared/adminStatus";
 import { axiosInstance } from "../../../app/http/axiosInstance";
 import { getToken, clearToken } from "../../../api/noticeApi";
+import { withBase } from "../../../shared/config/basePath";
 const HomeDashboard = lazy(() => import("./HomeDashboard"));
 const TodayDashboard = lazy(() => import("./TodayDashboard"));
 const AdminChatBot = lazy(() => import("./AdminChatBot"));
@@ -52,9 +53,10 @@ const DASHBOARD_TARGET_EVENT = "pupoo-admin-dashboard-target";
 
 
 const globalStyles = `
-.adm-site-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: ${ds.rs}px;
-  border: 1px solid ${ds.line}; color: ${ds.ink2}; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
-.adm-site-link:hover { background: ${ds.lineSoft}; color: ${ds.ink}; border-color: rgba(255,255,255,.16); }
+.adm-site-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: ${ds.rs}px;
+  border: 1px solid #3D4550; background: #262C33; color: ${ds.ink}; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; }
+.adm-site-link:hover { background: #2F363E; border-color: #5A6470; }
+.adm-site-link:focus-visible { outline: 2px solid ${ds.brand}; outline-offset: 2px; }
 @keyframes bellRing {
   0%   { transform: rotate(0deg); }
   10%  { transform: rotate(14deg); }
@@ -521,7 +523,7 @@ export default function Dashboard() {
 
   const logout = () => {
     clearToken();
-    window.location.href = "/admin/login";
+    window.location.href = withBase("/admin/login");
   };
   const contentPadX = isHandset ? 14 : isTablet ? 22 : 32;
 
@@ -582,7 +584,7 @@ export default function Dashboard() {
             title="관리자 홈으로"
             style={{ display: "flex", alignItems: "center", padding: 0, border: "none", background: "none", cursor: "pointer" }}
           >
-            <img src="/logo_white7.png" alt="pupoo" style={{ height: 24, objectFit: "contain" }} />
+            <img src={withBase("/logo_white7.png")} alt="pupoo" style={{ height: 24, objectFit: "contain" }} />
           </button>
           <span
             style={{
@@ -822,7 +824,7 @@ export default function Dashboard() {
           </div>
           {!isHandset && <TodayDate />}
           <a
-            href="/"
+            href={withBase("/")}
             target="_blank"
             rel="noopener noreferrer"
             className="adm-site-link"

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, KeyRound, Lock, Mail, ShieldCheck } from "lucide-react";
 import { authApi, normalizeApiError } from "./api/authApi";
 import AuthSplitLayout, { AUTH_IMAGES } from "./AuthSplitLayout";
+import { withBase } from "../../../shared/config/basePath";
 
 const PASSWORD_RESET_CONTEXT_KEY = "password_reset_context";
 
@@ -183,7 +184,7 @@ export default function ResetPassword() {
       <div className="as-foot">
         로그인 화면으로 돌아갈까요?
         <a
-          href="/auth/login"
+          href={withBase("/auth/login")}
           onClick={(e) => {
             e.preventDefault();
             navigate("/auth/login");

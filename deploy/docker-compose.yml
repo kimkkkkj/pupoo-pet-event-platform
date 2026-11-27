@@ -1,0 +1,127 @@
+# 서버 1대(Lightsail 2GB)에 전체 서비스를 올리는 포트폴리오용 배포 구성
+#   web(Caddy: HTTPS + kgjdev.com/pupoo 프론트 + /pupoo/api 프록시) → backend → ai / mysql / redis
+# 사용법은 deploy/README.md 참고
+name: pupoo
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-pupoo}
+      MYSQL_USER: ${DB_USER:-pupoo}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?deploy/.env 에 DB_PASSWORD 를 설정하세요}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?deploy/.env 에 DB_ROOT_PASSWORD 를 설정하세요}
+      TZ: Asia/Seoul
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+09:00
+      # 작은 서버용 메모리 절약 설정
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max-connections=60
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 볼륨이 비어 있을 때(최초 1회)만 실행된다
+      - ../db/pupoo_schema_v6.7.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../db/pupoo_seed_demo.sql:/docker-entrypoint-initdb.d/02_seed_demo.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    mem_limit: 450m
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    mem_limit: 96m
+
+  ai:
+    build: ../pupoo_ai
+    restart: unless-stopped
+    env_file: ./ai.env
+    environment:
+      PORT: 8000
+      TZ: Asia/Seoul
+      PUPOO_AI_REDIS_URL: redis://redis:6379/0
+      PUPOO_AI_DB_HOST: mysql
+      PUPOO_AI_DB_PORT: 3306
+      PUPOO_AI_DB_NAME: ${DB_NAME:-pupoo}
+      PUPOO_AI_DB_USER: ${DB_USER:-pupoo}
+      PUPOO_AI_DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    mem_limit: 600m
+
+  backend:
+    build: ../pupoo_backend
+    restart: unless-stopped
+    env_file: ./backend.env
+    environment:
+      TZ: Asia/Seoul
+      SPRING_PROFILES_ACTIVE: prod
+      JAVA_OPTS: -Dfile.encoding=UTF-8 -Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${DB_NAME:-pupoo}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-pupoo}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATASOURCE_HIKARI_MAX_POOL_SIZE: 8
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      AI_SERVICE_BASE_URL: http://ai:8000
+      AI_MODERATION_BASE_URL: http://ai:8000
+      APP_CORS_ALLOWED_ORIGIN_PATTERNS: https://${DOMAIN},https://www.${DOMAIN},http://localhost:5173
+      # 프론트 주소 = 도메인 + 하위 경로 (카카오페이 콜백 등 기본값이 여기서 만들어진다)
+      APP_FRONTEND_BASE_URL: https://${DOMAIN}${BASE_PATH:-/pupoo}
+      APP_STORAGE_PUBLIC_BASE_URL: https://${DOMAIN}${BASE_PATH:-/pupoo}
+      VERIFICATION_EMAIL_BASE_URL: https://${DOMAIN}${BASE_PATH:-/pupoo}
+      # 브라우저가 보는 API 경로가 /pupoo/api/... 라서 리프레시 쿠키 경로도 맞춘다
+      AUTH_REFRESH_COOKIE_PATH: ${BASE_PATH:-/pupoo}/api/auth
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      ai:
+        condition: service_started
+    mem_limit: 800m
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        BASE_PATH: ${BASE_PATH:-/pupoo}
+        VITE_MEDIA_BASE_URL: ${VITE_MEDIA_BASE_URL:-}
+        VITE_KAKAO_REST_KEY: ${VITE_KAKAO_REST_KEY:-}
+        VITE_NAVER_CLIENT_ID: ${VITE_NAVER_CLIENT_ID:-}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_KAKAO_MAP_KEY: ${VITE_KAKAO_MAP_KEY:-}
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?deploy/.env 에 DOMAIN 을 설정하세요}
+      BASE_PATH: ${BASE_PATH:-/pupoo}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - backend
+    mem_limit: 128m
+
+volumes:
+  mysql-data:
+  uploads:
+  caddy-data:
+  caddy-config:
