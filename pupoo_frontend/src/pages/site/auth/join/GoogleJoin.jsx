@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import SocialJoinForm from "./SocialJoinForm";
 import { authApi } from "../api/authApi";
 import { tokenStore } from "../../../../app/http/tokenStore";
 import { useAuth } from "../AuthProvider";
@@ -210,206 +211,32 @@ export default function GoogleJoin() {
     }
   };
 
-  const styles = `
-    .gj-root { min-height: 100vh; background: #f8f9fc; font-family: 'JeonjuCraftGothic', 'Pretendard', -apple-system, sans-serif; padding: 0 20px; display: flex; align-items: center; justify-content: center; margin-top: 92px; }
-    .gj-root *, .gj-root *::before, .gj-root *::after { box-sizing: border-box; font-family: inherit; }
-    .gj-card { width: 100%; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 56px 48px 48px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
-    .gj-logo { display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-    .gj-google-icon { width: 56px; height: 56px; border-radius: 16px; background: #fff; border: 1.5px solid #e0e0e0; display: flex; align-items: center; justify-content: center; }
-    .gj-title { text-align: center; font-size: 28px; font-weight: 800; color: #191919; margin: 0 0 10px; letter-spacing: -0.5px; }
-    .gj-subtitle { text-align: center; font-size: 16px; color: #999; font-weight: 400; margin: 0 0 36px; }
-    .gj-step-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 36px; }
-    .gj-step-dot { width: 12px; height: 12px; border-radius: 50%; background: #e5e5e5; transition: all 0.2s; }
-    .gj-step-dot.active { width: 36px; border-radius: 6px; background: #4285F4; }
-    .gj-step-dot.done { background: #4285F4; }
-    .gj-field { margin-bottom: 20px; }
-    .gj-label { display: block; font-size: 15px; font-weight: 700; color: #333; margin-bottom: 10px; }
-    .gj-input { width: 100%; height: 56px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #e5e5e5; background: #f8f9fc; font-size: 16px; font-weight: 500; color: #191919; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-    .gj-input:focus { border-color: #4285F4; background: #fff; box-shadow: 0 0 0 3px rgba(66,133,244,0.12); }
-    .gj-input:disabled { background: #f0f0f0; color: #999; }
-    .gj-input::placeholder { color: #bbb; }
-    .gj-hint { margin-top: 8px; font-size: 13px; color: #999; line-height: 1.5; }
-    .gj-hint.error { color: #e54545; }
-    .gj-error { background: #fff5f5; border: 1px solid #fecaca; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: #dc2626; font-weight: 500; line-height: 1.5; }
-    .gj-btn-primary { width: 100%; height: 58px; border-radius: 14px; border: none; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.15s; margin-top: 12px; font-family: inherit; letter-spacing: -0.3px; }
-    .gj-btn-primary.google { background: #4285F4; color: #fff; }
-    .gj-btn-primary.google:hover:not(:disabled) { background: #3367d6; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(66,133,244,0.3); }
-    .gj-btn-primary.confirm { background: #191919; color: #fff; }
-    .gj-btn-primary.confirm:hover:not(:disabled) { background: #333; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
-    .gj-btn-primary:disabled { background: #f0f0f0; color: #bbb; cursor: not-allowed; }
-    .gj-btn-secondary { width: 100%; height: 54px; margin-top: 12px; border-radius: 14px; border: 1.5px solid #e5e5e5; background: #fff; font-size: 15px; font-weight: 600; color: #666; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .gj-btn-secondary:hover:not(:disabled) { background: #f8f9fc; border-color: #ccc; }
-    .gj-btn-secondary:disabled { color: #bbb; cursor: not-allowed; }
-    .gj-otp-info { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: #f0f6ff; border-radius: 16px; margin-bottom: 24px; border: 1px solid #c7dcff; }
-    .gj-otp-info-icon { width: 44px; height: 44px; border-radius: 50%; background: #4285F4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; }
-    .gj-otp-info-text { font-size: 15px; color: #666; line-height: 1.6; }
-    .gj-otp-info-text strong { color: #191919; font-weight: 700; }
-    .gj-loading-init { text-align: center; padding: 80px 20px; color: #999; font-size: 17px; }
-    @media (max-width: 640px) { .gj-root { padding: calc(var(--pupoo-site-header-offset, 72px) + 20px) 16px 40px; align-items: flex-start; margin-top: 24px; } }
-    @media (max-width: 480px) { .gj-card { padding: 32px 20px 28px; border-radius: 20px; max-width: 100%; } .gj-title { font-size: 22px; } .gj-subtitle { font-size: 14px; margin-bottom: 24px; } .gj-input { height: 50px; font-size: 15px; padding: 0 16px; } .gj-btn-primary { height: 52px; font-size: 16px; } .gj-btn-secondary { height: 48px; font-size: 14px; } }
-  `;
-
-  if (step === STEP.INIT) {
-    return (
-      <>
-        <style>{styles}</style>
-        <div className="gj-root">
-          <div className="gj-card">
-            <div className="gj-loading-init">구글 인증 정보를 확인하고 있습니다.</div>
-          </div>
-        </div>
-      </>
-    );
-  }
-
   return (
-    <>
-      <style>{styles}</style>
-      <div className="gj-root">
-        <div className="gj-card">
-          <div className="gj-logo">
-            <div className="gj-google-icon">
-              <GoogleMark />
-            </div>
-          </div>
-
-          <h1 className="gj-title">구글 회원가입</h1>
-          <p className="gj-subtitle">
-            {step === STEP.FORM
-              ? "추가 정보를 입력하면 가입이 완료됩니다."
-              : "인증번호를 입력해 주세요."}
-          </p>
-
-          <div className="gj-step-bar">
-            <div
-              className={`gj-step-dot ${step === STEP.FORM ? "active" : "done"}`}
-            />
-            <div className={`gj-step-dot ${step === STEP.OTP ? "active" : ""}`} />
-          </div>
-
-          {error && <div className="gj-error">{error}</div>}
-
-          {step === STEP.FORM && (
-            <>
-              <div className="gj-field">
-                <label className="gj-label">
-                  이메일
-                  {hasGoogleEmail && (
-                    <span style={{ color: "#999", fontWeight: 400 }}>
-                      {" "}
-                      (구글 연동)
-                    </span>
-                  )}
-                </label>
-                <input
-                  className="gj-input"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="example@gmail.com"
-                  disabled={loading || hasGoogleEmail}
-                  type="email"
-                />
-                {!emailTrim && (
-                  <div className="gj-hint error">이메일은 필수입니다.</div>
-                )}
-              </div>
-
-              <div className="gj-field">
-                <label className="gj-label">
-                  닉네임
-                  <span style={{ color: "#bbb", fontWeight: 400 }}>
-                    {" "}
-                    (선택)
-                  </span>
-                </label>
-                <input
-                  className="gj-input"
-                  value={nickname}
-                  onChange={(e) => setNickname(e.target.value)}
-                  placeholder="사용할 닉네임"
-                  disabled={loading}
-                />
-              </div>
-
-              <div className="gj-field">
-                <label className="gj-label">휴대폰 번호</label>
-                <input
-                  className="gj-input"
-                  value={phone}
-                  onChange={(e) => setPhone(normalizeDigits(e.target.value))}
-                  placeholder="01012345678"
-                  disabled={loading}
-                  inputMode="tel"
-                />
-                <div className="gj-hint">
-                  본인 인증을 위한 인증번호가 발송됩니다.
-                </div>
-              </div>
-
-              <button
-                className="gj-btn-primary google"
-                onClick={sendOtp}
-                disabled={!canSendOtp}
-              >
-                {loading ? "발송 중..." : "인증번호 받기"}
-              </button>
-              <button
-                className="gj-btn-secondary"
-                type="button"
-                onClick={() => navigate("/auth/login")}
-                disabled={loading}
-              >
-                로그인으로 돌아가기
-              </button>
-            </>
-          )}
-
-          {step === STEP.OTP && (
-            <>
-              <div className="gj-otp-info">
-                <div className="gj-otp-info-icon">G</div>
-                <div className="gj-otp-info-text">
-                  <strong>{phone || "휴대폰 번호"}</strong>
-                  로 받은 인증번호를 입력해 주세요.
-                </div>
-              </div>
-
-              <div className="gj-field">
-                <label className="gj-label">인증번호</label>
-                <input
-                  className="gj-input"
-                  value={otpCode}
-                  onChange={(e) =>
-                    setOtpCode(normalizeDigits(e.target.value).slice(0, 6))
-                  }
-                  placeholder="6자리 인증번호"
-                  disabled={loading}
-                  inputMode="numeric"
-                />
-                <div className="gj-hint">
-                  문자를 받지 못했다면 잠시 뒤 다시 시도해 주세요.
-                </div>
-              </div>
-
-              <button
-                className="gj-btn-primary confirm"
-                onClick={verifyOtpAndComplete}
-                disabled={!canVerify}
-              >
-                {loading ? "가입 처리 중..." : "회원가입 완료"}
-              </button>
-              <button
-                className="gj-btn-secondary"
-                type="button"
-                onClick={sendOtp}
-                disabled={loading}
-              >
-                인증번호 다시 받기
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-    </>
+    <SocialJoinForm
+      provider="google"
+      step={step}
+      loading={loading}
+      error={error}
+      email={email}
+      onEmailChange={setEmail}
+      emailLocked={hasGoogleEmail}
+      nickname={nickname}
+      onNicknameChange={setNickname}
+      phone={phone}
+      onPhoneChange={(v) => setPhone(normalizeDigits(v))}
+      otpCode={otpCode}
+      onOtpChange={setOtpCode}
+      canSendOtp={canSendOtp}
+      canVerify={canVerify}
+      onSendOtp={sendOtp}
+      onVerify={verifyOtpAndComplete}
+      onEditInfo={() => {
+        setStep(STEP.FORM);
+        setSignupKey("");
+        setOtpCode("");
+        setError("");
+      }}
+      onCancel={() => navigate("/auth/login")}
+    />
   );
 }
