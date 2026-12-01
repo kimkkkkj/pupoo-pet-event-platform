@@ -172,6 +172,11 @@ docker compose logs -f backend    # "Started ...Application" 이 나오면 준�
 > 문자(SMS)는 `AUTH_SMS_PROVIDER=dev` 그대로 둔다. 실제 발송 없이 인증번호가 화면에 자동으로 채워져서,
 > 보는 사람이 전화번호를 넣지 않고도 가입 흐름을 끝까지 체험할 수 있다.
 
+## /pixely (같은 서버의 다른 프로젝트)
+Pixely 는 별도 저장소(`kimkkkkj/pixely`)에서 자기 compose 로 띄우고, `pixely-web` 컨테이너만 이 compose 의 `pupoo_default` 네트워크에 붙인다.
+이 저장소에서는 `Caddyfile` 의 `/pixely` 블록 하나만 관리한다. 설치 방법은 Pixely 저장소의 `deploy/README.md`.
+Caddyfile 을 바꾼 뒤에는 web 만 다시 빌드한다: `docker compose up -d --build web`
+
 ## 나중에 /mama 추가하기
 1. 그 프로젝트도 하위 경로(`/mama`)에서 동작하게 빌드한다 (Vite 라면 `base: "/mama/"` + 라우터 `basename`).
 2. `Caddyfile` 의 `/mama` 주석 블록을 풀고, 그 프로젝트 컨테이너를 같은 compose 네트워크에 붙인다.

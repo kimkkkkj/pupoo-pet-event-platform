@@ -1,6 +1,7 @@
 # kgjdev.com 한 도메인에서 경로로 프로젝트를 나눈다
 #   kgjdev.com/pupoo/       → 푸푸 프론트 (SPA)
 #   kgjdev.com/pupoo/api/*  → 푸푸 백엔드 (/pupoo 를 떼고 /api/* 로 전달)
+#   kgjdev.com/pixely/      → Pixely (별도 저장소의 compose, pixely-web 컨테이너가 pupoo_default 네트워크에 붙는다)
 #   kgjdev.com/mama/        → 다른 프로젝트 (나중에 아래 주석 블록을 풀어서 추가)
 # DOMAIN, BASE_PATH 는 docker-compose.yml 에서 환경 변수로 들어온다 (예: kgjdev.com, /pupoo)
 
@@ -30,6 +31,13 @@
 		header @assets Cache-Control "public, max-age=31536000, immutable"
 		try_files {path} /index.html
 		file_server
+	}
+
+	# Pixely: /pixely 를 떼고 pixely-web(Caddy :80)으로. 프론트 · /api · /files 를 그쪽이 나눈다
+	# pixely 가 꺼져 있으면 이 경로만 502 가 나고 푸푸에는 영향이 없다
+	redir /pixely /pixely/ 308
+	handle_path /pixely/* {
+		reverse_proxy pixely-web:80
 	}
 
 	# 다른 프로젝트 예시 (같은 서버에서 컨테이너로 띄울 때)
