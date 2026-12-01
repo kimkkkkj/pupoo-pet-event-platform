@@ -285,6 +285,7 @@ def _build_provider() -> PosterImageProvider:
 
         return GeminiPosterImageProvider(
             api_key=settings.poster_gemini_api_key,
+            poster_model=settings.poster_gemini_poster_model,
             gemini_model=settings.poster_gemini_model,
             timeout_seconds=settings.poster_timeout_seconds,
         )
