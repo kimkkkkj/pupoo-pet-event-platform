@@ -302,6 +302,13 @@ def _build_provider() -> PosterImageProvider:
     return StubPosterImageProvider()
 
 
+def _quota_path() -> Path:
+    configured = (settings.poster_quota_path or "").strip()
+    if configured:
+        return Path(configured)
+    return Path(__file__).resolve().parents[4] / "data" / "poster_quota.json"
+
+
 @lru_cache(maxsize=1)
 def get_poster_service() -> PosterService:
     return PosterService(
@@ -311,6 +318,6 @@ def get_poster_service() -> PosterService:
         return_image_bytes=settings.poster_return_image,
         daily_quota=PosterDailyQuota(
             limit=settings.poster_daily_limit,
-            path=Path(__file__).resolve().parents[4] / "data" / "poster_quota.json",
+            path=_quota_path(),
         ),
     )

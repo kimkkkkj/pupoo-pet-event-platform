@@ -72,6 +72,9 @@ class Settings(BaseSettings):
     poster_return_image: bool = True
     # 하루(한국 시간) 최대 생성 장수. 유료 모델 비용이 새지 않게 막는다. 0이면 제한 없음.
     poster_daily_limit: int = 30
+    # 하루 사용량을 적는 파일. 비우면 코드 옆 data/poster_quota.json (컨테이너를 다시 만들면 사라진다).
+    # 배포에서는 도커 볼륨 경로(/app/data/poster_quota.json)를 넣어 재배포해도 그날 사용량이 유지되게 한다.
+    poster_quota_path: str = ""
 
     # watsonx.ai 설정 (RAG용)
     watsonx_api_key: str = ""

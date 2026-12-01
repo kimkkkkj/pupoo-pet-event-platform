@@ -53,6 +53,10 @@ services:
       PUPOO_AI_DB_NAME: ${DB_NAME:-pupoo}
       PUPOO_AI_DB_USER: ${DB_USER:-pupoo}
       PUPOO_AI_DB_PASSWORD: ${DB_PASSWORD}
+      # 포스터 하루 사용량을 볼륨에 적는다 → 재배포 · 재시작해도 그날 장수가 유지된다
+      PUPOO_AI_POSTER_QUOTA_PATH: /app/data/poster_quota.json
+    volumes:
+      - ai-data:/app/data
     depends_on:
       mysql:
         condition: service_healthy
@@ -122,6 +126,7 @@ services:
 
 volumes:
   mysql-data:
+  ai-data:
   uploads:
   caddy-data:
   caddy-config:

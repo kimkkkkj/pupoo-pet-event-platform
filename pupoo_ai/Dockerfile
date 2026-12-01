@@ -20,8 +20,10 @@ RUN pip install --upgrade pip \
 
 COPY . .
 
+# /app/data: 도커 볼륨을 붙이는 자리(포스터 하루 사용량). 코드를 옮긴 뒤에 만들고 appuser 소유로 두면 새 볼륨도 이 권한을 받는다
 RUN mkdir -p /app/pupoo_ai \
     && find /app -mindepth 1 -maxdepth 1 ! -name pupoo_ai -exec mv {} /app/pupoo_ai/ \; \
+    && mkdir -p /app/data \
     && chown -R appuser:appuser /app
 
 USER appuser
