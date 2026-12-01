@@ -502,19 +502,16 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
   const startDash = toDashed(form.dateStart);
   const endDash = toDashed(form.dateEnd);
   const days = startDash && endDash ? Math.round((new Date(endDash) - new Date(startDash)) / 86400000) + 1 : 0;
-  const [aiStep, setAiStep] = useState(0);
-
-  // 생성 중에는 단계를 차례로 보여준다(실제 소요: 번역 1~2초 → 배경 5~8초 → 글자 합성 1초).
+  // 생성 중 흐른 시간(초). Gemini 3 Pro 는 보통 20~30초 걸려서, 단계와 안내 문구를 이 시간에 맞춰 바꾼다.
+  const [aiElapsed, setAiElapsed] = useState(0);
   useEffect(() => {
     if (!isGeneratingPoster) return undefined;
-    setAiStep(0);
-    const t1 = setTimeout(() => setAiStep(1), 1500);
-    const t2 = setTimeout(() => setAiStep(2), 6500);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    setAiElapsed(0);
+    const timer = setInterval(() => setAiElapsed((s) => s + 1), 1000);
+    return () => clearInterval(timer);
   }, [isGeneratingPoster]);
+  const aiStep = POSTER_STEP_AT.filter((at) => aiElapsed >= at).length - 1;
+  const aiHint = [...POSTER_HINTS].reverse().find((h) => aiElapsed >= h.at).text;
 
   const hasName = Boolean(form.name?.trim());
   const hasLocation = Boolean(form.location?.trim());
@@ -584,7 +581,10 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
                     </div>
                   );
                 })}
-                <div style={{ fontSize: 12, color: ds.ink4 }}>보통 10초 안에 끝나요</div>
+                <div key={aiHint} role="status" aria-live="polite" style={{ fontSize: 12.5, color: ds.ink3, animation: "aiHintIn .4s ease" }}>
+                  {aiHint}
+                </div>
+                <style>{"@keyframes aiHintIn { from { opacity: 0; transform: translateY(3px); } }"}</style>
               </div>
             ) : imagePreview ? (
               <>
@@ -848,7 +848,19 @@ function AiSparkle({ size = 16, tone = "light" }) {
   );
 }
 
-const POSTER_STEPS = ["분위기를 해석하고 있어요", "배경을 그리고 있어요", "제목과 날짜를 얹고 있어요"];
+const POSTER_STEPS = ["분위기를 해석하고 있어요", "그림을 그리고 있어요", "제목과 날짜를 배치하고 있어요"];
+// 각 단계가 시작되는 시각(초)
+const POSTER_STEP_AT = [0, 3, 18];
+// 기다리는 동안 바뀌는 안내 (at: 이 시각(초)부터 보인다)
+const POSTER_HINTS = [
+  { at: 0, text: "보통 20~30초 정도 걸려요" },
+  { at: 8, text: "정성껏 그리고 있어요. 잠시만 기다려 주세요" },
+  { at: 15, text: "털 한 올까지 다듬는 중이에요" },
+  { at: 21, text: "거의 다 됐어요. 조금만 더 기다려 주세요" },
+  { at: 28, text: "마지막으로 글자를 꼼꼼히 확인하고 있어요" },
+  { at: 36, text: "기다려 주셔서 감사해요. 곧 보여 드릴게요" },
+  { at: 45, text: "평소보다 조금 늦어지고 있어요. 창을 닫지 말고 기다려 주세요" },
+];
 
 
 /* ═══════════════════════════════════════════
