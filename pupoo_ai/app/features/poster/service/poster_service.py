@@ -278,6 +278,16 @@ def _build_provider() -> PosterImageProvider:
             cf_model=settings.poster_cf_model,
             timeout_seconds=settings.poster_timeout_seconds,
         )
+    if provider_name == "gemini":
+        from pupoo_ai.app.features.poster.provider.gemini_image_provider import (
+            GeminiPosterImageProvider,
+        )
+
+        return GeminiPosterImageProvider(
+            api_key=settings.poster_gemini_api_key,
+            gemini_model=settings.poster_gemini_model,
+            timeout_seconds=settings.poster_timeout_seconds,
+        )
     if provider_name in {"free", "pollinations"}:
         from pupoo_ai.app.features.poster.provider.free_image_provider import (
             FreePosterImageProvider,

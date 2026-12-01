@@ -23,7 +23,7 @@ Lightsail 서버 1대에 docker compose로 전부 올린다. EKS 구성(`k8s/`)�
 | 인증 메일 (AWS SES) | 1,000통당 $0.10, 사실상 0원 |
 | 인증 문자 | dev 모드, 0원 (화면에 인증번호 자동 입력) |
 | AI 챗봇 (Bedrock Nova Micro) | 사용량 기준, 거의 0 |
-| AI 포스터 (Bedrock Stability, 하루 5장 제한) | 최대 약 $6/월 |
+| AI 포스터 (Gemini 배경 + 한글 합성, 사이트 전체 하루 2장 · IP당 하루 2장) | 최대 약 $2.4/월 (Pixely 와 같은 Gemini 선불 크레딧) |
 
 > AWS 콘솔 → Billing → **Budgets** 에서 월 $20 정도로 알림을 걸어 둘 것 (Lightsail $12 포함).
 
@@ -111,7 +111,9 @@ nano backend.env   # JWT/SALT/AI 토큰 (메일은 처음엔 dev 그대로)
 nano ai.env        # AI 토큰, Bedrock 용 AWS 키
 ```
 - Bedrock 키는 **bedrock:InvokeModel 권한만 가진 IAM 사용자**를 새로 만들어 쓴다 (루트/관리자 키 금지).
-  Bedrock 콘솔 → Model access 에서 Nova Micro(us-east-1), Stable Image Core(us-west-2) 가 허용돼 있어야 한다.
+  Bedrock 콘솔 → Model access 에서 Nova Micro(us-east-1) 가 허용돼 있어야 한다 (챗봇용).
+- AI 포스터는 Gemini 를 쓴다: `ai.env` 의 `PUPOO_AI_POSTER_PROVIDER=gemini`, `PUPOO_AI_POSTER_GEMINI_API_KEY` (AI Studio 키).
+  하루 장수는 사이트 전체 `PUPOO_AI_POSTER_DAILY_LIMIT`(ai.env), IP당 `AI_POSTER_DAILY_LIMIT_PER_IP`(backend.env). 둘 다 기본 2.
 - 소셜 로그인을 쓰려면 카카오/구글/네이버 개발자 콘솔에 아래 Redirect URI 를 등록한다.
   - `https://kgjdev.com/pupoo/auth/kakao/callback`
   - `https://kgjdev.com/pupoo/auth/google/callback`

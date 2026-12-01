@@ -4,6 +4,7 @@ package com.popups.pupoo.event.api;
 import com.popups.pupoo.common.api.ApiResponse;
 import com.popups.pupoo.event.application.AdminEventPosterService;
 import com.popups.pupoo.event.application.EventAdminService;
+import com.popups.pupoo.event.application.PosterIpDailyLimiter;
 import com.popups.pupoo.event.dto.AdminEventCreateRequest;
 import com.popups.pupoo.event.dto.AdminEventPosterAssetResponse;
 import com.popups.pupoo.event.dto.AdminEventPosterGenerateRequest;
@@ -11,6 +12,7 @@ import com.popups.pupoo.event.dto.AdminEventUpdateRequest;
 import com.popups.pupoo.event.dto.EventResponse;
 
 import com.popups.pupoo.event.domain.enums.EventStatus;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -35,13 +37,16 @@ public class AdminEventOperationController {
 
     private final EventAdminService eventAdminService;
     private final AdminEventPosterService adminEventPosterService;
+    private final PosterIpDailyLimiter posterIpDailyLimiter;
 
     public AdminEventOperationController(
             EventAdminService eventAdminService,
-            AdminEventPosterService adminEventPosterService
+            AdminEventPosterService adminEventPosterService,
+            PosterIpDailyLimiter posterIpDailyLimiter
     ) {
         this.eventAdminService = eventAdminService;
         this.adminEventPosterService = adminEventPosterService;
+        this.posterIpDailyLimiter = posterIpDailyLimiter;
     }
 
     /** 행사 등록(관리자) */
@@ -88,9 +93,18 @@ public class AdminEventOperationController {
 
     @PostMapping("/poster/generate")
     public ApiResponse<AdminEventPosterAssetResponse> generatePoster(
-            @Valid @RequestBody AdminEventPosterGenerateRequest request
+            @Valid @RequestBody AdminEventPosterGenerateRequest request,
+            HttpServletRequest httpRequest
     ) {
-        return ApiResponse.success(adminEventPosterService.generatePoster(request));
+        // IP당 하루 장수를 먼저 차감하고, 만들지 못하면(사이트 전체 한도 · AI 오류) 돌려준다
+        String ip = httpRequest.getRemoteAddr();
+        posterIpDailyLimiter.reserve(ip);
+        try {
+            return ApiResponse.success(adminEventPosterService.generatePoster(request));
+        } catch (RuntimeException e) {
+            posterIpDailyLimiter.release(ip);
+            throw e;
+        }
     }
 
     @PostMapping(value = "/poster/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

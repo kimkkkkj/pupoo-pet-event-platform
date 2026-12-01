@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     poster_cf_account_id: str = ""
     poster_cf_api_token: str = ""
     poster_cf_model: str = "@cf/black-forest-labs/flux-1-schnell"
+    # "gemini": Gemini 이미지 모델(나노바나나)로 배경 + Pillow 한글 합성 (1장 약 $0.04, 유료)
+    poster_gemini_api_key: str = ""
+    poster_gemini_model: str = "gemini-2.5-flash-image"
     poster_default_width: int = 400
     poster_default_height: int = 847
     poster_storage_prefix: str = "posters/generated"
