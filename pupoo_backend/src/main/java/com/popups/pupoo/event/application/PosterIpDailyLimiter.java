@@ -28,7 +28,7 @@ public class PosterIpDailyLimiter {
     private volatile LocalDate day;
 
     @Autowired
-    public PosterIpDailyLimiter(@Value("${ai.poster.daily-limit-per-ip:2}") int limit) {
+    public PosterIpDailyLimiter(@Value("${ai.poster.daily-limit-per-ip:3}") int limit) {
         this(limit, Clock.system(KST));
     }
 
