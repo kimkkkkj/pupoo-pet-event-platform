@@ -54,7 +54,8 @@
 | 🖼️ | 🖼️ | 🖼️ |
 
 | **AI 포스터 생성** | **AI 게시판 검열** | **운영 챗봇 '보리'** |
-| 🖼️ | 🖼️ | 🖼️ |
+|:---:|:---:|:---:|
+| <img width="300" alt="Gemini 3 Pro 가 만든 행사 포스터" src="docs/screenshots/ai-poster.jpg" /><br>Gemini 3 Pro 가 한글까지 디자인한 포스터 | 🖼️ | 🖼️ |
 
 > 💡 챗봇 대화·AI 포스터 생성처럼 **움직임이 있는 기능은 GIF**로 넣으면 임팩트가 큽니다. (Windows: ScreenToGif 등 무료 도구)
 
