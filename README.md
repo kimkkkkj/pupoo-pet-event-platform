@@ -37,27 +37,21 @@
 
 ## 주요 화면
 
-> 아래 `🖼️` 자리에 스크린샷을 넣어주세요.
-> 가장 쉬운 방법 — GitHub에서 이 파일 **편집(✏️)** 후 이미지를 표 칸에 **드래그&드롭** 하면 자동 업로드됩니다.
-> (또는 `docs/screenshots/` 폴더에 넣고 `![설명](docs/screenshots/파일명.png)` 로 교체)
-
 ### 사용자 사이트
 | 홈 | 행사 상세 | 결제 (KakaoPay) |
 |:---:|:---:|:---:|
-| <img width="1919" height="914" alt="홈" src="https://github.com/user-attachments/assets/d3d6419e-79f9-4078-b221-c1d5f5ebb667" />| <img width="1919" height="912" alt="행사" src="https://github.com/user-attachments/assets/6d7ab382-e63d-49f1-af1e-ee5c1f87d249" />| 🖼️ |
+| <img width="1919" height="914" alt="홈" src="https://github.com/user-attachments/assets/d3d6419e-79f9-4078-b221-c1d5f5ebb667" />| <img width="1919" height="912" alt="행사" src="https://github.com/user-attachments/assets/6d7ab382-e63d-49f1-af1e-ee5c1f87d249" />| <img alt="결제" src="docs/screenshots/payment.jpg" /> |
 | **안내 챗봇 '푸딩'** | **커뮤니티(후기·갤러리·Q&A)** | **실시간 혼잡도·대기** |
-| | <img width="1905" height="914" alt="게시" src="https://github.com/user-attachments/assets/a26544dc-132e-4e87-a3f4-fc4d08cc1460" /> | <img width="1905" height="923" alt="실시간" src="https://github.com/user-attachments/assets/9d5f17d7-4bce-4ce1-81b3-6182fc88b78d" />|
+| <img alt="안내 챗봇 푸딩" src="docs/screenshots/chatbot-pudding.jpg" /> | <img width="1905" height="914" alt="게시" src="https://github.com/user-attachments/assets/a26544dc-132e-4e87-a3f4-fc4d08cc1460" /> | <img width="1905" height="923" alt="실시간" src="https://github.com/user-attachments/assets/9d5f17d7-4bce-4ce1-81b3-6182fc88b78d" />|
 
 ### 관리자 콘솔
 | 대시보드 | 행사 관리 | 참가자/결제 관리 |
 |:---:|:---:|:---:|
-| 🖼️ | 🖼️ | 🖼️ |
+| <img alt="대시보드" src="docs/screenshots/admin-dashboard.jpg" /> | <img alt="행사 관리" src="docs/screenshots/admin-event.jpg" /> | <img alt="결제 관리" src="docs/screenshots/admin-payment.jpg" /> |
 
 | **AI 포스터 생성** | **AI 게시판 검열** | **운영 챗봇 '보리'** |
 |:---:|:---:|:---:|
-| <img width="300" alt="Gemini 3 Pro 가 만든 행사 포스터" src="docs/screenshots/ai-poster.jpg" /><br>Gemini 3 Pro 가 한글까지 디자인한 포스터 | 🖼️ | 🖼️ |
-
-> 💡 챗봇 대화·AI 포스터 생성처럼 **움직임이 있는 기능은 GIF**로 넣으면 임팩트가 큽니다. (Windows: ScreenToGif 등 무료 도구)
+| <img width="300" alt="Gemini 3 Pro 가 만든 행사 포스터" src="docs/screenshots/ai-poster.jpg" /><br>Gemini 3 Pro 가 한글까지 디자인한 포스터 | <img alt="AI 게시판 검열" src="docs/screenshots/admin-moderation.jpg" /> | <img alt="운영 챗봇 보리" src="docs/screenshots/admin-chatbot-bori.jpg" /> |
 
 ## 배포
 서버 한 대(Lightsail 2GB)에 MySQL · Redis · AI 서버 · 백엔드 · 웹(Caddy)을 docker compose로 올린다.
