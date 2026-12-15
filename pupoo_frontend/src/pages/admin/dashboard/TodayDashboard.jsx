@@ -203,8 +203,8 @@ export default function TodayDashboard() {
       {/* 처리할 일 */}
       <section>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: ds.ink }}>
-            처리할 일 <span style={{ marginLeft: 4, color: todo > 0 ? ds.brandText : ds.ink4 }}>{num(todo)}</span>
+          <h3 style={{ margin: 0, fontSize: 16, lineHeight: "24px", fontWeight: 600, color: ds.ink }}>
+            처리할 일 <span style={{ marginLeft: 4, color: todo > 0 ? ds.brandText : ds.ink4, fontVariantNumeric: "tabular-nums" }}>{num(todo)}</span>
           </h3>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 13, color: ds.ink4 }}>{updatedAt ? `${relTime(updatedAt)} 갱신` : ""}</span>
@@ -244,14 +244,14 @@ export default function TodayDashboard() {
             <div
               key={m.label}
               style={{
-                padding: "18px 20px",
+                padding: 20,
                 borderLeft: !isMobile && i ? `1px solid ${ds.line}` : "none",
                 borderTop: isMobile && i >= 2 ? `1px solid ${ds.line}` : "none",
               }}
             >
-              <div style={{ fontSize: 13.5, color: ds.ink3 }}>{m.label}</div>
-              <div style={{ marginTop: 8, fontSize: 24, fontWeight: 700, color: ds.ink, letterSpacing: -0.5 }}>{m.value}</div>
-              <div style={{ marginTop: 4, fontSize: 12.5, color: ds.ink4 }}>{m.sub}</div>
+              <div style={{ fontSize: 13, lineHeight: "20px", color: ds.ink3 }}>{m.label}</div>
+              <div style={{ marginTop: 8, fontSize: 28, lineHeight: 1, fontWeight: 500, color: ds.ink, fontVariantNumeric: "tabular-nums" }}>{m.value}</div>
+              <div style={{ marginTop: 8, fontSize: 12, lineHeight: "16px", color: ds.ink4, fontVariantNumeric: "tabular-nums" }}>{m.sub}</div>
             </div>
           ))}
         </div>
@@ -261,7 +261,7 @@ export default function TodayDashboard() {
       <div style={{ display: "grid", gridTemplateColumns: isNarrow ? "1fr" : width >= 1680 ? "minmax(0, 1fr) 440px" : "minmax(0, 1fr) 360px", gap: 16, alignItems: "start" }}>
         <Panel title="행사 현황" linkLabel="행사 관리" onLink={() => goTo("eventManage")}>
           {eventRows.length === 0 ? (
-            <Empty text="등록된 행사가 없어요." icon={CalendarDays} />
+            <Empty text="등록된 행사가 없어요" icon={CalendarDays} />
           ) : (
             eventRows.map((e, i) => (
               <div
@@ -271,26 +271,26 @@ export default function TodayDashboard() {
                   gridTemplateColumns: isMobile ? "1fr" : width >= 1680 ? "minmax(0, 1fr) 320px" : "minmax(0, 1fr) 220px",
                   gap: isMobile ? 10 : 24,
                   alignItems: "center",
-                  padding: "14px 20px",
+                  padding: "16px 20px",
                   borderTop: i ? `1px solid ${ds.line}` : "none",
                 }}
               >
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ fontSize: 15, fontWeight: 600, color: ds.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <span style={{ fontSize: 15, lineHeight: "22px", fontWeight: 500, color: ds.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {e.eventName}
                     </span>
                     <StatusBadge status={EVENT_STATUS[e.status] || "pending"} />
                   </div>
-                  <div style={{ marginTop: 4, fontSize: 13, color: ds.ink4 }}>{dateRange(e.startAt, e.endAt)}</div>
+                  <div style={{ marginTop: 4, fontSize: 13, color: ds.ink4, fontVariantNumeric: "tabular-nums" }}>{dateRange(e.startAt, e.endAt)}</div>
                 </div>
                 <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: ds.ink3 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: ds.ink3, fontVariantNumeric: "tabular-nums" }}>
                     <span>참가 {num(e.reg)}명 · 체크인 {num(e.chk)}명</span>
-                    <span style={{ color: ds.ink2, fontWeight: 600 }}>{e.rate}%</span>
+                    <span style={{ color: ds.ink2, fontWeight: 500 }}>{e.rate}%</span>
                   </div>
-                  <div style={{ marginTop: 6, height: 6, borderRadius: 3, background: ds.lineSoft, overflow: "hidden" }}>
-                    <div style={{ width: `${Math.min(e.rate, 100)}%`, height: "100%", background: ds.brand, borderRadius: 3 }} />
+                  <div style={{ marginTop: 8, height: 4, borderRadius: 2, background: ds.raised, overflow: "hidden" }}>
+                    <div style={{ width: `${Math.min(e.rate, 100)}%`, height: "100%", background: ds.brand, borderRadius: 2 }} />
                   </div>
                 </div>
               </div>
@@ -300,7 +300,7 @@ export default function TodayDashboard() {
 
         <Panel title="최근 관리자 활동" linkLabel="전체 로그" onLink={() => goTo("adminLogs")}>
           {data.logs.length === 0 ? (
-            <Empty text="아직 기록된 활동이 없어요." icon={History} />
+            <Empty text="아직 기록된 활동이 없어요" icon={History} />
           ) : (
             data.logs.map((log, i) => (
               <div
@@ -319,9 +319,9 @@ export default function TodayDashboard() {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, color: ds.ink }}>
                     {describeLog(log)}
-                    {log.failed ? <span style={{ marginLeft: 6, fontSize: 12.5, color: ds.red }}>실패</span> : null}
+                    {log.failed ? <span style={{ marginLeft: 8, fontSize: 12, color: ds.red }}>실패</span> : null}
                   </div>
-                  <div style={{ marginTop: 2, fontSize: 12.5, color: ds.ink4 }}>
+                  <div style={{ marginTop: 2, fontSize: 12, lineHeight: "16px", color: ds.ink4 }}>
                     {log.adminName || "관리자"} · {relTime(log.createdAt)}
                   </div>
                 </div>
@@ -335,7 +335,7 @@ export default function TodayDashboard() {
 }
 
 function SectionTitle({ children }) {
-  return <h3 style={{ margin: "0 0 12px", fontSize: 16, fontWeight: 700, color: ds.ink }}>{children}</h3>;
+  return <h3 style={{ margin: "0 0 12px", fontSize: 16, lineHeight: "24px", fontWeight: 600, color: ds.ink }}>{children}</h3>;
 }
 
 function TaskCard({ task }) {
@@ -347,7 +347,7 @@ function TaskCard({ task }) {
       onClick={() => goTo(page)}
       style={{
         display: "block",
-        padding: "16px 18px",
+        padding: 20,
         borderRadius: ds.r,
         border: `1px solid ${ds.line}`,
         background: ds.card,
@@ -355,26 +355,27 @@ function TaskCard({ task }) {
         textAlign: "left",
         fontFamily: ds.ff,
         cursor: "pointer",
-        transition: "border-color .12s, background .12s",
+        transition: `border-color 150ms ${ds.ease}, background-color 150ms ${ds.ease}`,
       }}
+      className="adm-focus"
       onMouseEnter={(e) => {
         e.currentTarget.style.background = ds.cardHover;
-        e.currentTarget.style.borderColor = "rgba(255,255,255,.16)";
+        e.currentTarget.style.borderColor = "rgba(237,237,237,0.16)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.background = ds.card;
         e.currentTarget.style.borderColor = ds.line;
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 14, color: ds.ink2 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 14, lineHeight: "20px", color: ds.ink2 }}>
         {label}
-        <ChevronRight size={16} color={ds.ink4} />
+        <ChevronRight size={16} strokeWidth={1.5} color={ds.ink4} />
       </div>
-      <div style={{ marginTop: 10, fontSize: 26, fontWeight: 700, letterSpacing: -0.5, color: done ? ds.ink4 : ds.ink }}>
+      <div style={{ marginTop: 12, fontSize: 28, lineHeight: 1, fontWeight: 500, color: done ? ds.ink4 : ds.ink, fontVariantNumeric: "tabular-nums" }}>
         {num(count)}
-        <span style={{ fontSize: 15, fontWeight: 500, marginLeft: 3, color: ds.ink3 }}>건</span>
+        <span style={{ fontSize: 14, fontWeight: 400, marginLeft: 4, color: ds.ink3 }}>건</span>
       </div>
-      <div style={{ marginTop: 6, fontSize: 13, color: done ? ds.ink4 : ds.ink3 }}>{done ? "대기 중인 항목 없음" : desc}</div>
+      <div style={{ marginTop: 8, fontSize: 13, lineHeight: "20px", color: done ? ds.ink4 : ds.ink3 }}>{done ? "대기 중인 항목 없음" : desc}</div>
     </button>
   );
 }
@@ -391,26 +392,31 @@ function Panel({ title, linkLabel, onLink, children }) {
           borderBottom: `1px solid ${ds.line}`,
         }}
       >
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: ds.ink }}>{title}</h3>
+        <h3 style={{ margin: 0, fontSize: 16, lineHeight: "24px", fontWeight: 600, color: ds.ink }}>{title}</h3>
         {onLink ? (
           <button
             type="button"
             onClick={onLink}
+            className="adm-focus"
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 2,
+              gap: 4,
               border: "none",
               background: "none",
-              color: ds.brandText,
-              fontSize: 13.5,
-              fontWeight: 600,
+              padding: 0,
+              color: ds.ink3,
+              fontSize: 13,
+              fontWeight: 500,
               fontFamily: ds.ff,
               cursor: "pointer",
+              transition: `color 150ms ${ds.ease}`,
             }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = ds.ink; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = ds.ink3; }}
           >
             {linkLabel}
-            <ChevronRight size={16} />
+            <ChevronRight size={16} strokeWidth={1.5} />
           </button>
         ) : null}
       </header>
@@ -424,23 +430,27 @@ function HeaderButton({ icon: Icon, children, onClick, spinning = false }) {
     <button
       type="button"
       onClick={onClick}
+      className="adm-focus"
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 6,
-        height: 38,
-        padding: "0 14px",
+        gap: 8,
+        height: 32,
+        padding: "0 12px",
         borderRadius: ds.rs,
         border: `1px solid ${ds.line}`,
-        background: "transparent",
-        color: ds.ink2,
-        fontSize: 13.5,
-        fontWeight: 600,
+        background: ds.raised,
+        color: ds.ink,
+        fontSize: 13,
+        fontWeight: 500,
         fontFamily: ds.ff,
         cursor: "pointer",
+        transition: `background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}`,
       }}
+      onMouseEnter={(e) => { e.currentTarget.style.background = "#2B2B2E"; }}
+      onMouseLeave={(e) => { e.currentTarget.style.background = ds.raised; }}
     >
-      <Icon size={15} style={spinning ? { animation: "spin 1s linear infinite" } : undefined} />
+      <Icon size={16} strokeWidth={1.5} color={ds.ink3} style={spinning ? { animation: "spin 1s linear infinite" } : undefined} />
       {children}
     </button>
   );

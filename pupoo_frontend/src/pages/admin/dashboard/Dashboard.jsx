@@ -53,22 +53,11 @@ const DASHBOARD_TARGET_EVENT = "pupoo-admin-dashboard-target";
 
 
 const globalStyles = `
-.adm-site-link { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: ${ds.rs}px;
-  border: 1px solid #3D4550; background: #262C33; color: ${ds.ink}; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; }
-.adm-site-link:hover { background: #2F363E; border-color: #5A6470; }
-.adm-site-link:focus-visible { outline: 2px solid ${ds.brand}; outline-offset: 2px; }
-@keyframes bellRing {
-  0%   { transform: rotate(0deg); }
-  10%  { transform: rotate(14deg); }
-  20%  { transform: rotate(-12deg); }
-  30%  { transform: rotate(10deg); }
-  40%  { transform: rotate(-8deg); }
-  50%  { transform: rotate(6deg); }
-  60%  { transform: rotate(-4deg); }
-  70%  { transform: rotate(2deg); }
-  80%  { transform: rotate(-1deg); }
-  100% { transform: rotate(0deg); }
-}
+.adm-site-link { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: ${ds.rs}px;
+  border: 1px solid ${ds.line}; background: ${ds.raised}; color: ${ds.ink}; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}; }
+.adm-site-link:hover { background: #2B2B2E; border-color: rgba(237,237,237,0.16); }
+.adm-site-link:focus-visible, .adm-focus:focus-visible { outline: 2px solid ${ds.brandText}; outline-offset: 2px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -270,18 +259,15 @@ function TodayDate() {
       style={{
         display: "flex",
         alignItems: "center",
-        gap: 7,
-        height: 34,
-        padding: "0 12px",
-        borderRadius: ds.rs,
-        border: "1px solid #FFFFFF",
-        background: "#FFFFFF",
-        color: "#181C20",
+        gap: 8,
+        height: 32,
+        color: ds.ink3,
         fontSize: 13,
-        fontWeight: 600,
+        fontVariantNumeric: "tabular-nums",
+        whiteSpace: "nowrap",
       }}
     >
-      <CalendarDays size={14} />
+      <CalendarDays size={16} strokeWidth={1.5} color={ds.ink4} />
       {formatted}
     </div>
   );
@@ -525,7 +511,7 @@ export default function Dashboard() {
     clearToken();
     window.location.href = withBase("/admin/login");
   };
-  const contentPadX = isHandset ? 14 : isTablet ? 22 : 32;
+  const contentPadX = isHandset ? 16 : isTablet ? 24 : 32;
 
   return (
     <div
@@ -559,7 +545,7 @@ export default function Dashboard() {
                 paddingBottom: "env(safe-area-inset-bottom, 0px)",
                 zIndex: 1200,
                 transform: mobileNavOpen ? "translateX(0)" : "translateX(-100%)",
-                transition: "transform .2s ease",
+                transition: `transform 300ms ${ds.ease}`,
                 boxShadow: ds.sh3,
               }
             : {}),
@@ -586,32 +572,22 @@ export default function Dashboard() {
           >
             <img src={withBase("/logo_white7.png")} alt="pupoo" style={{ height: 24, objectFit: "contain" }} />
           </button>
-          <span
-            style={{
-              fontSize: 11.5,
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              color: "#fff",
-              background: ds.brand,
-              borderRadius: 6,
-              padding: "4px 8px 4px 9px",
-              whiteSpace: "nowrap",
-            }}
-          >
-            관리자 전용
+          <span style={{ fontSize: 13, color: ds.ink4, whiteSpace: "nowrap" }}>
+            관리자
           </span>
         </div>
 
         {/* 메뉴 */}
-        <nav style={{ flex: 1, padding: "8px 12px 16px", overflow: "auto" }}>
+        <nav style={{ flex: 1, padding: "0 12px 16px", overflow: "auto" }}>
           {NAV.map((group) => (
-            <div key={group.section} style={{ marginTop: 14 }}>
+            <div key={group.section} style={{ marginTop: 24 }}>
               <div
                 style={{
                   fontSize: 12,
-                  fontWeight: 600,
+                  lineHeight: "16px",
+                  fontWeight: 500,
                   color: ds.ink4,
-                  padding: "0 10px 6px",
+                  padding: "0 12px 8px",
                 }}
               >
                 {group.section}
@@ -626,10 +602,11 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => handleNav(item.id)}
                     aria-current={on ? "page" : undefined}
+                    className="adm-focus"
                     style={{
                       position: "relative",
                       width: "100%",
-                      height: 40,
+                      height: 36,
                       display: "flex",
                       alignItems: "center",
                       gap: 10,
@@ -640,10 +617,11 @@ export default function Dashboard() {
                       cursor: "pointer",
                       fontFamily: ds.ff,
                       fontSize: 14,
-                      fontWeight: on ? 600 : 500,
+                      fontWeight: 500,
                       background: on ? ds.sideActive : "transparent",
-                      color: on ? ds.inkW : ds.ink3,
-                      transition: "background .12s, color .12s",
+                      boxShadow: on ? "inset 0 1px 0 rgba(255,255,255,0.08)" : "none",
+                      color: on ? ds.ink : ds.ink3,
+                      transition: `background-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
                     }}
                     onMouseEnter={(e) => {
                       if (!on) {
@@ -658,34 +636,10 @@ export default function Dashboard() {
                       }
                     }}
                   >
-                    {on && (
-                      <span
-                        style={{
-                          position: "absolute",
-                          left: -12,
-                          top: 9,
-                          bottom: 9,
-                          width: 3,
-                          borderRadius: "0 3px 3px 0",
-                          background: ds.brand,
-                        }}
-                      />
-                    )}
-                    <I size={18} strokeWidth={on ? 2.2 : 1.8} color={on ? ds.brandText : "currentColor"} />
+                    <I size={16} strokeWidth={1.5} color={on ? ds.ink2 : ds.ink4} style={{ flexShrink: 0 }} />
                     <span style={{ flex: 1, textAlign: "left" }}>{item.label}</span>
                     {badgeValue != null && (
-                      <span
-                        style={{
-                          minWidth: 22,
-                          fontSize: 12,
-                          fontWeight: 600,
-                          padding: "0 7px",
-                          borderRadius: 999,
-                          lineHeight: "20px",
-                          background: on ? ds.brand : ds.lineSoft,
-                          color: on ? "#fff" : ds.ink3,
-                        }}
-                      >
+                      <span style={{ fontSize: 12, color: ds.ink4, fontVariantNumeric: "tabular-nums" }}>
                         {badgeValue}
                       </span>
                     )}
@@ -711,23 +665,25 @@ export default function Dashboard() {
         >
           <div
             style={{
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               borderRadius: "50%",
-              background: ds.brand,
-              color: "#fff",
+              background: ds.raised,
+              border: `1px solid ${ds.line}`,
+              boxSizing: "border-box",
+              color: ds.ink2,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 13,
-              fontWeight: 700,
+              fontWeight: 500,
               flexShrink: 0,
             }}
           >
             관
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>관리자</div>
+            <div style={{ fontSize: 14, fontWeight: 500, color: ds.ink }}>관리자</div>
             <div style={{ fontSize: 12, color: ds.ink4 }}>Super Admin</div>
           </div>
           <button
@@ -735,9 +691,10 @@ export default function Dashboard() {
             onClick={logout}
             title="로그아웃"
             aria-label="로그아웃"
+            className="adm-focus"
             style={{
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               borderRadius: ds.rs,
               border: "none",
               background: "transparent",
@@ -746,6 +703,7 @@ export default function Dashboard() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              transition: `background-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = ds.sideHover;
@@ -756,7 +714,7 @@ export default function Dashboard() {
               e.currentTarget.style.color = ds.ink3;
             }}
           >
-            <LogOut size={17} />
+            <LogOut size={16} strokeWidth={1.5} />
           </button>
         </div>
       </aside>
@@ -800,7 +758,7 @@ export default function Dashboard() {
                 flexShrink: 0,
               }}
             >
-              <Menu size={17} color={ds.ink2} />
+              <Menu size={16} strokeWidth={1.5} color={ds.ink2} />
             </button>
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -810,10 +768,10 @@ export default function Dashboard() {
             <h1
               style={{
                 margin: 0,
-                fontSize: isHandset ? 17 : 19,
-                fontWeight: 700,
+                fontSize: isHandset ? 18 : 20,
+                lineHeight: "28px",
+                fontWeight: 600,
                 color: ds.ink,
-                letterSpacing: -0.3,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -830,7 +788,7 @@ export default function Dashboard() {
             className="adm-site-link"
             title="사용자 사이트를 새 탭에서 열기"
           >
-            <ExternalLink size={14} />
+            <ExternalLink size={16} strokeWidth={1.5} color={ds.ink3} />
             {!isHandset && "사이트 보기"}
           </a>
         </header>
@@ -842,7 +800,7 @@ export default function Dashboard() {
             flex: 1,
             overflow: "auto",
             minWidth: 0,
-            padding: `${isHandset ? 14 : 24}px ${contentPadX}px ${isHandset ? 20 : 32}px`,
+            padding: `${isHandset ? 16 : 24}px ${contentPadX}px ${isHandset ? 20 : 32}px`,
           }}
         >
           {/* 하위 탭: 두 개 이상일 때만 세그먼트 형태로 노출 */}
@@ -872,23 +830,25 @@ export default function Dashboard() {
                     role="tab"
                     aria-selected={on}
                     onClick={() => setSubTab(t.id)}
+                    className="adm-focus"
                     style={{
-                      height: 34,
-                      padding: "0 14px",
+                      height: 32,
+                      padding: "0 12px",
                       border: "none",
-                      borderRadius: 7,
+                      borderRadius: 6,
                       cursor: "pointer",
-                      background: on ? ds.brand : "transparent",
-                      color: on ? "#fff" : ds.ink3,
+                      background: on ? ds.raised : "transparent",
+                      boxShadow: on ? "inset 0 1px 0 rgba(255,255,255,0.08)" : "none",
+                      color: on ? ds.ink : ds.ink3,
                       fontSize: 14,
-                      fontWeight: on ? 600 : 500,
+                      fontWeight: 500,
                       fontFamily: ds.ff,
                       display: "flex",
                       alignItems: "center",
-                      gap: 6,
+                      gap: 8,
                       flexShrink: 0,
                       whiteSpace: "nowrap",
-                      transition: "background .12s, color .12s",
+                      transition: `background-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
                     }}
                     onMouseEnter={(e) => {
                       if (!on) e.currentTarget.style.color = ds.ink;
@@ -899,17 +859,7 @@ export default function Dashboard() {
                   >
                     {t.label}
                     {t.count != null && (
-                      <span
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 600,
-                          padding: "0 6px",
-                          borderRadius: 999,
-                          lineHeight: "18px",
-                          background: on ? "#fff" : "#2A3038",
-                          color: on ? ds.brand : ds.ink3,
-                        }}
-                      >
+                      <span style={{ fontSize: 12, color: on ? ds.ink3 : ds.ink4, fontVariantNumeric: "tabular-nums" }}>
                         {t.count}
                       </span>
                     )}
