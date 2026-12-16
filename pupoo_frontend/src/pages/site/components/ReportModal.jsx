@@ -123,14 +123,14 @@ export default function ReportModal({
             background: "#fff",
             borderRadius: 22,
             border: "1px solid #dbe2ea",
-            boxShadow: "0 28px 70px rgba(15,23,42,0.2)",
+            boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
             overflow: "hidden",
           }}
         >
           <div
             style={{
               padding: "22px 24px 18px",
-              borderBottom: "1px solid #e2e8f0",
+              borderBottom: "1px solid #E4DDD0",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "flex-start",
@@ -145,16 +145,16 @@ export default function ReportModal({
                   gap: 8,
                   color: "#b91c1c",
                   fontSize: 12,
-                  fontWeight: 800,
+                  fontWeight: 600,
                 }}
               >
                 <AlertTriangle size={14} />
                 REPORT
               </div>
-              <div style={{ fontSize: 22, fontWeight: 900, color: "#0f172a" }}>
+              <div style={{ fontSize: 22, fontWeight: 600, color: "#1F1B16" }}>
                 {title}
               </div>
-              <div style={{ fontSize: 13, color: "#64748b", lineHeight: 1.7 }}>
+              <div style={{ fontSize: 13, color: "#7B7266", lineHeight: 1.7 }}>
                 {subtitle}
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function ReportModal({
                 opacity: disabled ? 0.6 : 1,
               }}
             >
-              <X size={16} color="#64748b" />
+              <X size={16} color="#7B7266" />
             </button>
           </div>
 
@@ -189,7 +189,7 @@ export default function ReportModal({
                   border: "1px solid #fecaca",
                   color: "#b91c1c",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
                 {error}
@@ -197,7 +197,7 @@ export default function ReportModal({
             ) : null}
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>
                 신고 사유
               </span>
               <select
@@ -207,10 +207,10 @@ export default function ReportModal({
                 style={{
                   height: 46,
                   borderRadius: 10,
-                  border: "1px solid #cbd5e1",
+                  border: "1px solid #D3CABB",
                   padding: "0 14px",
                   fontSize: 14,
-                  color: "#0f172a",
+                  color: "#1F1B16",
                   background: "#fff",
                 }}
               >
@@ -226,7 +226,7 @@ export default function ReportModal({
             {otherSelected ? (
               <label style={{ display: "grid", gap: 8 }}>
                 <span
-                  style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}
+                  style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}
                 >
                   상세 사유
                 </span>
@@ -238,12 +238,12 @@ export default function ReportModal({
                   placeholder="운영자가 확인할 수 있도록 구체적으로 입력해 주세요."
                   style={{
                     borderRadius: 12,
-                    border: "1px solid #cbd5e1",
+                    border: "1px solid #D3CABB",
                     padding: 14,
                     fontSize: 14,
                     lineHeight: 1.7,
                     resize: "vertical",
-                    fontFamily: "'Noto Sans KR', sans-serif",
+                    fontFamily: "var(--font-sans)",
                   }}
                 />
               </label>
@@ -255,7 +255,7 @@ export default function ReportModal({
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  color: "#64748b",
+                  color: "#7B7266",
                   fontSize: 13,
                 }}
               >
@@ -281,11 +281,11 @@ export default function ReportModal({
                 height: 44,
                 padding: "0 18px",
                 borderRadius: 10,
-                border: "1px solid #cbd5e1",
+                border: "1px solid #D3CABB",
                 background: "#fff",
                 fontSize: 14,
-                fontWeight: 700,
-                color: "#475569",
+                fontWeight: 600,
+                color: "#5E554A",
                 cursor: disabled ? "not-allowed" : "pointer",
                 opacity: disabled ? 0.6 : 1,
               }}
@@ -303,7 +303,7 @@ export default function ReportModal({
                 border: "none",
                 background: "#b91c1c",
                 fontSize: 14,
-                fontWeight: 800,
+                fontWeight: 600,
                 color: "#fff",
                 cursor: !canSubmit || disabled ? "not-allowed" : "pointer",
                 opacity: !canSubmit || disabled ? 0.6 : 1,

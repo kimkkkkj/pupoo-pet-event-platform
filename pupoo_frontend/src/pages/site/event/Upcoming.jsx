@@ -18,6 +18,7 @@ import {
   BellRing,
   Tag,
   CalendarClock,
+  PawPrint,
 } from "lucide-react";
 
 export const SERVICE_CATEGORIES = [
@@ -54,16 +55,16 @@ const styles = `
     max-width: 1400px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; height: 64px;
   }
-  .up-header-title { font-size: 17px; font-weight: 800; color: #111827; }
-  .up-header-sub { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+  .up-header-title { font-size: 17px; font-weight: 600; color: #1F1B16; }
+  .up-header-sub { font-size: 12px; color: #A39A8E; margin-top: 1px; }
   .up-nav { display: flex; gap: 4px; }
   .up-nav-btn {
     height: 34px; padding: 0 14px; border: none; border-radius: 8px;
-    font-size: 13px; font-weight: 500; color: #6b7280; background: transparent;
-    cursor: pointer; font-family: inherit; transition: all 0.15s;
+    font-size: 13px; font-weight: 500; color: #7B7266; background: transparent;
+    cursor: pointer; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
   }
-  .up-nav-btn:hover { background: #f8f9fc; color: #111827; }
-  .up-nav-btn.active { background: #90C450; color: #fff; font-weight: 600; }
+  .up-nav-btn:hover { background: #f8f9fc; color: #1F1B16; }
+  .up-nav-btn.active { background: #90C450; color: #1F1B16; font-weight: 600; }
 
   .up-container { width: min(1400px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 64px; }
 
@@ -74,22 +75,22 @@ const styles = `
   .up-status-chip {
     display: inline-flex; align-items: center; gap: 7px;
     height: 52px; padding: 0 20px;
-    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px;
-    font-size: 16px; font-weight: 700; color: #111827;
+    background: #fff; border: 1.5px solid #E4DDD0; border-radius: 14px;
+    font-size: 16px; font-weight: 600; color: #1F1B16;
     white-space: nowrap; flex-shrink: 0;
   }
   .up-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #90C450; animation: up-pulse 1.4s ease-in-out infinite; }
-  .up-status-count { color: #90C450; font-weight: 800; }
+  .up-status-count { color: #4A7A1E; font-weight: 600; }
   @keyframes up-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
 
   .up-filter-btn {
-    height: 36px; padding: 0 14px; border: 1px solid #e5e7eb; border-radius: 999px;
-    background: transparent; font-size: 14px; font-weight: 600; color: #6b7280;
+    height: 36px; padding: 0 14px; border: 1px solid #E4DDD0; border-radius: 999px;
+    background: transparent; font-size: 14px; font-weight: 600; color: #7B7266;
     cursor: pointer; display: flex; align-items: center; gap: 5px; font-family: inherit;
-    transition: all 0.15s; white-space: nowrap;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; white-space: nowrap;
   }
-  .up-filter-btn:hover { border-color: #90C450; color: #90C450; }
-  .up-filter-btn.active { border: none; background: #90C450; color: #fff; font-weight: 700; }
+  .up-filter-btn:hover { border-color: #90C450; color: #4A7A1E; }
+  .up-filter-btn.active { border: none; background: #90C450; color: #1F1B16; font-weight: 600; }
 
   /* Card grid */
   .up-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -98,7 +99,7 @@ const styles = `
     overflow: hidden; display: flex;
     transition: box-shadow 0.25s, transform 0.25s; cursor: pointer;
   }
-  .up-event-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .up-event-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
 
   .up-thumb {
     width: 180px; flex-shrink: 0;
@@ -109,38 +110,38 @@ const styles = `
   .up-thumb-fallback {
     width: 100%; height: 100%; min-height: 200px;
     display: flex; align-items: center; justify-content: center; font-size: 36px;
-    background: linear-gradient(135deg, #90C450 0%, rgb(99, 234, 241) 100%);
+    background: #90C450;
   }
   .up-d-badge {
     position: absolute; top: 10px; right: 10px;
-    font-size: 13px; font-weight: 800; color: #fff;
+    font-size: 13px; font-weight: 600; color: #fff;
     padding: 3px 9px; border-radius: 7px;
-    background: linear-gradient(135deg, #ef4444, #f97316);
-    box-shadow: 0 2px 8px rgba(239,68,68,0.3);
+    background: #ef4444;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
 
   .up-event-body { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; min-width: 0; }
   .up-event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-  .up-event-category { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
-  .up-event-title { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .up-event-category { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
+  .up-event-title { font-size: 16px; font-weight: 600; color: #1F1B16; margin-bottom: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .up-event-meta { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-  .up-event-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #6b7280; }
+  .up-event-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #7B7266; }
   .up-event-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #f1f3f5; gap: 8px; }
-  .up-participants { font-size: 13px; color: #6b7280; }
-  .up-participants strong { font-size: 15px; font-weight: 800; color: #111827; }
+  .up-participants { font-size: 13px; color: #7B7266; }
+  .up-participants strong { font-size: 15px; font-weight: 600; color: #1F1B16; }
   .up-action-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .up-alarm-btn {
     height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
     cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
   }
-  .up-alarm-btn.off { border: 1px solid #e2e8f0; background: #fff; color: #374151; }
-  .up-alarm-btn.off:hover { border-color: #90C450; color: #90C450; }
-  .up-alarm-btn.on { border: 1px solid #90C450; background: #f4f8ee; color: #90C450; }
+  .up-alarm-btn.off { border: 1px solid #E4DDD0; background: #fff; color: #4A4239; }
+  .up-alarm-btn.off:hover { border-color: #90C450; color: #4A7A1E; }
+  .up-alarm-btn.on { border: 1px solid #90C450; background: #f4f8ee; color: #4A7A1E; }
   .up-pre-btn {
     height: 34px; padding: 0 13px; border-radius: 8px; border: none;
-    font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
-    background: #90C450; color: #fff; transition: all 0.15s; white-space: nowrap;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    background: #90C450; color: #1F1B16; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; white-space: nowrap;
   }
   .up-pre-btn:hover { background: #1640b8; }
   .up-pre-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -163,22 +164,22 @@ const styles = `
     .up-event-body { padding: 12px 14px 14px; }
     .up-event-title { font-size: 15px; margin-bottom: 8px; }
     .up-event-meta { gap: 3px; margin-bottom: 10px; }
-    .up-event-meta-item { font-size: 12.5px; }
+    .up-event-meta-item { font-size: 12px; }
     .up-event-footer { flex-wrap: wrap; gap: 8px; }
     .up-participants { font-size: 12px; }
     .up-action-row { width: 100%; justify-content: flex-end; }
     .up-alarm-btn { height: 36px; font-size: 13px; }
-    .up-pre-btn { height: 36px; flex: 1; justify-content: center; font-size: 13.5px; }
+    .up-pre-btn { height: 36px; flex: 1; justify-content: center; font-size: 13px; }
   }
 `;
 
 const CATEGORY_COLORS = {
-  컨퍼런스: { bg: "#eff4ff", color: "#90C450" },
+  컨퍼런스: { bg: "#eff4ff", color: "#4A7A1E" },
   워크샵: { bg: "#f5f3ff", color: "#7c3aed" },
   세미나: { bg: "#ecfdf5", color: "#059669" },
   포럼: { bg: "#fff7ed", color: "#d97706" },
   전시: { bg: "#fef2f2", color: "#dc2626" },
-  네트워킹: { bg: "#f0fdf4", color: "#90C450" },
+  네트워킹: { bg: "#f0fdf4", color: "#4A7A1E" },
 };
 
 function formatDate(value) {
@@ -432,7 +433,7 @@ export default function Upcoming() {
         title="예정 행사"
         subtitle={SUBTITLE_MAP[currentPath]}
         icon={<CalendarClock size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={SERVICE_CATEGORIES}
         currentPath={currentPath}
@@ -466,7 +467,7 @@ export default function Upcoming() {
             <div className="up-search-box">
               <Search
                 size={16}
-                color={searchFocused ? "#90C450" : "#94a3b8"}
+                color={searchFocused ? "#90C450" : "#A39A8E"}
                 style={{
                   position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)",
                   transition: "color 0.25s", zIndex: 1,
@@ -475,7 +476,7 @@ export default function Upcoming() {
               {!searchFocused && !query && (
                 <span style={{
                   position: "absolute", left: 38, top: "50%", transform: "translateY(-50%)",
-                  fontSize: 15, color: "#94a3b8", fontWeight: 600, pointerEvents: "none", zIndex: 1,
+                  fontSize: 15, color: "#A39A8E", fontWeight: 600, pointerEvents: "none", zIndex: 1,
                 }}>행사 검색</span>
               )}
               <input
@@ -485,12 +486,12 @@ export default function Upcoming() {
                 onBlur={() => setSearchFocused(false)}
                 style={{
                   width: "100%", height: 44, borderRadius: 12,
-                  border: searchFocused ? "2px solid #90C450" : "1.5px solid #e2e8f0",
+                  border: searchFocused ? "2px solid #90C450" : "1.5px solid #E4DDD0",
                   padding: "0 14px 0 38px",
-                  fontSize: 15, fontWeight: 700, color: "#0f172a",
+                  fontSize: 15, fontWeight: 600, color: "#1F1B16",
                   background: "#fff", outline: "none",
                   transition: "border-color 0.25s, box-shadow 0.25s",
-                  boxShadow: searchFocused ? "0 0 0 3px rgba(37,99,235,0.1)" : "none",
+                  boxShadow: searchFocused ? "0 0 0 3px rgba(144,196,80,0.2)" : "none",
                   fontFamily: "inherit",
                 }}
               />
@@ -508,8 +509,8 @@ export default function Upcoming() {
           ) : null}
           {filtered.map((ev) => {
             const cc = CATEGORY_COLORS[ev.category] || {
-              bg: "#f3f4f6",
-              color: "#374151",
+              bg: "#EFE9DF",
+              color: "#4A4239",
             };
             const isOn = alarms[ev.id];
             return (
@@ -531,7 +532,7 @@ export default function Upcoming() {
                     />
                   ) : null}
                   <div className="up-thumb-fallback" style={{ display: ev.image ? "none" : "flex" }}>
-                    {ev.fallback}
+                    <PawPrint size={40} strokeWidth={1.5} color="#A39A8E" />
                   </div>
                   <span className="up-d-badge">D-{ev.dday}</span>
                 </div>

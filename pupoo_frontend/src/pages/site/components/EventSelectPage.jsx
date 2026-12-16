@@ -32,21 +32,21 @@ const styles = `
     background: #fff;
     font-size: 13px;
     font-weight: 600;
-    color: #6b7280;
+    color: #7B7266;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
     font-family: inherit;
   }
 
   .ev-filter-btn:hover {
     border-color: #90C450;
-    color: #90C450;
+    color: #4A7A1E;
   }
 
   .ev-filter-btn.active {
     background: #90C450;
     border-color: #90C450;
-    color: #fff;
+    color: #1F1B16;
   }
 
   .ev-grid {
@@ -62,15 +62,14 @@ const styles = `
     padding: 0;
     overflow: hidden;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
     display: flex;
     flex-direction: column;
   }
 
   .ev-card:hover {
     border-color: #90C450;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(144, 196, 80, 0.12);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
 
   .ev-card-thumb {
@@ -131,7 +130,7 @@ const styles = `
     padding: 5px 12px;
     border-radius: 100px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.3px;
     backdrop-filter: blur(6px);
   }
@@ -150,7 +149,7 @@ const styles = `
 
   .ev-card-status.ended {
     background: rgba(255, 255, 255, 0.92);
-    color: #9ca3af;
+    color: #A39A8E;
     border: 1px solid rgba(156, 163, 175, 0.15);
   }
 
@@ -170,7 +169,7 @@ const styles = `
   }
 
   .ev-card-status.ended .ev-card-status-dot {
-    background: #9ca3af;
+    background: #A39A8E;
   }
 
   @keyframes ev-pulse {
@@ -204,16 +203,15 @@ const styles = `
 
   .ev-card-name {
     font-size: 18px;
-    font-weight: 800;
-    color: #111827;
+    font-weight: 600;
+    color: #1F1B16;
     margin-bottom: 6px;
-    letter-spacing: -0.3px;
     line-height: 1.3;
   }
 
   .ev-card-desc {
-    font-size: 12.5px;
-    color: #6b7280;
+    font-size: 12px;
+    color: #7B7266;
     line-height: 1.5;
     margin-bottom: 14px;
     flex: 1;
@@ -236,7 +234,7 @@ const styles = `
     align-items: center;
     gap: 7px;
     font-size: 12px;
-    color: #6b7280;
+    color: #7B7266;
     font-weight: 500;
   }
 
@@ -260,8 +258,8 @@ const styles = `
   }
 
   .ev-card-organizer {
-    font-size: 11.5px;
-    color: #9ca3af;
+    font-size: 11px;
+    color: #A39A8E;
     font-weight: 500;
   }
 
@@ -270,14 +268,14 @@ const styles = `
     align-items: center;
     gap: 4px;
     font-size: 13px;
-    font-weight: 700;
-    color: #90C450;
+    font-weight: 600;
+    color: #4A7A1E;
   }
 
   .ev-empty {
     text-align: center;
     padding: 60px 20px;
-    color: #9ca3af;
+    color: #A39A8E;
   }
 
   .ev-empty-icon {
@@ -293,8 +291,8 @@ const styles = `
 
   .ev-empty-title {
     font-size: 16px;
-    font-weight: 700;
-    color: #6b7280;
+    font-weight: 600;
+    color: #7B7266;
     margin-bottom: 6px;
   }
 
@@ -428,14 +426,14 @@ export default function EventSelectPage({ events = [], basePath }) {
                     <div className="ev-card-meta">
                       <div className="ev-card-meta-item">
                         <div className="ev-card-meta-icon">
-                          <CalendarDays size={12} color="#6b7280" />
+                          <CalendarDays size={12} color="#7B7266" />
                         </div>
                         {event?.date || "일정 미정"}
                       </div>
 
                       <div className="ev-card-meta-item">
                         <div className="ev-card-meta-icon">
-                          <MapPin size={12} color="#6b7280" />
+                          <MapPin size={12} color="#7B7266" />
                         </div>
                         {event?.location || "장소 미정"}
                       </div>
@@ -455,7 +453,7 @@ export default function EventSelectPage({ events = [], basePath }) {
         ) : (
           <div className="ev-empty">
             <div className="ev-empty-icon">
-              <CalendarDays size={24} color="#9ca3af" />
+              <CalendarDays size={24} color="#A39A8E" />
             </div>
             <div className="ev-empty-title">등록된 행사가 없습니다</div>
             <div className="ev-empty-desc">선택한 조건에 맞는 행사 데이터를 찾지 못했습니다.</div>

@@ -4,7 +4,7 @@ export default function EFTTerms() {
       <div className="max-w-[820px] mx-auto px-[25px] text-gray-900">
         {/* 타이틀 */}
         <div className="mb-20">
-          <h1 className="text-5xl font-bold tracking-tight mb-6">
+          <h1 className="text-5xl font-semibold mb-6">
             전자금융거래 기본약관
           </h1>
           <p className="text-gray-500 text-sm">

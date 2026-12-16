@@ -50,7 +50,7 @@ const SUBTITLE_MAP = {
 const STATUS_META = {
   ISSUED: { label: "발급됨 (비활성)", color: "#B45309", bg: "#FEF3C7", canEnter: false },
   ACTIVE: { label: "활성", color: "#15803D", bg: "#DCFCE7", canEnter: true },
-  EXPIRED: { label: "만료", color: "#6B7280", bg: "#F3F4F6", canEnter: false },
+  EXPIRED: { label: "만료", color: "#7B7266", bg: "#EFE9DF", canEnter: false },
 };
 
 /* ── Translate common backend errors to Korean ── */
@@ -82,107 +82,107 @@ const css = `
   .qr-tabs::-webkit-scrollbar { display: none; }
   .qr-tab {
     flex: 0 0 auto; display: flex; align-items: center; gap: 10px; max-width: 240px; padding: 8px 14px 8px 8px;
-    border-radius: 14px; border: 1.5px solid #e5e7eb; background: #fff; cursor: pointer; font-family: inherit; text-align: left;
+    border-radius: 14px; border: 1.5px solid #E4DDD0; background: #fff; cursor: pointer; font-family: inherit; text-align: left;
     transition: border-color .15s, box-shadow .15s;
   }
-  .qr-tab:hover { border-color: #cbd5e1; }
+  .qr-tab:hover { border-color: #D3CABB; }
   .qr-tab.active { border-color: #6FA436; box-shadow: 0 0 0 3px rgba(144, 196, 80, .18); }
   .qr-tab-thumb { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; background: #eef1f4; flex-shrink: 0; }
-  .qr-tab-name { font-size: 14px; font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qr-tab-name { font-size: 14px; font-weight: 600; color: #1F1B16; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* 입장권 */
   .qr-pass { position: relative; background: #fff; border-radius: 28px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .05), 0 24px 60px rgba(15, 23, 42, .08); overflow: hidden; }
   .qr-pass-head { padding: 26px 28px 0; text-align: center; }
   .qr-status {
     display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: 999px;
-    font-size: 14px; font-weight: 800;
+    font-size: 14px; font-weight: 600;
   }
   .qr-status.ok { background: #ecfdf3; color: #15803d; }
   .qr-status.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: qr-pulse 1.4s ease-in-out infinite; }
   .qr-status.wait { background: #fff7ed; color: #c2410c; }
-  .qr-status.off { background: #f3f4f6; color: #6b7280; }
+  .qr-status.off { background: #EFE9DF; color: #7B7266; }
   @keyframes qr-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  .qr-event-name { margin: 12px 0 4px; font-size: 26px; font-weight: 900; letter-spacing: -0.4px; color: #0f172a; word-break: keep-all; }
-  .qr-event-sub { margin: 0; font-size: 14.5px; color: #6b7280; }
+  .qr-event-name { margin: 12px 0 4px; font-size: 26px; font-weight: 600; color: #1F1B16; word-break: keep-all; }
+  .qr-event-sub { margin: 0; font-size: 14px; color: #7B7266; }
 
   .qr-code-area { position: relative; margin: 22px auto 0; width: 280px; height: 280px; padding: 16px; border-radius: 22px; background: #fff; border: 1.5px solid #eef0f3; }
   .qr-code-area img, .qr-code-area svg { width: 100%; height: 100%; display: block; object-fit: contain; }
   .qr-code-area.dim img, .qr-code-area.dim svg { filter: blur(4px); opacity: .35; }
   .qr-expired {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    font-size: 15px; font-weight: 800; color: #111827;
+    font-size: 15px; font-weight: 600; color: #1F1B16;
   }
 
   .qr-timer { width: 280px; margin: 16px auto 0; }
   .qr-timer-track { height: 6px; border-radius: 999px; background: #eef0f3; overflow: hidden; }
-  .qr-timer-fill { height: 100%; border-radius: 999px; background: #6FA436; transition: width 1s linear, background .3s; }
+  .qr-timer-fill { height: 100%; border-radius: 999px; background: #90C450; transition: width 1s linear, background .3s; }
   .qr-timer-fill.warn { background: #f59e0b; }
   .qr-timer-fill.danger { background: #dc2626; }
-  .qr-timer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13.5px; color: #6b7280; }
-  .qr-timer-row strong { color: #111827; font-variant-numeric: tabular-nums; }
+  .qr-timer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: #7B7266; }
+  .qr-timer-row strong { color: #1F1B16; font-variant-numeric: tabular-nums; }
   .qr-icon-btn {
     display: inline-flex; align-items: center; gap: 5px; border: none; background: none; padding: 4px 6px; border-radius: 8px;
-    font-family: inherit; font-size: 13px; font-weight: 700; color: #4b5563; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 600; color: #5E554A; cursor: pointer;
   }
-  .qr-icon-btn:hover { background: #f3f4f6; color: #111827; }
+  .qr-icon-btn:hover { background: #EFE9DF; color: #1F1B16; }
   .qr-icon-btn.spinning svg { animation: qr-spin .8s linear infinite; }
   @keyframes qr-spin { to { transform: rotate(360deg); } }
 
   /* 절취선 */
-  .qr-perf { position: relative; margin: 24px 0 0; border-top: 2px dashed #e5e7eb; }
+  .qr-perf { position: relative; margin: 24px 0 0; border-top: 2px dashed #E4DDD0; }
   .qr-perf::before, .qr-perf::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #f8f9fc; }
   .qr-perf::before { left: -12px; }
   .qr-perf::after { right: -12px; }
 
   .qr-info { margin: 0; padding: 18px 28px 4px; }
   .qr-info div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
-  .qr-info dt { font-size: 14px; font-weight: 600; color: #9ca3af; display: inline-flex; align-items: center; gap: 6px; }
-  .qr-info dd { margin: 0; font-size: 15.5px; font-weight: 700; color: #111827; word-break: keep-all; }
+  .qr-info dt { font-size: 14px; font-weight: 600; color: #A39A8E; display: inline-flex; align-items: center; gap: 6px; }
+  .qr-info dd { margin: 0; font-size: 15px; font-weight: 600; color: #1F1B16; word-break: keep-all; }
   .qr-info dd.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 
-  .qr-error { margin: 12px 28px 0; padding: 12px 14px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13.5px; font-weight: 600; }
+  .qr-error { margin: 12px 28px 0; padding: 12px 14px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13px; font-weight: 600; }
 
   .qr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 28px 28px; }
   .qr-btn {
-    height: 54px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 800;
+    height: 54px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background .15s, transform .15s;
   }
-  .qr-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .qr-btn:hover:not(:disabled) { }
   .qr-btn:disabled { opacity: .5; cursor: not-allowed; }
-  .qr-btn.primary { background: #6FA436; color: #fff; box-shadow: 0 10px 22px rgba(111, 164, 54, .26); }
-  .qr-btn.primary:hover:not(:disabled) { background: #5E8F2A; }
-  .qr-btn.outline { background: #fff; color: #374151; border: 1.5px solid #e5e7eb; }
-  .qr-btn.outline:hover:not(:disabled) { border-color: #cbd5e1; color: #111827; }
+  .qr-btn.primary { background: #90C450; color: #1F1B16; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .qr-btn.primary:hover:not(:disabled) { background: #7FB23F; }
+  .qr-btn.outline { background: #fff; color: #4A4239; border: 1.5px solid #E4DDD0; }
+  .qr-btn.outline:hover:not(:disabled) { border-color: #D3CABB; color: #1F1B16; }
 
   /* 이용 안내 (접기) */
   .qr-guide { margin-top: 16px; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .06); }
   .qr-guide summary {
     list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; cursor: pointer;
-    font-size: 15.5px; font-weight: 800; color: #111827;
+    font-size: 15px; font-weight: 600; color: #1F1B16;
   }
   .qr-guide summary::-webkit-details-marker { display: none; }
   .qr-guide summary span { display: inline-flex; align-items: center; gap: 8px; }
-  .qr-guide summary svg.chev { color: #9ca3af; transition: transform .2s; }
+  .qr-guide summary svg.chev { color: #A39A8E; transition: transform .2s; }
   .qr-guide[open] summary svg.chev { transform: rotate(180deg); }
   .qr-guide ul { margin: 0; padding: 0 22px 20px 22px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .qr-guide li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.6; color: #4b5563; }
+  .qr-guide li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.6; color: #5E554A; }
   .qr-guide li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #90C450; }
 
   /* 빈 상태 */
   .qr-empty { padding: 64px 28px; text-align: center; background: #fff; border-radius: 24px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .06); }
   .qr-empty-icon { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: #f4f8ee; color: #6FA436; display: flex; align-items: center; justify-content: center; }
-  .qr-empty h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: #111827; }
-  .qr-empty p { margin: 0 0 22px; font-size: 15px; color: #6b7280; line-height: 1.6; }
+  .qr-empty h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #1F1B16; }
+  .qr-empty p { margin: 0 0 22px; font-size: 15px; color: #7B7266; line-height: 1.6; }
   .qr-empty .qr-btn { width: 220px; margin: 0 auto; }
 
   /* 크게 보기 */
   .qr-modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, .6); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .qr-modal-card { width: min(420px, 100%); background: #fff; border-radius: 28px; padding: 28px 24px 24px; text-align: center; }
-  .qr-modal-title { font-size: 20px; font-weight: 900; color: #111827; }
-  .qr-modal-desc { margin-top: 4px; font-size: 14px; color: #6b7280; }
+  .qr-modal-title { font-size: 20px; font-weight: 600; color: #1F1B16; }
+  .qr-modal-desc { margin-top: 4px; font-size: 14px; color: #7B7266; }
   .qr-modal-qr { width: min(340px, 100%); aspect-ratio: 1; margin: 20px auto 12px; }
   .qr-modal-qr img, .qr-modal-qr svg { width: 100%; height: 100%; display: block; object-fit: contain; }
-  .qr-modal-no { font-size: 15px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; }
+  .qr-modal-no { font-size: 15px; font-weight: 600; color: #1F1B16; font-variant-numeric: tabular-nums; }
   .qr-modal-card .qr-btn { width: 100%; margin-top: 18px; }
 
   @media (max-width: 480px) {
@@ -349,7 +349,7 @@ export default function QRCheckin() {
     loadQr(selectedEventId);
   }, [selectedEventId]);
 
-  const statusMeta = STATUS_META[qrInfo?.qrStatus] || { label: "확인 필요", color: "#6B7280", bg: "#F3F4F6", canEnter: false };
+  const statusMeta = STATUS_META[qrInfo?.qrStatus] || { label: "확인 필요", color: "#7B7266", bg: "#EFE9DF", canEnter: false };
   const selectedRegistration = selectedEventId ? registrationMap.get(selectedEventId) : null;
   const eventName = normalizeEventTitle(eventDetail?.eventName, eventDetail || {}) || "이벤트를 선택해 주세요";
   const canEnter = statusMeta.canEnter && selectedRegistration;
@@ -378,7 +378,7 @@ export default function QRCheckin() {
       <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="입장 QR 코드">
         {QR_MATRIX.map((row, ri) =>
           row.map((cell, ci) =>
-            cell === 1 ? <rect key={`${ri}-${ci}`} x={ci} y={ri} width="1" height="1" fill="#111827" rx="0.08" /> : null
+            cell === 1 ? <rect key={`${ri}-${ci}`} x={ci} y={ri} width="1" height="1" fill="#1F1B16" rx="0.08" /> : null
           )
         )}
       </svg>
@@ -406,7 +406,7 @@ export default function QRCheckin() {
   return (
     <div className="qr-page-bg">
       <style>{css}</style>
-      <PageHeader title="QR 체크인" icon={<QrCode size={40} strokeWidth={1.8} style={{ color: "#90C450" }} />} subtitle={SUBTITLE_MAP[currentPath]} categories={SERVICE_CATEGORIES} />
+      <PageHeader title="QR 체크인" icon={<QrCode size={40} strokeWidth={1.8} style={{ color: "#4A7A1E" }} />} subtitle={SUBTITLE_MAP[currentPath]} categories={SERVICE_CATEGORIES} />
 
       <main className="qr-root">
         {loading ? (
@@ -457,7 +457,7 @@ export default function QRCheckin() {
                 {expired && (
                   <div className="qr-expired">
                     QR 코드가 만료됐어요
-                    <button type="button" className="qr-btn primary" style={{ height: 44, padding: "0 18px", fontSize: 14.5 }} onClick={() => loadQr(selectedEventId)}>
+                    <button type="button" className="qr-btn primary" style={{ height: 44, padding: "0 18px", fontSize: 14 }} onClick={() => loadQr(selectedEventId)}>
                       <RefreshCw size={16} />새 QR 받기
                     </button>
                   </div>

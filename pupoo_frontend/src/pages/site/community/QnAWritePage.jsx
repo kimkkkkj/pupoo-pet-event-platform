@@ -24,7 +24,7 @@ function ErrorBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#B91C1C",
-        fontWeight: 700,
+        fontWeight: 600,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -41,13 +41,13 @@ function InProgressBox() {
     <div
       style={{
         marginBottom: 18,
-        background: "#E6F7F2",
-        border: "1px solid #CCF0E4",
+        background: "#EEF4E3",
+        border: "1px solid #DDEBC8",
         borderRadius: 10,
         padding: "12px 14px",
         fontSize: 13,
         color: "#1E40AF",
-        fontWeight: 700,
+        fontWeight: 600,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -73,7 +73,7 @@ function SuccessBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#166534",
-        fontWeight: 700,
+        fontWeight: 600,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -191,11 +191,11 @@ export default function QnAWritePage() {
               height: 44,
               padding: "0 18px",
               borderRadius: 10,
-              border: "1px solid #cbd5e1",
+              border: "1px solid #D3CABB",
               background: "#fff",
               fontSize: 14,
-              fontWeight: 700,
-              color: "#475569",
+              fontWeight: 600,
+              color: "#5E554A",
               cursor: "pointer",
             }}
           >
@@ -212,8 +212,8 @@ export default function QnAWritePage() {
               border: "none",
               background: "#7ab33e",
               fontSize: 14,
-              fontWeight: 800,
-              color: "#fff",
+              fontWeight: 600,
+              color: "#1F1B16",
               cursor: isFormLocked ? "not-allowed" : "pointer",
               opacity: isFormLocked ? 0.6 : 1,
             }}
@@ -239,7 +239,7 @@ export default function QnAWritePage() {
           }}
         >
           <label style={{ display: "grid", gap: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>제목</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>제목</span>
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -249,17 +249,17 @@ export default function QnAWritePage() {
               style={{
                 height: 46,
                 borderRadius: 10,
-                border: "1px solid #cbd5e1",
+                border: "1px solid #D3CABB",
                 padding: "0 14px",
                 fontSize: 14,
-                color: "#0f172a",
-                background: isFormLocked ? "#f1f5f9" : "#fff",
+                color: "#1F1B16",
+                background: isFormLocked ? "#EFE9DF" : "#fff",
               }}
             />
           </label>
 
           <label style={{ display: "grid", gap: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>내용</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>내용</span>
             <CommunityContentTextarea
               value={content}
               onChange={setContent}

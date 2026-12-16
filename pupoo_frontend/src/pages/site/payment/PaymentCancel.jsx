@@ -7,10 +7,10 @@ export default function PaymentCancel() {
 
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px" }}>
-      <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 12 }}>
+      <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 12 }}>
         결제가 취소되었습니다
       </div>
-      <div style={{ color: "#4b5563", lineHeight: 1.6, marginBottom: 18 }}>
+      <div style={{ color: "#5E554A", lineHeight: 1.6, marginBottom: 18 }}>
         카카오페이 결제가 사용자 취소로 중단되었습니다.
         {paymentId ? ` 결제 번호 ${paymentId}는 승인되지 않았습니다.` : ""}
       </div>
@@ -23,8 +23,8 @@ export default function PaymentCancel() {
             borderRadius: 10,
             border: "none",
             background: "#90C450",
-            color: "#fff",
-            fontWeight: 800,
+            color: "#1F1B16",
+            fontWeight: 600,
             cursor: "pointer",
           }}
         >
@@ -36,9 +36,9 @@ export default function PaymentCancel() {
             height: 46,
             padding: "0 18px",
             borderRadius: 10,
-            border: "1px solid #e5e7eb",
+            border: "1px solid #E4DDD0",
             background: "#fff",
-            fontWeight: 700,
+            fontWeight: 600,
             cursor: "pointer",
           }}
         >

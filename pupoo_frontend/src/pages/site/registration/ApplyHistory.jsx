@@ -44,7 +44,7 @@ const matchesFilter = (record, key) => {
 };
 
 const styles = `
-  .ah-root { box-sizing: border-box; font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif; background: #f8f9fc; min-height: 100vh; color: #111827; }
+  .ah-root { box-sizing: border-box; font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif; background: #f8f9fc; min-height: 100vh; color: #1F1B16; }
   .ah-root *, .ah-root *::before, .ah-root *::after { box-sizing: border-box; font-family: inherit; }
   .ah-wrap { width: min(1400px, calc(100% - 48px)); margin: 0 auto; padding: 8px 0 96px; }
 
@@ -54,12 +54,12 @@ const styles = `
     display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 18px; border: none; text-align: left;
     background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, .06); cursor: pointer; transition: box-shadow .15s, transform .15s;
   }
-  .ah-stat:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(15, 23, 42, .1), 0 8px 20px rgba(15, 23, 42, .06); }
-  .ah-stat.active { box-shadow: 0 0 0 2px #111827; }
-  .ah-stat-label { font-size: 14px; font-weight: 700; color: #6b7280; display: inline-flex; align-items: center; gap: 7px; }
-  .ah-stat-label i { width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; }
-  .ah-stat-val { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.1; color: #111827; }
-  .ah-stat-val small { font-size: 16px; font-weight: 700; color: #9ca3af; margin-left: 3px; }
+  .ah-stat:hover { box-shadow: 0 0 0 1px rgba(15, 23, 42, .1), 0 8px 20px rgba(15, 23, 42, .06); }
+  .ah-stat.active { box-shadow: 0 0 0 2px #1F1B16; }
+  .ah-stat-label { font-size: 14px; font-weight: 600; color: #7B7266; display: inline-flex; align-items: center; gap: 7px; }
+  .ah-stat-label i { width: 8px; height: 8px; border-radius: 50%; background: #D3CABB; }
+  .ah-stat-val { font-size: 34px; font-weight: 600; line-height: 1.1; color: #1F1B16; }
+  .ah-stat-val small { font-size: 16px; font-weight: 600; color: #A39A8E; margin-left: 3px; }
   .ah-stat.done .ah-stat-label i { background: #22c55e; }
   .ah-stat.pending .ah-stat-label i { background: #dc2626; }
   .ah-stat.pending .ah-stat-val { color: #dc2626; }
@@ -67,21 +67,21 @@ const styles = `
   /* 툴바 */
   .ah-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
   .ah-search { position: relative; width: 380px; max-width: 100%; }
-  .ah-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+  .ah-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #A39A8E; pointer-events: none; }
   .ah-search input {
-    width: 100%; height: 50px; padding: 0 16px 0 44px; border-radius: 14px; border: 1.5px solid #e5e7eb; background: #fff;
-    font-size: 15px; color: #111827; outline: none; transition: border-color .15s, box-shadow .15s;
+    width: 100%; height: 50px; padding: 0 16px 0 44px; border-radius: 14px; border: 1.5px solid #E4DDD0; background: #fff;
+    font-size: 15px; color: #1F1B16; outline: none; transition: border-color .15s, box-shadow .15s;
   }
   .ah-search input:focus { border-color: #90C450; box-shadow: 0 0 0 4px rgba(144, 196, 80, .16); }
-  .ah-search input::placeholder { color: #9ca3af; }
+  .ah-search input::placeholder { color: #A39A8E; }
   .ah-filters { display: flex; gap: 6px; flex-wrap: wrap; }
   .ah-filter {
-    height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #e5e7eb; background: #fff;
-    font-size: 14.5px; font-weight: 700; color: #4b5563; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #E4DDD0; background: #fff;
+    font-size: 14px; font-weight: 600; color: #5E554A; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   }
-  .ah-filter:hover { border-color: #cbd5e1; color: #111827; }
-  .ah-filter.active { background: #111827; border-color: #111827; color: #fff; }
-  .ah-filter em { font-style: normal; font-size: 12.5px; font-weight: 800; opacity: .7; }
+  .ah-filter:hover { border-color: #D3CABB; color: #1F1B16; }
+  .ah-filter.active { background: #1F1B16; border-color: #1F1B16; color: #fff; }
+  .ah-filter em { font-style: normal; font-size: 12px; font-weight: 600; opacity: .7; }
 
   /* 카드 */
   .ah-list { display: flex; flex-direction: column; gap: 14px; }
@@ -95,36 +95,36 @@ const styles = `
   .ah-card.off .ah-thumb img { filter: grayscale(1); opacity: .7; }
   .ah-body { padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
   .ah-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .ah-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+  .ah-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
   .ah-chip.done { background: #ecfdf3; color: #15803d; }
   .ah-chip.pending { background: #dc2626; color: #fff; }
   .ah-chip.pending::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: ah-pulse 1.4s ease-in-out infinite; }
-  .ah-chip.off { background: #f3f4f6; color: #6b7280; }
+  .ah-chip.off { background: #EFE9DF; color: #7B7266; }
   @keyframes ah-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  .ah-title { font-size: 21px; font-weight: 900; letter-spacing: -0.3px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ah-card.off .ah-title { color: #6b7280; }
+  .ah-title { font-size: 21px; font-weight: 600; color: #1F1B16; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ah-card.off .ah-title { color: #7B7266; }
   .ah-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .ah-meta span { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: #4b5563; }
-  .ah-meta svg { color: #9ca3af; flex-shrink: 0; }
-  .ah-meta .applied { font-size: 13.5px; color: #9ca3af; }
+  .ah-meta span { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: #5E554A; }
+  .ah-meta svg { color: #A39A8E; flex-shrink: 0; }
+  .ah-meta .applied { font-size: 13px; color: #A39A8E; }
 
   .ah-action { display: flex; align-items: center; padding: 22px 26px 22px 0; }
   .ah-btn {
     height: 50px; padding: 0 22px; border-radius: 14px; border: none; cursor: pointer; white-space: nowrap;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600;
     transition: background .15s, transform .15s;
   }
-  .ah-btn:hover { transform: translateY(-1px); }
-  .ah-btn.qr { background: #6FA436; color: #fff; box-shadow: 0 8px 18px rgba(111, 164, 54, .26); }
-  .ah-btn.qr:hover { background: #5E8F2A; }
-  .ah-btn.pay { background: #111827; color: #fff; box-shadow: 0 8px 18px rgba(17, 24, 39, .18); }
+  .ah-btn:hover { }
+  .ah-btn.qr { background: #90C450; color: #1F1B16; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .ah-btn.qr:hover { background: #7FB23F; }
+  .ah-btn.pay { background: #1F1B16; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .ah-btn.pay:hover { background: #000; }
-  .ah-btn.ghost { background: #fff; color: #4b5563; border: 1.5px solid #e5e7eb; }
-  .ah-btn.ghost:hover { border-color: #cbd5e1; color: #111827; }
+  .ah-btn.ghost { background: #fff; color: #5E554A; border: 1.5px solid #E4DDD0; }
+  .ah-btn.ghost:hover { border-color: #D3CABB; color: #1F1B16; }
 
   /* 빈 상태·오류: 결제 내역 화면과 같은 모양 */
-  .ah-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 80px 20px; color: #d1d5db; }
-  .ah-empty span { font-size: 15px; color: #9ca3af; font-weight: 500; }
+  .ah-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 80px 20px; color: #D3CABB; }
+  .ah-empty span { font-size: 15px; color: #A39A8E; font-weight: 500; }
   .ah-empty button { margin-top: 6px; }
 
   @media (max-width: 860px) {
@@ -280,7 +280,7 @@ export default function ApplyHistory() {
 
       <PageHeader
         title="신청 내역 조회"
-        icon={<ClipboardList size={40} strokeWidth={1.8} style={{ color: "#90C450" }} />}
+        icon={<ClipboardList size={40} strokeWidth={1.8} style={{ color: "#4A7A1E" }} />}
         subtitle={SUBTITLE_MAP[currentPath]}
         categories={SERVICE_CATEGORIES}
         bgColor="#f8f9fc"

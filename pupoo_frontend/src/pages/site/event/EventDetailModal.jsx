@@ -54,7 +54,7 @@ const modalStyles = `
   .evm-modal {
     width: 100%; max-width: 1040px;
     background: #fff; border-radius: 18px;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.18);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     transform: translateY(24px) scale(0.97);
     transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
     overflow: hidden;
@@ -95,7 +95,7 @@ const modalStyles = `
   }
   .evm-poster-fallback {
     width: 100%; height: 100%;
-    background: linear-gradient(135deg, #90C450 0%, #6366f1 100%);
+    background: #90C450;
     display: flex; align-items: center; justify-content: center;
     font-size: 80px;
   }
@@ -109,7 +109,7 @@ const modalStyles = `
     display: inline-flex; align-items: center; gap: 5px;
     background: rgba(239,68,68,0.9); color: #fff;
     padding: 3px 10px; border-radius: 100px;
-    font-size: 11px; font-weight: 700;
+    font-size: 11px; font-weight: 600;
     margin-bottom: 6px; backdrop-filter: blur(4px);
   }
   .evm-poster-badge .ev-live-dot {
@@ -117,7 +117,7 @@ const modalStyles = `
     animation: ev-pulse 1.4s ease-in-out infinite;
   }
   .evm-poster-category {
-    font-size: 11px; font-weight: 700; color: #fff;
+    font-size: 11px; font-weight: 600; color: #fff;
     background: rgba(17,24,39,0.55); backdrop-filter: blur(4px);
     padding: 3px 10px; border-radius: 100px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.18);
@@ -137,11 +137,11 @@ const modalStyles = `
     flex-shrink: 0;
   }
   .evm-right-title {
-    font-size: 26px; font-weight: 800; color: #111827;
+    font-size: 26px; font-weight: 600; color: #1F1B16;
     line-height: 1.3; margin: 0 0 4px;
   }
   .evm-right-sub {
-    font-size: 15px; color: #9ca3af; font-weight: 500;
+    font-size: 15px; color: #A39A8E; font-weight: 500;
     margin-bottom: 16px;
   }
   .evm-topbar-right {
@@ -159,11 +159,11 @@ const modalStyles = `
   .evm-icon-btn {
     width: 34px; height: 34px; border-radius: 50%;
     background: #f8f9fc;
-    border: 1px solid #e5e7eb;
-    color: #6b7280; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.15s;
+    border: 1px solid #E4DDD0;
+    color: #7B7266; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
   }
-  .evm-icon-btn:hover { background: #e5e7eb; color: #111827; }
+  .evm-icon-btn:hover { background: #E4DDD0; color: #1F1B16; }
 
   /* Content */
   .evm-content { padding: 20px 28px 32px; }
@@ -184,22 +184,22 @@ const modalStyles = `
     width: 36px; height: 36px; border-radius: 9px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .evm-qi-label { font-size: 13px; color: #9ca3af; font-weight: 500; }
-  .evm-qi-value { font-size: 15px; color: #111827; font-weight: 700; }
+  .evm-qi-label { font-size: 13px; color: #A39A8E; font-weight: 500; }
+  .evm-qi-value { font-size: 15px; color: #1F1B16; font-weight: 600; }
 
   /* 상태 칩 (제목 위) */
   .evm-status-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .evm-status {
     display: inline-flex; align-items: center; gap: 6px;
     height: 24px; padding: 0 10px; border-radius: 999px;
-    font-size: 12px; font-weight: 800;
+    font-size: 12px; font-weight: 600;
   }
   .evm-status--ongoing { background: #ecfdf3; color: #15803d; }
   .evm-status--upcoming { background: #eef4ff; color: #1d4ed8; }
-  .evm-status--ended { background: #f3f4f6; color: #6b7280; }
+  .evm-status--ended { background: #EFE9DF; color: #7B7266; }
   .evm-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: evm-pulse 1.4s ease-in-out infinite; }
   @keyframes evm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .evm-status-dday { height: 24px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: #111827; background: #fff; border: 1px solid #e5e7eb; }
+  .evm-status-dday { height: 24px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; color: #1F1B16; background: #fff; border: 1px solid #E4DDD0; }
 
   /* 핵심 정보표: 라벨 | 값 (아이콘은 회색으로 통일) */
   .evm-facts {
@@ -211,24 +211,24 @@ const modalStyles = `
     padding: 12px 0; border-bottom: 1px solid #eef0f3;
   }
   .evm-fact:last-child { border-bottom: none; }
-  .evm-fact dt { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #6b7280; }
-  .evm-fact dt svg { color: #9ca3af; flex-shrink: 0; }
-  .evm-fact dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; font-weight: 700; color: #111827; min-width: 0; }
+  .evm-fact dt { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #7B7266; }
+  .evm-fact dt svg { color: #A39A8E; flex-shrink: 0; }
+  .evm-fact dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; font-weight: 600; color: #1F1B16; min-width: 0; }
   .evm-fact-text { min-width: 0; }
-  .evm-fact-sub { font-size: 12px; font-weight: 700; color: #6B7A3D; background: #f4f8ee; padding: 2px 8px; border-radius: 999px; }
+  .evm-fact-sub { font-size: 12px; font-weight: 600; color: #6B7A3D; background: #f4f8ee; padding: 2px 8px; border-radius: 999px; }
   .evm-fact-link {
     margin-left: auto; display: inline-flex; align-items: center; gap: 2px;
     border: none; background: transparent; padding: 0; cursor: pointer; font-family: inherit;
-    font-size: 13px; font-weight: 700; color: #6b7280;
+    font-size: 13px; font-weight: 600; color: #7B7266;
   }
-  .evm-fact-link:hover { color: #111827; }
-  .evm-fact-anchor { color: inherit; text-decoration: none; border-bottom: 1px solid #d1d5db; }
-  .evm-fact-anchor:hover { border-bottom-color: #111827; }
+  .evm-fact-link:hover { color: #1F1B16; }
+  .evm-fact-anchor { color: inherit; text-decoration: none; border-bottom: 1px solid #D3CABB; }
+  .evm-fact-anchor:hover { border-bottom-color: #1F1B16; }
   /* 긴 안내 문장용: 굵기를 낮추고 위쪽 정렬 */
   .evm-facts--text { margin-top: 14px; }
   .evm-facts--text .evm-fact { align-items: start; }
   .evm-facts--text .evm-fact dt { padding-top: 1px; }
-  .evm-facts--text .evm-fact dd { font-size: 14px; font-weight: 500; color: #374151; line-height: 1.6; }
+  .evm-facts--text .evm-fact dd { font-size: 14px; font-weight: 500; color: #4A4239; line-height: 1.6; }
 
   /* Section: 색 아이콘 박스 대신 제목 앞 초록 세로선 하나로 통일 */
   .evm-section { margin-bottom: 28px; scroll-margin-top: 12px; }
@@ -241,14 +241,14 @@ const modalStyles = `
   .evm-section-title-wrap { display: flex; align-items: center; gap: 8px; }
   .evm-section-title {
     display: flex; align-items: center; gap: 8px;
-    font-size: 16px; font-weight: 800; color: #111827; letter-spacing: -0.2px;
+    font-size: 16px; font-weight: 600; color: #1F1B16;
   }
   .evm-section-title::before { content: ""; width: 3px; height: 15px; border-radius: 2px; background: #90C450; }
   .evm-section-icon { display: none; }
 
   /* Description */
   .evm-desc {
-    font-size: 14px; color: #374151; line-height: 1.7;
+    font-size: 14px; color: #4A4239; line-height: 1.7;
   }
 
   /* Program guide */
@@ -276,15 +276,14 @@ const modalStyles = `
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #111827;
-    letter-spacing: -0.2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1F1B16;
   }
   .evm-guide-pill {
     font-size: 12px;
     font-weight: 600;
-    color: #9ca3af;
+    color: #A39A8E;
     white-space: nowrap;
   }
   .evm-guide-day-list,
@@ -300,7 +299,7 @@ const modalStyles = `
   }
   .evm-guide-day-item {
     min-height: var(--evm-guide-row-height);
-    border: 1px solid #e5e7eb;
+    border: 1px solid #E4DDD0;
     border-radius: 10px;
     padding: 10px;
     display: flex;
@@ -308,7 +307,7 @@ const modalStyles = `
     gap: 10px;
     cursor: pointer;
     background: #fff;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
     width: 100%;
     text-align: left;
     font-family: inherit;
@@ -324,17 +323,17 @@ const modalStyles = `
     height: 50px;
     border-radius: 10px;
     background: #f8f9fc;
-    color: #111827;
+    color: #1F1B16;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-weight: 800;
+    font-weight: 600;
   }
   .evm-guide-day-item.active .evm-guide-date-chip {
     background: #90C450;
-    color: #fff;
+    color: #1F1B16;
   }
   .evm-guide-date-day { font-size: 12px; font-weight: 600; line-height: 1; opacity: 0.7; }
   .evm-guide-date-week { font-size: 12px; font-weight: 500; margin-top: 2px; }
@@ -342,12 +341,12 @@ const modalStyles = `
   .evm-guide-day-title {
     font-size: 14px;
     font-weight: 500;
-    color: #111827;
+    color: #1F1B16;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .evm-guide-day-sub { margin-top: 4px; font-size: 12px; color: #9ca3af; }
+  .evm-guide-day-sub { margin-top: 4px; font-size: 12px; color: #A39A8E; }
   .evm-guide-day-count {
     display: none;
   }
@@ -358,15 +357,15 @@ const modalStyles = `
     padding: 3px 10px;
     border-radius: 999px;
     background: #eff4ff;
-    color: #90C450;
+    color: #4A7A1E;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 8px;
   }
   .evm-guide-program-list { display: flex; flex-direction: column; gap: 8px; }
   .evm-guide-program-item {
     min-height: var(--evm-guide-row-height);
-    border: 1px solid #e5e7eb;
+    border: 1px solid #E4DDD0;
     border-radius: 10px;
     padding: 12px;
     display: flex;
@@ -381,7 +380,7 @@ const modalStyles = `
   .evm-guide-program-item.clickable:hover {
     border-color: #b5d98a;
     background: #f7fbf2;
-    box-shadow: 0 2px 10px rgba(111,164,54,0.12);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
   .evm-guide-program-item.inactive {
     opacity: 0.7;
@@ -396,14 +395,14 @@ const modalStyles = `
     margin-top: 5px;
     flex-shrink: 0;
   }
-  .evm-guide-program-dot.done { background: #9ca3af; }
+  .evm-guide-program-dot.done { background: #A39A8E; }
   .evm-guide-program-dot.live { background: #3a4520; }
   .evm-guide-program-dot.upcoming { background: #90C450; }
   .evm-guide-program-body { flex: 1; min-width: 0; }
   .evm-guide-program-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1F1B16;
     line-height: 1.35;
   }
   .evm-guide-program-meta {
@@ -412,13 +411,13 @@ const modalStyles = `
     flex-wrap: wrap;
     gap: 10px;
     font-size: 12px;
-    color: #9ca3af;
+    color: #A39A8E;
   }
   .evm-guide-program-meta-item { display: inline-flex; align-items: center; gap: 4px; }
   .evm-guide-program-status {
     font-size: 11px;
-    font-weight: 700;
-    color: #6b7280;
+    font-weight: 600;
+    color: #7B7266;
     background: #f8f9fc;
     border-radius: 999px;
     padding: 3px 10px;
@@ -426,10 +425,10 @@ const modalStyles = `
   }
   .evm-guide-empty {
     min-height: var(--evm-guide-row-height);
-    border: 1px dashed #d1d5db;
+    border: 1px dashed #D3CABB;
     border-radius: 10px;
-    color: #9ca3af;
-    font-size: 12.5px;
+    color: #A39A8E;
+    font-size: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -450,12 +449,11 @@ const modalStyles = `
   .evm-speaker-avatar {
     width: 44px; height: 44px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 14px; font-weight: 800; flex-shrink: 0;
-    letter-spacing: -0.5px;
+    color: #fff; font-size: 14px; font-weight: 600; flex-shrink: 0;
   }
-  .evm-speaker-name { font-size: 13.5px; font-weight: 700; color: #111827; }
-  .evm-speaker-role { font-size: 11.5px; color: #6b7280; margin-top: 1px; }
-  .evm-speaker-topic { font-size: 11px; color: #90C450; font-weight: 600; margin-top: 4px; }
+  .evm-speaker-name { font-size: 13px; font-weight: 600; color: #1F1B16; }
+  .evm-speaker-role { font-size: 11px; color: #7B7266; margin-top: 1px; }
+  .evm-speaker-topic { font-size: 11px; color: #4A7A1E; font-weight: 600; margin-top: 4px; }
 
   /* Participants bar */
   .evm-participants-bar {
@@ -466,31 +464,31 @@ const modalStyles = `
     margin-bottom: 10px;
   }
   .evm-part-count {
-    font-size: 28px; font-weight: 800; color: #111827;
+    font-size: 28px; font-weight: 600; color: #1F1B16;
   }
-  .evm-part-count span { font-size: 14px; font-weight: 500; color: #9ca3af; }
+  .evm-part-count span { font-size: 14px; font-weight: 500; color: #A39A8E; }
   .evm-part-pct {
-    font-size: 14px; font-weight: 700; color: #90C450;
+    font-size: 14px; font-weight: 600; color: #4A7A1E;
   }
   .evm-part-track {
-    height: 8px; background: #e5e7eb; border-radius: 100px;
+    height: 8px; background: #E4DDD0; border-radius: 100px;
     overflow: hidden; margin-bottom: 10px;
   }
   .evm-part-fill {
     height: 100%; border-radius: 100px;
-    background: linear-gradient(90deg, #90C450, #6366f1);
+    background: #90C450;
     transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
   }
   .evm-part-note {
-    font-size: 13px; color: #6b7280; font-weight: 500;
+    font-size: 13px; color: #7B7266; font-weight: 500;
     margin-top: 4px;
   }
-  .evm-part-note strong { color: #90C450; font-weight: 800; }
+  .evm-part-note strong { color: #4A7A1E; font-weight: 600; }
 
   /* Location */
   .evm-map-placeholder {
     height: 180px; border-radius: 12px; overflow: hidden;
-    background: #e5e7eb; margin-bottom: 14px;
+    background: #E4DDD0; margin-bottom: 14px;
     position: relative;
   }
   .evm-map-placeholder iframe {
@@ -500,12 +498,12 @@ const modalStyles = `
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
     flex-direction: column; gap: 6px;
-    color: #9ca3af; font-size: 13px;
-    background: linear-gradient(135deg, #f0f4ff 0%, #f8f9fc 100%);
+    color: #A39A8E; font-size: 13px;
+    background: #EFE9DF;
   }
   .evm-address {
     display: flex; align-items: center; gap: 8px;
-    font-size: 13.5px; color: #374151; font-weight: 600;
+    font-size: 13px; color: #4A4239; font-weight: 600;
     margin-bottom: 14px;
   }
   .evm-map-links {
@@ -520,30 +518,30 @@ const modalStyles = `
     border-radius: 8px;
     border: 1px solid #dbe1ea;
     background: #fff;
-    color: #1f2937;
+    color: #2F2A23;
     text-decoration: none;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    transition: all 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   }
   .evm-map-link:hover {
     border-color: #90C450;
-    color: #90C450;
+    color: #4A7A1E;
     background: #f8fbff;
   }
   .evm-map-organizer {
     font-size: 13px;
-    color: #374151;
+    color: #4A4239;
     margin-top: 30px;
     margin-bottom: 14px;
   }
   .evm-transport { display: flex; flex-direction: column; gap: 8px; }
   .evm-transport-row {
     display: flex; align-items: flex-start; gap: 10px;
-    font-size: 13px; color: #4b5563; line-height: 1.5;
+    font-size: 13px; color: #5E554A; line-height: 1.5;
   }
   .evm-transport-icon {
     width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
@@ -558,8 +556,8 @@ const modalStyles = `
     cursor: pointer; transition: background 0.15s;
   }
   .evm-file-row:hover { background: #eff4ff; }
-  .evm-file-name { font-size: 13px; font-weight: 600; color: #111827; flex: 1; }
-  .evm-file-size { font-size: 11px; color: #9ca3af; }
+  .evm-file-name { font-size: 13px; font-weight: 600; color: #1F1B16; flex: 1; }
+  .evm-file-size { font-size: 11px; color: #A39A8E; }
 
   /* Contact */
   .evm-contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -572,8 +570,8 @@ const modalStyles = `
     background: #eff4ff; display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .evm-contact-label { font-size: 11px; color: #9ca3af; }
-  .evm-contact-value { font-size: 13px; color: #111827; font-weight: 600; }
+  .evm-contact-label { font-size: 11px; color: #A39A8E; }
+  .evm-contact-value { font-size: 13px; color: #1F1B16; font-weight: 600; }
 
   /* CTA */
   .evm-cta-bar {
@@ -582,40 +580,40 @@ const modalStyles = `
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     flex-shrink: 0;
   }
-  .evm-cta-price-label { font-size: 13px; color: #9ca3af; font-weight: 500; }
-  .evm-cta-price { font-size: 26px; font-weight: 900; color: #111827; letter-spacing: -0.02em; line-height: 1.2; }
+  .evm-cta-price-label { font-size: 13px; color: #A39A8E; font-weight: 500; }
+  .evm-cta-price { font-size: 26px; font-weight: 600; color: #1F1B16; line-height: 1.2; }
   .evm-cta-actions { display: flex; gap: 10px; }
   .evm-btn-secondary {
     height: 52px; padding: 0 22px; border-radius: 14px;
-    border: 1px solid #e2e8f0; background: #fff;
-    font-size: 15px; font-weight: 700; color: #374151;
+    border: 1px solid #E4DDD0; background: #fff;
+    font-size: 15px; font-weight: 600; color: #4A4239;
     cursor: pointer; font-family: inherit;
     display: flex; align-items: center; gap: 7px;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
   }
-  .evm-btn-secondary:hover { background: #f8f9fc; border-color: #d1d5db; }
+  .evm-btn-secondary:hover { background: #f8f9fc; border-color: #D3CABB; }
   /* 흰 글씨 대비를 위해 브랜드 초록보다 한 단계 진한 톤, 호버도 같은 계열로 */
   .evm-btn-primary {
     height: 52px; padding: 0 30px; border-radius: 14px;
-    border: none; background: #6FA436; color: #fff;
-    font-size: 16px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; font-family: inherit;
+    border: none; background: #90C450; color: #1F1B16;
+    font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit;
     display: flex; align-items: center; gap: 8px;
     transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 14px rgba(111,164,54,0.32);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
-  .evm-btn-primary:hover:not(:disabled) { background: #5E8F2A; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(94,143,42,0.38); }
+  .evm-btn-primary:hover:not(:disabled) { background: #7FB23F; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .evm-btn-primary:active:not(:disabled) { transform: translateY(0); }
   .evm-inline-link-btn {
     height: 30px; padding: 0 11px;
     border: 1px solid #dbe1ea; border-radius: 8px;
-    background: #fff; color: #1f2937;
+    background: #fff; color: #2F2A23;
     font-size: 12px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 4px;
     cursor: pointer; font-family: inherit;
-    transition: all 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   }
   .evm-inline-link-btn:hover {
-    border-color: #90C450; color: #90C450; background: #f8fbff;
+    border-color: #90C450; color: #4A7A1E; background: #f8fbff;
   }
 
   /* Responsive */
@@ -916,7 +914,7 @@ function normalizeScheduleItem(item, idx, fallbackDateKey, boothNameMap = new Ma
 }
 
 const SPEAKER_CARD_ACCENTS = [
-  { bg: "#eff4ff", color: "#90C450" },
+  { bg: "#eff4ff", color: "#4A7A1E" },
   { bg: "#f5f3ff", color: "#7c3aed" },
   { bg: "#ecfdf5", color: "#059669" },
   { bg: "#fff7ed", color: "#d97706" },
@@ -2139,7 +2137,7 @@ export default function EventDetailModal({ event, onClose }) {
                 <div className="evm-files">
                   {detail.files.map((f, i) => (
                     <div className="evm-file-row" key={i}>
-                      <Download size={14} color="#6b7280" />
+                      <Download size={14} color="#7B7266" />
                       <div className="evm-file-name">{f.name}</div>
                       <div className="evm-file-size">{f.size}</div>
                     </div>
@@ -2224,7 +2222,7 @@ export default function EventDetailModal({ event, onClose }) {
                 <button
                   className="evm-btn-primary"
                   disabled
-                  style={{ background: "#d1d5db", color: "#9ca3af", boxShadow: "none", cursor: "not-allowed" }}
+                  style={{ background: "#D3CABB", color: "#A39A8E", boxShadow: "none", cursor: "not-allowed" }}
                 >
                   {eventEnded ? "행사 종료" : "행사 예정"}
                 </button>
@@ -2244,7 +2242,7 @@ export default function EventDetailModal({ event, onClose }) {
                   className="evm-btn-primary"
                   style={{
                     background: "#3a4520",
-                    boxShadow: "0 2px 12px rgba(16,185,129,0.25)",
+                    boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
                   }}
                   onClick={handleCancel}
                   disabled={detailLoading || regLoading}

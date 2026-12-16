@@ -15,12 +15,12 @@ import {
 
 const landingStyles = `
   .rd-summary { margin: 28px 0 24px; padding: 26px 28px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
-  .rd-eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--mute); }
-  .rd-title { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; word-break: keep-all; }
+  .rd-eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--mute); }
+  .rd-title { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
   .rd-title b { color: var(--accent); }
-  .rd-sub { margin: 8px 0 0; font-size: 15.5px; color: var(--sub); }
+  .rd-sub { margin: 8px 0 0; font-size: 15px; color: var(--sub); }
   .rd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-  .rd-chip { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--sub); cursor: pointer; }
+  .rd-chip { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; }
   .rd-chip:hover { border-color: #c9c5bd; color: var(--ink); }
   .rd-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
   .rd-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -28,14 +28,14 @@ const landingStyles = `
   /* 순위 줄 */
   .rd-rank { display: grid; grid-template-columns: 32px minmax(0, 1fr) 110px auto; gap: 14px; align-items: center; padding: 15px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
   .rd-rank:hover { background: #fafaf8; }
-  .rd-rank-no { font-size: 20px; font-weight: 800; color: var(--mute); text-align: center; font-variant-numeric: tabular-nums; }
+  .rd-rank-no { font-size: 20px; font-weight: 600; color: var(--mute); text-align: center; font-variant-numeric: tabular-nums; }
   .rd-rank:first-child .rd-rank-no { color: var(--ink); }
-  .rd-place { font-size: 17px; font-weight: 700; word-break: keep-all; }
-  .rd-event { margin-top: 3px; font-size: 13.5px; color: var(--sub); }
+  .rd-place { font-size: 17px; font-weight: 600; word-break: keep-all; }
+  .rd-event { margin-top: 3px; font-size: 13px; color: var(--sub); }
   .rd-bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
   .rd-bar span { display: block; height: 100%; border-radius: 4px; background: var(--ink); }
-  .rd-big { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; min-width: 72px; }
-  .rd-big small { font-size: 14px; font-weight: 700; color: var(--sub); margin-left: 2px; }
+  .rd-big { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; min-width: 72px; }
+  .rd-big small { font-size: 14px; font-weight: 600; color: var(--sub); margin-left: 2px; }
   .rd-big.ok { color: #3f7d3a; font-size: 16px; }
   .rd-big.dim, .rd-rank.dim .rd-bar span { color: var(--mute); background: var(--mute); }
   .rd-rank.dim .rd-big { background: none; }
@@ -47,28 +47,28 @@ const landingStyles = `
   .rd-entry-bar { height: 14px; border-radius: 7px; background: var(--soft); overflow: hidden; }
   .rd-entry-bar span { display: block; height: 100%; border-radius: 7px; background: var(--accent); }
   .rd-entry-num { text-align: right; }
-  .rd-entry-rate { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .rd-entry-rate small { font-size: 14px; font-weight: 700; color: var(--sub); }
-  .rd-entry-sub { font-size: 13.5px; color: var(--sub); }
+  .rd-entry-rate { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rd-entry-rate small { font-size: 14px; font-weight: 600; color: var(--sub); }
+  .rd-entry-sub { font-size: 13px; color: var(--sub); }
 
   /* 콘테스트 */
   .rd-contest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
   .rd-contest { display: flex; flex-direction: column; padding: 24px 26px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
-  .rd-contest.live { border-color: #1c1917; box-shadow: 0 10px 26px rgba(28, 25, 23, .07); }
-  .rd-contest-stage { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--sub); }
+  .rd-contest.live { border-color: #1c1917; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .rd-contest-stage { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--sub); }
   .rd-contest-stage i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); }
   .rd-contest.live .rd-contest-stage { color: #b8501c; }
   .rd-contest.live .rd-contest-stage i { background: #dc2626; animation: rk-pulse 1.4s ease-in-out infinite; }
   .rd-contest-stage span { font-weight: 600; color: var(--mute); }
-  .rd-contest-name { margin: 8px 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+  .rd-contest-name { margin: 8px 0 2px; font-size: 22px; font-weight: 600; word-break: keep-all; }
   .rd-contest-event { font-size: 14px; color: var(--sub); }
   .rd-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 18px; }
   .rd-pet { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 14px; background: var(--soft); text-align: center; }
   .rd-pet.first { background: #fbf4e2; }
-  .rd-pet-rank { font-size: 13px; font-weight: 800; color: var(--sub); }
+  .rd-pet-rank { font-size: 13px; font-weight: 600; color: var(--sub); }
   .rd-pet.first .rd-pet-rank { color: #9a6b0a; }
-  .rd-pet-name { font-size: 16px; font-weight: 800; word-break: keep-all; }
-  .rd-pet-votes { font-size: 14px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .rd-pet-name { font-size: 16px; font-weight: 600; word-break: keep-all; }
+  .rd-pet-votes { font-size: 14px; font-weight: 600; color: var(--sub); font-variant-numeric: tabular-nums; }
   .rd-pet.empty { color: var(--mute); font-size: 14px; justify-content: center; min-height: 128px; }
   .rd-contest-actions { display: flex; gap: 8px; margin-top: auto; }
   .rd-contest-actions .rk-btn { flex: 1; height: 48px; }
@@ -370,7 +370,7 @@ export function VoteLanding() {
             <section key={key} style={{ marginTop: 30 }}>
               <div className="rl-group-head" style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 14 }}>
                 <h3 className="rk-sec-title">{title}</h3>
-                <span style={{ fontSize: 16, fontWeight: 700, color: "var(--mute)" }}>{groups[key].length}</span>
+                <span style={{ fontSize: 16, fontWeight: 600, color: "var(--mute)" }}>{groups[key].length}</span>
               </div>
               <div className="rd-contest-grid">{groups[key].map(card)}</div>
             </section>

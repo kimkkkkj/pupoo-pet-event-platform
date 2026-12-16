@@ -94,7 +94,7 @@ const Footer = () => (
               key={link.to}
               to={link.to}
               style={{
-                color: "#777",
+                color: "#7B7266",
                 fontSize: 12,
                 fontWeight: 500,
                 textDecoration: "none",
@@ -104,7 +104,7 @@ const Footer = () => (
                 transition: "color 0.2s",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#777")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7266")}
             >
               {link.label}
             </Link>
@@ -113,11 +113,11 @@ const Footer = () => (
 
         {/* 하단: 회사 정보 */}
         <div style={{ padding: "20px 0 28px" }}>
-          <div style={{ color: "#555", fontSize: 11, lineHeight: 1.8 }}>
+          <div style={{ color: "#5E554A", fontSize: 11, lineHeight: 1.8 }}>
             <div>© {new Date().getFullYear()} pupoo. All rights reserved.</div>
             <div>(주)푸푸컴퍼니 · 서울특별시 서초구 강남대로 405 통영빌딩 8층</div>
             <div>본 서비스는 프로젝트용으로 제작되었습니다. 대표이사 : 홍길동</div>
-            <Link to="/admin/login" style={{ color: "#777", textDecoration: "underline" }}>관리자 페이지 데모</Link>
+            <Link to="/admin/login" style={{ color: "#7B7266", textDecoration: "underline" }}>관리자 페이지 데모</Link>
           </div>
         </div>
 
@@ -174,7 +174,7 @@ const Footer = () => (
 
         {/* 하단: 회사정보 */}
         <div className="flex items-start justify-between py-8">
-          <div className="text-[#666] text-sm leading-relaxed space-y-1">
+          <div className="text-[#6B6257] text-sm leading-relaxed space-y-1">
             <div>© {new Date().getFullYear()} pupoo. All rights reserved.</div>
             <div>(주)푸푸컴퍼니 서울특별시 서초구 강남대로 405 통영빌딩 8층</div>
             <div>본 서비스는 프로젝트용으로 제작되었습니다. 대표이사 : 홍길동</div>

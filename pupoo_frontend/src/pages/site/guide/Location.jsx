@@ -87,7 +87,7 @@ const styles = `
   .loc-map-visual {
     position: relative;
     height: 240px;
-    background: linear-gradient(135deg, #E6F7F2 0%, #CCF0E4 50%, #CCF0E4 100%);
+    background: #EEF4E3;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 12px;
     overflow: hidden;
@@ -105,18 +105,18 @@ const styles = `
     border-radius: 50%;
     background: #7ab33e;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 24px rgba(27,80,217,0.3), 0 0 0 8px rgba(27,80,217,0.12);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     position: relative; z-index: 1;
   }
   .loc-map-label {
-    font-size: 14px; font-weight: 700;
-    color: #7ab33e; background: #fff;
+    font-size: 14px; font-weight: 600;
+    color: #4A7A1E; background: #fff;
     padding: 7px 16px; border-radius: 100px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     position: relative; z-index: 1;
   }
   .loc-map-sublabel {
-    font-size: 12px; color: #9CA3AF;
+    font-size: 12px; color: #A39A8E;
     position: relative; z-index: 1; margin-top: -4px;
   }
 
@@ -125,19 +125,19 @@ const styles = `
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .loc-addr-main {
-    font-size: 15px; font-weight: 700; color: #111827;
+    font-size: 15px; font-weight: 600; color: #1F1B16;
   }
   .loc-addr-sub {
-    font-size: 12.5px; color: #9CA3AF; margin-top: 4px;
+    font-size: 12px; color: #A39A8E; margin-top: 4px;
     display: flex; align-items: center; gap: 5px;
   }
   .loc-map-cta {
     display: inline-flex; align-items: center; gap: 7px;
     padding: 10px 20px; border-radius: 10px;
-    background: #7ab33e; color: #fff;
-    font-size: 13px; font-weight: 700;
+    background: #7ab33e; color: #1F1B16;
+    font-size: 13px; font-weight: 600;
     border: none; cursor: pointer;
-    font-family: inherit; transition: all 0.15s;
+    font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
     white-space: nowrap; flex-shrink: 0;
   }
   .loc-map-cta:hover { background: #1640B8; }
@@ -145,26 +145,26 @@ const styles = `
   .loc-map-visual .loc-map-inner { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 240px; }
   .loc-transport-tabs {
     display: flex; gap: 8px; padding: 12px 20px;
-    background: #F9FAFB; border-bottom: 1px solid #EBEBEB;
+    background: #F7F4EE; border-bottom: 1px solid #EBEBEB;
   }
   .loc-transport-tab {
-    padding: 8px 16px; border-radius: 8px; border: 1px solid #E5E7EB;
-    background: #fff; font-size: 13px; font-weight: 600; color: #6B7280;
-    cursor: pointer; font-family: inherit; transition: all 0.15s;
+    padding: 8px 16px; border-radius: 8px; border: 1px solid #E4DDD0;
+    background: #fff; font-size: 13px; font-weight: 600; color: #7B7266;
+    cursor: pointer; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
   }
-  .loc-transport-tab:hover { border-color: #7ab33e; color: #7ab33e; }
-  .loc-transport-tab.active { background: #7ab33e; color: #fff; border-color: #7ab33e; }
+  .loc-transport-tab:hover { border-color: #7ab33e; color: #4A7A1E; }
+  .loc-transport-tab.active { background: #7ab33e; color: #1F1B16; border-color: #7ab33e; }
   .loc-addr-wrap { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
   .loc-copy-btn {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 8px; border: 1px solid #E5E7EB;
-    background: #fff; font-size: 12px; font-weight: 600; color: #6B7280;
-    cursor: pointer; font-family: inherit; transition: all 0.15s; flex-shrink: 0;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid #E4DDD0;
+    background: #fff; font-size: 12px; font-weight: 600; color: #7B7266;
+    cursor: pointer; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; flex-shrink: 0;
   }
-  .loc-copy-btn:hover { border-color: #7ab33e; color: #7ab33e; }
+  .loc-copy-btn:hover { border-color: #7ab33e; color: #4A7A1E; }
   .loc-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    padding: 10px 20px; border-radius: 10px; background: #111827; color: #fff;
+    padding: 10px 20px; border-radius: 10px; background: #1F1B16; color: #fff;
     font-size: 13px; font-weight: 500; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   }
 
@@ -184,7 +184,7 @@ const styles = `
   .loc-info-card-header {
     display: flex; align-items: center; gap: 10px;
     margin-bottom: 16px; padding-bottom: 14px;
-    border-bottom: 1px solid #F3F4F6;
+    border-bottom: 1px solid #EFE9DF;
   }
   .loc-info-card-icon {
     width: 36px; height: 36px;
@@ -192,35 +192,34 @@ const styles = `
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .loc-info-card-icon.blue   { background: #E6F7F2; color: #7ab33e; }
+  .loc-info-card-icon.blue   { background: #EEF4E3; color: #4A7A1E; }
   .loc-info-card-icon.amber  { background: #FEF3C7; color: #92400E; }
-  .loc-info-card-icon.slate  { background: #F3F4F6; color: #374151; }
+  .loc-info-card-icon.slate  { background: #EFE9DF; color: #4A4239; }
   .loc-info-card-title {
-    font-size: 14px; font-weight: 700; color: #111827;
+    font-size: 14px; font-weight: 600; color: #1F1B16;
   }
 
   .loc-detail-row {
     display: flex; align-items: flex-start; gap: 10px;
     padding: 9px 0;
-    border-bottom: 1px solid #F9FAFB;
+    border-bottom: 1px solid #F7F4EE;
   }
   .loc-detail-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .loc-detail-icon { color: #D1D5DB; flex-shrink: 0; margin-top: 2px; }
+  .loc-detail-icon { color: #D3CABB; flex-shrink: 0; margin-top: 2px; }
   .loc-detail-label {
-    font-size: 11px; font-weight: 700;
-    color: #9CA3AF; letter-spacing: 0.3px;
-    text-transform: uppercase;
+    font-size: 11px; font-weight: 600;
+    color: #A39A8E; letter-spacing: 0.3px;
     margin-bottom: 3px;
   }
   .loc-detail-value {
     font-size: 13px; font-weight: 500;
-    color: #111827; line-height: 1.55;
+    color: #1F1B16; line-height: 1.55;
   }
   .loc-detail-muted {
-    font-size: 12px; color: #9CA3AF; margin-top: 2px;
+    font-size: 12px; color: #A39A8E; margin-top: 2px;
   }
   .loc-detail-highlight {
-    font-weight: 700; color: #7ab33e;
+    font-weight: 600; color: #4A7A1E;
   }
 
   /* ── 섹션 헤더 ── */
@@ -229,16 +228,15 @@ const styles = `
     margin-bottom: 20px;
   }
   .loc-sec-num {
-    font-size: 13px; font-weight: 800;
-    color: #7ab33e;
+    font-size: 13px; font-weight: 600;
+    color: #4A7A1E;
     width: 32px; height: 32px;
-    background: #E6F7F2;
+    background: #EEF4E3;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
   }
   .loc-sec-text {
-    font-size: 17px; font-weight: 800; color: #111827;
-    letter-spacing: -0.3px;
+    font-size: 17px; font-weight: 600; color: #1F1B16;
   }
 
   /* ── 교통편 카드 ── */
@@ -254,7 +252,7 @@ const styles = `
     border-radius: 16px;
     padding: 20px;
     position: relative; overflow: hidden;
-    transition: all 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
   }
   .loc-tr-card::before {
     content: '';
@@ -265,8 +263,7 @@ const styles = `
   }
   .loc-tr-card:hover {
     border-color: #C7D2FA;
-    box-shadow: 0 4px 16px rgba(27,80,217,0.08);
-    transform: translateY(-2px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
   .loc-tr-card:hover::before { opacity: 1; }
 
@@ -276,13 +273,13 @@ const styles = `
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 16px;
   }
-  .loc-tr-icon.subway { background: #E6F7F2; color: #7ab33e; }
+  .loc-tr-icon.subway { background: #EEF4E3; color: #4A7A1E; }
   .loc-tr-icon.bus    { background: #D1FAE5; color: #065F46; }
   .loc-tr-icon.car    { background: #FEF3C7; color: #92400E; }
 
   .loc-tr-title {
-    font-size: 14px; font-weight: 700;
-    color: #111827; margin-bottom: 14px;
+    font-size: 14px; font-weight: 600;
+    color: #1F1B16; margin-bottom: 14px;
   }
   .loc-tr-row {
     display: flex; align-items: flex-start; gap: 9px;
@@ -293,19 +290,19 @@ const styles = `
     width: 22px; height: 22px;
     border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800;
+    font-size: 10px; font-weight: 600;
     flex-shrink: 0; margin-top: 1px;
   }
-  .loc-tr-badge.dark   { background: #7ab33e; color: #fff; }
+  .loc-tr-badge.dark   { background: #7ab33e; color: #1F1B16; }
   .loc-tr-badge.green  { background: #059669; color: #fff; }
   .loc-tr-badge.orange { background: #D97706; color: #fff; }
   .loc-tr-text {
-    font-size: 13px; color: #6B7280;
+    font-size: 13px; color: #7B7266;
     line-height: 1.55;
   }
-  .loc-tr-text strong { font-weight: 700; color: #111827; }
+  .loc-tr-text strong { font-weight: 600; color: #1F1B16; }
   .loc-tr-warn {
-    font-size: 12.5px; color: #DC2626;
+    font-size: 12px; color: #DC2626;
     font-weight: 600;
   }
 
@@ -325,7 +322,7 @@ const styles = `
     flex-shrink: 0; color: #92400E;
   }
   .loc-alert-title {
-    font-size: 13px; font-weight: 700;
+    font-size: 13px; font-weight: 600;
     color: #92400E; margin-bottom: 3px;
   }
   .loc-alert-text {
@@ -495,7 +492,7 @@ export default function Location({ onNavigate }) {
                       <div className="loc-tr-text"><strong>지선버스</strong> 2412, 3313</div>
                     </div>
                     <div className="loc-tr-row">
-                      <MapPin size={14} style={{ color: "#D1D5DB", flexShrink: 0, marginTop: 3 }} />
+                      <MapPin size={14} style={{ color: "#D3CABB", flexShrink: 0, marginTop: 3 }} />
                       <div className="loc-tr-text">올림픽공원 정류장 하차 후 도보 3분</div>
                     </div>
                   </div>
@@ -505,11 +502,11 @@ export default function Location({ onNavigate }) {
                     <div className="loc-tr-icon car"><Car size={20} /></div>
                     <div className="loc-tr-title">자가용</div>
                     <div className="loc-tr-row">
-                      <Navigation size={14} style={{ color: "#D1D5DB", flexShrink: 0, marginTop: 3 }} />
+                      <Navigation size={14} style={{ color: "#D3CABB", flexShrink: 0, marginTop: 3 }} />
                       <div className="loc-tr-text"><strong>내비게이션 검색</strong><br />「{VENUE_NAME}」</div>
                     </div>
                     <div className="loc-tr-row">
-                      <Car size={14} style={{ color: "#D1D5DB", flexShrink: 0, marginTop: 3 }} />
+                      <Car size={14} style={{ color: "#D3CABB", flexShrink: 0, marginTop: 3 }} />
                       <div className="loc-tr-text">강변북로 → 올림픽대로 → 올림픽공원 진입</div>
                     </div>
                     <div className="loc-tr-row">
@@ -528,11 +525,11 @@ export default function Location({ onNavigate }) {
               <div className={`loc-map-visual ${mapLoaded ? "has-map" : ""} ${mapError ? "loc-map-error" : ""}`}>
                 <div ref={mapContainerRef} className="loc-map-inner" />
                 {!mapLoaded && (
-                  <div className="loc-map-loading" style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, background: "linear-gradient(135deg, #E6F7F2 0%, #CCF0E4 50%, #CCF0E4 100%)" }}>
+                  <div className="loc-map-loading" style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, background: "#EEF4E3" }}>
                     {mapError ? (
                       <>
-                        <div className="loc-map-sublabel" style={{ color: "#6B7280", fontWeight: 600, marginBottom: 4 }}>지도를 불러올 수 없습니다</div>
-                        <div className="loc-map-sublabel" style={{ fontSize: 12, color: "#9CA3AF", textAlign: "center", maxWidth: 280 }}>
+                        <div className="loc-map-sublabel" style={{ color: "#7B7266", fontWeight: 600, marginBottom: 4 }}>지도를 불러올 수 없습니다</div>
+                        <div className="loc-map-sublabel" style={{ fontSize: 12, color: "#A39A8E", textAlign: "center", maxWidth: 280 }}>
                           일시적으로 지도를 표시할 수 없습니다. 잠시 후 다시 시도해 주시거나, 아래 주소를 복사해 지도 앱에서 검색해 보세요.
                         </div>
                       </>

@@ -10,7 +10,7 @@ export default function SiteLayout() {
   const isAdminPage = location.pathname.startsWith("/admin");
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={isAdminPage ? "min-h-screen flex flex-col" : "site-root min-h-screen flex flex-col"}>
       {/* 관리자센터에서는 Header 제거 */}
       {!isAdminPage && <SiteHeader />}
 

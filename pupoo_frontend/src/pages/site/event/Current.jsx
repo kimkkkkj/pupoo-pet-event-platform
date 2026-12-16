@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Search,
   Zap,
+  PawPrint,
 } from "lucide-react";
 
 export const SERVICE_CATEGORIES = [
@@ -45,37 +46,37 @@ const styles = `
   .ev-header { background: #fff; border-bottom: 1px solid #e9ecef; padding: 0 32px; }
   .ev-header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .ev-header-left { display: flex; flex-direction: column; }
-  .ev-header-title { font-size: 17px; font-weight: 800; color: #111827; }
-  .ev-header-sub { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+  .ev-header-title { font-size: 17px; font-weight: 600; color: #1F1B16; }
+  .ev-header-sub { font-size: 12px; color: #A39A8E; margin-top: 1px; }
   .ev-nav { display: flex; gap: 4px; }
-  .ev-nav-btn { height: 34px; padding: 0 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; color: #6b7280; background: transparent; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-  .ev-nav-btn:hover { background: #f8f9fc; color: #111827; }
-  .ev-nav-btn.active { background: #90C450; color: #fff; font-weight: 600; }
+  .ev-nav-btn { height: 34px; padding: 0 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; color: #7B7266; background: transparent; cursor: pointer; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; }
+  .ev-nav-btn:hover { background: #f8f9fc; color: #1F1B16; }
+  .ev-nav-btn.active { background: #90C450; color: #1F1B16; font-weight: 600; }
 
   .ev-container { width: min(1400px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 64px; }
 
   .ev-live-chip {
     display: inline-flex; align-items: center; gap: 7px;
     height: 52px; padding: 0 20px;
-    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px;
-    font-size: 16px; font-weight: 700; color: #111827;
+    background: #fff; border: 1.5px solid #E4DDD0; border-radius: 14px;
+    font-size: 16px; font-weight: 600; color: #1F1B16;
     white-space: nowrap; flex-shrink: 0;
   }
   .ev-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: ev-pulse 1.4s ease-in-out infinite; }
-  .ev-live-count { color: #ef4444; font-weight: 800; }
+  .ev-live-count { color: #ef4444; font-weight: 600; }
   @keyframes ev-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
 
   .ev-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
   .ev-stat-card { background: #fff; border: 1px solid #e9ecef; border-radius: 13px; padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
   .ev-stat-icon { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .ev-stat-label { font-size: 12px; color: #6b7280; font-weight: 500; }
-  .ev-stat-value { font-size: 22px; font-weight: 800; color: #111827; }
+  .ev-stat-label { font-size: 12px; color: #7B7266; font-weight: 500; }
+  .ev-stat-value { font-size: 22px; font-weight: 600; color: #1F1B16; }
 
   .ev-card { background: #fff; border: 1px solid #e9ecef; border-radius: 13px; padding: 24px 28px; margin-bottom: 16px; }
   .ev-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #f1f3f5; }
-  .ev-card-title { font-size: 15px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 8px; margin: 0; }
+  .ev-card-title { font-size: 15px; font-weight: 600; color: #1F1B16; display: flex; align-items: center; gap: 8px; margin: 0; }
   .ev-card-title-icon { width: 24px; height: 24px; border-radius: 6px; background: #fffbeb; display: flex; align-items: center; justify-content: center; }
-  .ev-card-tag { font-size: 11px; font-weight: 600; color: #6b7280; background: #f8f9fc; padding: 3px 10px; border-radius: 100px; }
+  .ev-card-tag { font-size: 11px; font-weight: 600; color: #7B7266; background: #f8f9fc; padding: 3px 10px; border-radius: 100px; }
 
   .ev-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
   .ev-toolbar-top { display: flex; gap: 12px; row-gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
@@ -88,28 +89,28 @@ const styles = `
     overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; cursor: pointer;
     display: flex; flex-direction: column;
   }
-  .ev-event-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.06); transform: translateY(-3px); }
-  .ev-event-card:hover .ev-card-btn { background: #90C450; color: #fff; border-color: #90C450; }
+  .ev-event-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+  .ev-event-card:hover .ev-card-btn { background: #90C450; color: #1F1B16; border-color: #90C450; }
 
-  .ev-card-thumb { position: relative; overflow: hidden; background: #f1f5f9; }
+  .ev-card-thumb { position: relative; overflow: hidden; background: #EFE9DF; }
   .ev-card-thumb img { width: 100%; display: block; transition: transform 0.4s ease; }
   .ev-event-card:hover .ev-card-thumb img { transform: scale(1.03); }
   .ev-card-thumb-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.35) 100%); pointer-events: none; }
-  .ev-card-thumb-label { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 5px; background: rgba(239,68,68,0.9); color: #fff; padding: 4px 12px; border-radius: 100px; font-size: 13px; font-weight: 700; backdrop-filter: blur(4px); }
+  .ev-card-thumb-label { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 5px; background: rgba(239,68,68,0.9); color: #fff; padding: 4px 12px; border-radius: 100px; font-size: 13px; font-weight: 600; backdrop-filter: blur(4px); }
   .ev-card-thumb-fallback { width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; font-size: 48px; }
 
   .ev-event-card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
-  .ev-event-category { font-size: 13px; font-weight: 700; color: #90C450; margin-bottom: 6px; letter-spacing: 0.3px; }
-  .ev-event-title { font-size: 16.5px; font-weight: 700; color: #111827; margin-bottom: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ev-event-category { font-size: 13px; font-weight: 600; color: #4A7A1E; margin-bottom: 6px; letter-spacing: 0.3px; }
+  .ev-event-title { font-size: 16px; font-weight: 600; color: #1F1B16; margin-bottom: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ev-event-meta { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
-  .ev-event-meta-row { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6b7280; }
+  .ev-event-meta-row { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #7B7266; }
   .ev-event-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f3f5; }
   .ev-progress-wrap { margin-bottom: 10px; }
-  .ev-progress-label { display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 5px; }
+  .ev-progress-label { display: flex; justify-content: space-between; font-size: 13px; color: #A39A8E; margin-bottom: 5px; }
   .ev-progress-track { height: 6px; background: #f1f3f5; border-radius: 100px; overflow: hidden; }
-  .ev-progress-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, #90C450, #6366f1); transition: width 0.6s ease; }
-  .ev-card-btn { width: 100%; height: 42px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 700; color: #374151; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit; transition: all 0.15s; }
-  .ev-card-btn:hover { background: #90C450; color: #fff; border-color: #90C450; }
+  .ev-progress-fill { height: 100%; border-radius: 100px; background: #90C450; transition: width 0.6s ease; }
+  .ev-card-btn { width: 100%; height: 42px; border: 1px solid #E4DDD0; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 600; color: #4A4239; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; }
+  .ev-card-btn:hover { background: #90C450; color: #1F1B16; border-color: #90C450; }
 
   @media (max-width: 1024px) {
     .ev-container { width: calc(100% - 32px); padding: 28px 0 56px; }
@@ -141,7 +142,7 @@ const styles = `
     .ev-event-category { font-size: 12px; margin-bottom: 4px; }
     .ev-event-title { font-size: 15px; margin-bottom: 8px; }
     .ev-event-meta { gap: 3px; margin-bottom: 10px; }
-    .ev-event-meta-row { font-size: 12.5px; }
+    .ev-event-meta-row { font-size: 12px; }
     .ev-event-footer { padding-top: 10px; }
     .ev-progress-wrap { margin-bottom: 8px; }
     .ev-card-btn { height: 38px; font-size: 13px; border-radius: 9px; }
@@ -235,10 +236,10 @@ function EventThumb({ ev }) {
         className="ev-card-thumb-fallback"
         style={{
           display: ev.image ? "none" : "flex",
-          background: "linear-gradient(135deg, rgb(144, 196, 80) 0%, rgb(99, 234, 241) 100%)",
+          background: "#EFE9DF",
         }}
       >
-        {ev.fallback}
+        <PawPrint size={40} strokeWidth={1.5} color="#A39A8E" />
       </div>
       <div className="ev-card-thumb-overlay" />
       <div className="ev-card-thumb-label">
@@ -313,7 +314,7 @@ export default function Current() {
         title="현재 진행 행사"
         subtitle={SUBTITLE_MAP[currentPath]}
         icon={<Zap size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={SERVICE_CATEGORIES}
         currentPath={currentPath}
@@ -336,7 +337,7 @@ export default function Current() {
             <div className="ev-search-box">
               <Search
                 size={16}
-                color={searchFocused ? "#90C450" : "#94a3b8"}
+                color={searchFocused ? "#90C450" : "#A39A8E"}
                 style={{
                   position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)",
                   transition: "color 0.25s", zIndex: 1,
@@ -348,7 +349,7 @@ export default function Current() {
                   top: "50%",
                   transform: "translateY(-50%)",
                   fontSize: 15,
-                  color: "#94a3b8",
+                  color: "#A39A8E",
                   fontWeight: 600,
                   pointerEvents: "none", zIndex: 1,
                 }}>행사 검색</span>
@@ -361,12 +362,12 @@ export default function Current() {
                 style={{
                   width: "100%", height: 44,
                   borderRadius: 12,
-                  border: searchFocused ? "2px solid #90C450" : "1.5px solid #e2e8f0",
+                  border: searchFocused ? "2px solid #90C450" : "1.5px solid #E4DDD0",
                   padding: "0 14px 0 38px",
-                  fontSize: 15, fontWeight: 700, color: "#0f172a",
+                  fontSize: 15, fontWeight: 600, color: "#1F1B16",
                   background: "#fff", outline: "none",
                   transition: "border-color 0.25s, box-shadow 0.25s, padding 0.2s",
-                  boxShadow: searchFocused ? "0 0 0 3px rgba(37,99,235,0.1)" : "none",
+                  boxShadow: searchFocused ? "0 0 0 3px rgba(144,196,80,0.2)" : "none",
                   fontFamily: "inherit",
                 }}
               />

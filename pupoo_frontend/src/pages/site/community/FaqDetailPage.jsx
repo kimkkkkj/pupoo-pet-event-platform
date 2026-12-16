@@ -59,9 +59,9 @@ export default function FaqDetailPage() {
       content={error ? `<p>${error}</p>` : item?.content || "<p>내용이 없습니다.</p>"}
       extraContent={
         !loading && item?.answerContent ? (
-          <div style={{ marginTop: 32, padding: "20px 24px", borderRadius: 0, background: "#fafafa", borderLeft: "3px solid #111827" }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#374151", marginBottom: 8 }}>답변</div>
-            <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
+          <div style={{ marginTop: 32, padding: "20px 24px", borderRadius: 0, background: "#F7F4EE", borderLeft: "3px solid #1F1B16" }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#4A4239", marginBottom: 8 }}>답변</div>
+            <div style={{ fontSize: 14, color: "#4A4239", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
               {item.answerContent}
             </div>
           </div>

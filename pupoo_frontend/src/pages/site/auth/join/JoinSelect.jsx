@@ -37,7 +37,7 @@ const socialProviders = [
     label: "구글",
     bg: "#FFFFFF",
     color: "#202124",
-    hoverBg: "#F3F4F6",
+    hoverBg: "#EFE9DF",
     border: "1.5px solid #DADCE0",
     icon: GoogleIcon,
   },
@@ -68,15 +68,15 @@ const css = `
   }
   .js-btn:active { transform: translateY(1px); }
   .js-btn-normal {
-    height: 58px; background: #6FA436; color: #fff; font-size: 17px; font-weight: 800;
-    box-shadow: 0 10px 24px rgba(111, 164, 54, 0.28);
+    height: 58px; background: #90C450; color: #1F1B16; font-size: 17px; font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
-  .js-btn-normal:hover { background: #5E8F2A; box-shadow: 0 12px 28px rgba(94, 143, 42, 0.34); }
-  .js-normal-note { margin: 10px 0 0; text-align: center; font-size: 13px; color: #9ca3af; }
+  .js-btn-normal:hover { background: #7FB23F; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .js-normal-note { margin: 10px 0 0; text-align: center; font-size: 13px; color: #A39A8E; }
   .js-social-row { display: flex; flex-direction: column; gap: 8px; }
   .js-toast {
     position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
-    background: #fff; color: #333; font-size: 14px; font-weight: 600;
+    background: #fff; color: #3A342C; font-size: 14px; font-weight: 600;
     padding: 14px 32px; border-radius: 14px; border: 1px solid #e8e8e8;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
     animation: js-toast-in .3s ease, js-toast-out .3s ease 2s forwards;

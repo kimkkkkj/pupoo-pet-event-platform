@@ -72,7 +72,7 @@ function Overlay({ children, onClose }) {
           width: 520,
           maxHeight: "85vh",
           overflow: "auto",
-          boxShadow: "0 24px 60px rgba(0,0,0,0.18)",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
         }}
       >
         {children}
@@ -115,7 +115,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
             marginBottom: 24,
           }}
         >
-          <h3 style={{ fontSize: 18, fontWeight: 700, color: "#222", margin: 0 }}>글쓰기</h3>
+          <h3 style={{ fontSize: 18, fontWeight: 600, color: "#2F2A23", margin: 0 }}>글쓰기</h3>
           <button
             type="button"
             onClick={onClose}
@@ -123,7 +123,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               width: 30,
               height: 30,
               borderRadius: 8,
-              border: "1px solid #eee",
+              border: "1px solid #EFE9DF",
               background: "#fff",
               cursor: "pointer",
               display: "flex",
@@ -131,7 +131,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               justifyContent: "center",
             }}
           >
-            <X size={14} color="#999" />
+            <X size={14} color="#A39A8E" />
           </button>
         </div>
 
@@ -182,7 +182,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "#555",
+              color: "#5E554A",
               marginBottom: 6,
               display: "block",
             }}
@@ -197,12 +197,12 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               width: "100%",
               padding: "10px 14px",
               borderRadius: 8,
-              border: "1px solid #ddd",
+              border: "1px solid #E4DDD0",
               fontSize: 14,
-              color: "#222",
+              color: "#2F2A23",
               outline: "none",
               boxSizing: "border-box",
-              fontFamily: "'Noto Sans KR', sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           />
         </div>
@@ -212,7 +212,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "#555",
+              color: "#5E554A",
               marginBottom: 6,
               display: "block",
             }}
@@ -232,7 +232,7 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "#555",
+              color: "#5E554A",
               marginBottom: 6,
               display: "block",
             }}
@@ -246,14 +246,14 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               width: "100%",
               padding: "9px 10px",
               borderRadius: 8,
-              border: "1px solid #ddd",
+              border: "1px solid #E4DDD0",
               fontSize: 13,
-              color: "#334155",
+              color: "#4A4239",
               background: "#fff",
             }}
           />
           {file ? (
-            <div style={{ marginTop: 8, fontSize: 12, color: "#475569" }}>선택됨: {file.name}</div>
+            <div style={{ marginTop: 8, fontSize: 12, color: "#5E554A" }}>선택됨: {file.name}</div>
           ) : null}
         </div>
 
@@ -266,13 +266,13 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               flex: 1,
               padding: "11px 0",
               borderRadius: 8,
-              border: "1px solid #ddd",
+              border: "1px solid #E4DDD0",
               background: "#fff",
               fontSize: 14,
               fontWeight: 600,
               cursor: "pointer",
-              color: "#666",
-              fontFamily: "'Noto Sans KR', sans-serif",
+              color: "#6B6257",
+              fontFamily: "var(--font-sans)",
             }}
           >
             취소
@@ -286,12 +286,12 @@ function WriteModal({ onClose, onSave, saving, errorMessage, moderation }) {
               padding: "11px 0",
               borderRadius: 8,
               border: "none",
-              background: "#111827",
+              background: "#1F1B16",
               color: "#fff",
               fontSize: 14,
-              fontWeight: 700,
+              fontWeight: 600,
               cursor: "pointer",
-              fontFamily: "'Noto Sans KR', sans-serif",
+              fontFamily: "var(--font-sans)",
               opacity: saving ? 0.6 : 1,
             }}
           >
@@ -347,7 +347,7 @@ function DetailModal({
           maxWidth: 760,
           maxHeight: "85vh",
           overflow: "auto",
-          boxShadow: "0 24px 60px rgba(0,0,0,0.2)",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
         }}
       >
         <div
@@ -363,8 +363,8 @@ function DetailModal({
             <h2
               style={{
                 fontSize: 20,
-                fontWeight: 800,
-                color: "#1E293B",
+                fontWeight: 600,
+                color: "#2F2A23",
                 margin: "10px 0 0",
                 lineHeight: 1.4,
               }}
@@ -378,7 +378,7 @@ function DetailModal({
               width: 32,
               height: 32,
               borderRadius: 8,
-              border: "1px solid #E2E8F0",
+              border: "1px solid #E4DDD0",
               background: "#fff",
               cursor: "pointer",
               display: "flex",
@@ -387,7 +387,7 @@ function DetailModal({
               flexShrink: 0,
             }}
           >
-            <X size={16} color="#94A3B8" />
+            <X size={16} color="#A39A8E" />
           </button>
         </div>
 
@@ -398,7 +398,7 @@ function DetailModal({
             gap: 16,
             flexWrap: "wrap",
             fontSize: 13,
-            color: "#94A3B8",
+            color: "#A39A8E",
           }}
         >
           <span>작성일 {fmtDate(item.createdAt)}</span>
@@ -406,7 +406,7 @@ function DetailModal({
           <span>댓글 {replies.length}</span>
         </div>
 
-        <div style={{ margin: "16px 28px", borderBottom: "1px solid #E2E8F0" }} />
+        <div style={{ margin: "16px 28px", borderBottom: "1px solid #E4DDD0" }} />
 
         <div style={{ padding: "0 28px 12px" }}>
           {loading ? (
@@ -415,7 +415,7 @@ function DetailModal({
             <p
               style={{
                 fontSize: 15,
-                color: "#334155",
+                color: "#4A4239",
                 lineHeight: 1.75,
                 whiteSpace: "pre-wrap",
                 margin: 0,
@@ -427,7 +427,7 @@ function DetailModal({
         </div>
 
         <div style={{ padding: "0 28px 14px" }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 8 }}>첨부파일</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#4A4239", marginBottom: 8 }}>첨부파일</div>
           {attachmentLoading ? (
         <div style={{ fontSize: 14, fontWeight: 500, color: "#adb5bd" }}>첨부파일 정보를 불러오는 중입니다.</div>
           ) : attachment ? (
@@ -449,17 +449,17 @@ function DetailModal({
                 {attachment.originalName || "첨부파일 다운로드"}
             </a>
           ) : (
-            <div style={{ fontSize: 12, color: "#94A3B8" }}>첨부파일이 없습니다.</div>
+            <div style={{ fontSize: 12, color: "#A39A8E" }}>첨부파일이 없습니다.</div>
           )}
           {attachmentError ? (
             <div style={{ marginTop: 6, fontSize: 12, color: "#B91C1C" }}>{attachmentError}</div>
           ) : null}
         </div>
 
-        <div style={{ margin: "0 28px", borderBottom: "1px solid #E2E8F0" }} />
+        <div style={{ margin: "0 28px", borderBottom: "1px solid #E4DDD0" }} />
 
         <div style={{ padding: "16px 28px 24px" }}>
-          <h3 style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 700, color: "#1E293B" }}>
+          <h3 style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 600, color: "#2F2A23" }}>
             댓글
           </h3>
 
@@ -472,12 +472,12 @@ function DetailModal({
               style={{
                 width: "100%",
                 borderRadius: 8,
-                border: "1px solid #CBD5E1",
+                border: "1px solid #D3CABB",
                 padding: 10,
                 resize: "vertical",
                 fontSize: 13,
-                color: "#334155",
-                fontFamily: "'Noto Sans KR', sans-serif",
+                color: "#4A4239",
+                fontFamily: "var(--font-sans)",
               }}
             />
             <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
@@ -489,10 +489,10 @@ function DetailModal({
                   border: "none",
                   borderRadius: 8,
                   background: "#7ab33e",
-                  color: "#fff",
+                  color: "#1F1B16",
                   padding: "8px 14px",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: replySubmitting ? "not-allowed" : "pointer",
                   opacity: replySubmitting ? 0.6 : 1,
                 }}
@@ -515,16 +515,16 @@ function DetailModal({
                 <div
                   key={reply.replyId}
                   style={{
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid #E4DDD0",
                     borderRadius: 10,
                     padding: "10px 12px",
-                    background: "#F8FAFC",
+                    background: "#F7F4EE",
                   }}
                 >
-                  <div style={{ fontSize: 12, color: "#64748B", marginBottom: 4 }}>
+                  <div style={{ fontSize: 12, color: "#7B7266", marginBottom: 4 }}>
                     {reply.writerEmail || `user#${reply.userId || "-"}`} · {fmtDate(reply.createdAt)}
                   </div>
-                  <div style={{ fontSize: 13, color: "#334155", whiteSpace: "pre-wrap" }}>
+                  <div style={{ fontSize: 13, color: "#4A4239", whiteSpace: "pre-wrap" }}>
                     {reply.content}
                   </div>
                 </div>
@@ -808,14 +808,14 @@ export default function FreeBoard() {
         title="자유게시판"
         subtitle="자유롭게 의견을 나누는 커뮤니티 공간입니다."
         icon={<MessageSquareText size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={COMMUNITY_CATEGORIES}
         currentPath={currentPath}
         onNavigate={setCurrentPath}
       />
 
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#9ca3af;font-size:13px;font-weight:500;}`}</style>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#A39A8E;font-size:13px;font-weight:500;}`}</style>
       <main
         style={{
           width: isMobile
@@ -825,7 +825,7 @@ export default function FreeBoard() {
               : "min(1400px, calc(100% - 40px))",
           margin: "0 auto",
           padding: isMobile ? "20px 0 40px" : isTablet ? "28px 0 52px" : "40px 0 64px",
-          fontFamily: "'Noto Sans KR', sans-serif",
+          fontFamily: "var(--font-sans)",
         }}
       >
         <div
@@ -839,7 +839,7 @@ export default function FreeBoard() {
             gap: isMobile ? 12 : 8,
           }}
         >
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#555" }}>총 {totalElements}개</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#5E554A" }}>총 {totalElements}개</span>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, width: isMobile ? "100%" : "auto", height: isMobile ? "auto" : 48, flexWrap: isMobile ? "wrap" : "nowrap", rowGap: isMobile ? 8 : 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 0, background: isMobile ? "transparent" : "#fff", border: isMobile ? "none" : "1px solid #e2e5ea", borderRadius: 12, height: isMobile ? "auto" : 48, width: isMobile ? "100%" : "auto", flexWrap: isMobile ? "wrap" : "nowrap", padding: 0, rowGap: isMobile ? 8 : 0 }}>
@@ -848,12 +848,12 @@ export default function FreeBoard() {
                 <button
                   type="button"
                   onClick={() => setSortMenuOpen((prev) => !prev)}
-                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />
+                  <SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />
                   {currentSortLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -861,11 +861,11 @@ export default function FreeBoard() {
                         key={option.key}
                         type="button"
                         onClick={() => { setSortKey(option.key); setSortMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -885,7 +885,7 @@ export default function FreeBoard() {
                     left: 14,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#9ca3af",
+                    color: "#A39A8E",
                     pointerEvents: "none",
                   }}
                 />
@@ -903,7 +903,7 @@ export default function FreeBoard() {
                     height: isMobile ? 48 : 48,
                     fontSize: 13,
                     fontWeight: 500,
-                    color: "#111827",
+                    color: "#1F1B16",
                     outline: "none",
                     width: isMobile ? "100%" : 280,
                   }}
@@ -922,12 +922,12 @@ export default function FreeBoard() {
                 padding: "0 24px",
                 borderRadius: 12,
                 border: "none",
-                background: "#111827",
+                background: "#1F1B16",
                 color: "#fff",
                 fontSize: 13,
-                fontWeight: 700,
+                fontWeight: 600,
                 cursor: "pointer",
-                fontFamily: "'Noto Sans KR', sans-serif",
+                fontFamily: "var(--font-sans)",
                 width: isMobile ? "100%" : "auto", height: isMobile ? 40 : 48,
               }}
             >

@@ -11,39 +11,39 @@ const writeIntroSeen = () => { try { localStorage.setItem(INTRO_SEEN_KEY, "1"); 
 
 const styles = `
   .ai { --ink: #1c1917; --sub: #57534e; --mute: #a8a29e; --line: #e7e5e0; --soft: #f5f5f3; --green: #6FA436; --green-dark: #5E8F2A; --green-soft: #f1f6ea;
-        font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif; }
+        font-family: var(--font-sans); }
   .ai * { box-sizing: border-box; }
 
   /* ── 여는 버튼 ── */
   .ai-fab { position: fixed; right: 24px; bottom: 24px; z-index: 10000; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 22px 0 8px;
             border: none; border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; font-family: inherit;
-            box-shadow: 0 14px 34px rgba(28, 25, 23, .28); transition: transform .18s, box-shadow .18s; }
-  .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(28, 25, 23, .34); }
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: transform .18s, box-shadow .18s; }
+  .ai-fab:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .ai-fab-face { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--green); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .ai-fab-face > div { width: 60px; height: 60px; transform: scale(1.1); }
   .ai-fab-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-  .ai-fab-title { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; }
+  .ai-fab-title { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; }
   .ai-fab-sub { margin-top: 3px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.72); }
-  .ai-badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--green); color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: .04em; }
+  .ai-badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--green); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
   .ai-fab-dot { position: absolute; right: 2px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #4ade80; border: 2px solid var(--green); }
 
   .ai-intro { position: fixed; right: 24px; bottom: 100px; z-index: 10000; width: 280px; padding: 16px 40px 16px 18px; border-radius: 16px; background: #fff; color: var(--ink);
-              box-shadow: 0 14px 36px rgba(28, 25, 23, .18); animation: ai-pop .3s ease-out; }
+              box-shadow: 0 1px 3px rgba(0,0,0,0.06); animation: ai-pop .3s ease-out; }
   .ai-intro::after { content: ""; position: absolute; right: 40px; bottom: -8px; width: 16px; height: 16px; background: #fff; transform: rotate(45deg); }
-  .ai-intro b { display: block; margin-bottom: 4px; font-size: 15.5px; }
+  .ai-intro b { display: block; margin-bottom: 4px; font-size: 15px; }
   .ai-intro span { font-size: 14px; line-height: 1.55; color: var(--sub); }
   .ai-intro-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: none; border-radius: 8px; background: none; color: var(--mute); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .ai-intro-close:hover { background: var(--soft); color: var(--ink); }
 
   /* ── 채팅창 ── */
   .ai-panel { position: fixed; right: 24px; bottom: 24px; z-index: 10001; width: 380px; height: min(640px, calc(100dvh - 120px)); display: flex; flex-direction: column;
-              border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 12px 40px rgba(28, 25, 23, .14), 0 0 0 1px rgba(28, 25, 23, .06); animation: ai-pop .25s ease-out; }
+              border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); animation: ai-pop .25s ease-out; }
   @keyframes ai-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 
   .ai-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 18px; border-bottom: 1px solid var(--line); }
   .ai-head-face { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--green); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .ai-head-face > div { width: 54px; height: 54px; transform: scale(1.1); }
-  .ai-head-title { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .ai-head-title { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; color: var(--ink); }
   .ai-head-sub { margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub); white-space: nowrap; }
   .ai-head-sub i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
   .ai-icon-btn { width: 36px; height: 36px; border: none; border-radius: 10px; background: none; color: var(--sub); cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -55,16 +55,16 @@ const styles = `
 
   /* 첫 화면 */
   .ai-hello { padding: 6px 4px 4px; }
-  .ai-hello h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.35; word-break: keep-all; }
-  .ai-hello p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--sub); word-break: keep-all; }
-  .ai-sec { margin: 22px 4px 10px; font-size: 13px; font-weight: 800; color: var(--mute); }
+  .ai-hello h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+  .ai-hello p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sub); word-break: keep-all; }
+  .ai-sec { margin: 22px 4px 10px; font-size: 13px; font-weight: 600; color: var(--mute); }
   .ai-questions { display: flex; flex-direction: column; gap: 8px; }
   .ai-question { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fff;
                  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
   .ai-question:hover { border-color: var(--green); background: var(--green-soft); }
   .ai-question svg { color: var(--mute); flex-shrink: 0; }
   .ai-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ai-link { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--sub); cursor: pointer; }
+  .ai-link { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--sub); cursor: pointer; }
   .ai-link:hover { border-color: var(--ink); color: var(--ink); }
 
   /* 대화 */
@@ -74,19 +74,19 @@ const styles = `
   /* AI 답변은 말풍선 없이 글자만, 내 메시지만 연한 회색 말풍선으로 구분한다. */
   .ai-msg-col { width: 100%; display: flex; flex-direction: column; gap: 8px; }
   .ai-msg.me .ai-msg-col { width: auto; max-width: 82%; align-items: flex-end; }
-  .ai-bubble { padding: 2px 2px 0; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-line; word-break: keep-all; }
+  .ai-bubble { padding: 2px 2px 0; font-size: 14px; line-height: 1.7; color: var(--ink); white-space: pre-line; word-break: keep-all; }
   .ai-msg.me .ai-bubble { padding: 10px 14px; border-radius: 18px; background: var(--soft); }
-  .ai-time { font-size: 11.5px; color: var(--mute); }
+  .ai-time { font-size: 11px; color: var(--mute); }
   .ai-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ai-action { display: inline-flex; align-items: center; gap: 3px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--green); background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--green-dark); cursor: pointer; }
+  .ai-action { display: inline-flex; align-items: center; gap: 3px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--green); background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--green-dark); cursor: pointer; }
   .ai-action:hover { background: var(--green-soft); }
   .ai-summary { width: 100%; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; gap: 8px; }
-  .ai-summary-title { font-size: 13px; font-weight: 800; color: var(--green-dark); }
+  .ai-summary-title { font-size: 13px; font-weight: 600; color: var(--green-dark); }
   .ai-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .ai-summary-item { padding: 10px; border-radius: 10px; background: var(--soft); }
   .ai-summary-item small { display: block; font-size: 12px; color: var(--sub); margin-bottom: 3px; }
   .ai-summary-item b { font-size: 14px; color: var(--ink); line-height: 1.45; word-break: keep-all; }
-  .ai-summary-sec { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+  .ai-summary-sec { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 4px; }
   .ai-typing { display: inline-flex; gap: 4px; padding: 10px 2px; }
   .ai-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: ai-dot 1.3s ease-in-out infinite; }
   .ai-typing span:nth-child(2) { animation-delay: .15s; } .ai-typing span:nth-child(3) { animation-delay: .3s; }
@@ -95,7 +95,7 @@ const styles = `
   /* 입력 */
   .ai-foot { padding: 8px 14px 10px; background: #fff; }
   .ai-input { display: flex; align-items: flex-end; gap: 8px; padding: 5px 5px 5px 18px; border-radius: 24px; border: 1px solid var(--line); background: #fff; transition: border-color .15s, box-shadow .15s; }
-  .ai-input:focus-within { border-color: #c9c6bf; box-shadow: 0 2px 10px rgba(28, 25, 23, .06); }
+  .ai-input:focus-within { border-color: #c9c6bf; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .ai-input textarea { flex: 1; min-width: 0; max-height: 110px; padding: 9px 0; border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .ai-input textarea::placeholder { color: var(--mute); }
   .ai-send { width: 38px; height: 38px; border: none; border-radius: 50%; background: var(--green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }

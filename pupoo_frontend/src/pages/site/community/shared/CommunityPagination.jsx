@@ -86,9 +86,9 @@ export default function CommunityPagination({
             minWidth: 72,
             height: 40,
             borderRadius: 999,
-            border: "1px solid #e5e7eb",
+            border: "1px solid #E4DDD0",
             background: "#fff",
-            color: currentPage <= 1 ? "#d1d5db" : "#4b5563",
+            color: currentPage <= 1 ? "#D3CABB" : "#5E554A",
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
@@ -96,7 +96,7 @@ export default function CommunityPagination({
             cursor: currentPage <= 1 ? "default" : "pointer",
             padding: "0 14px",
             fontSize: 13,
-            fontWeight: 700,
+            fontWeight: 600,
             fontFamily: "inherit",
           }}
         >
@@ -109,14 +109,14 @@ export default function CommunityPagination({
             minWidth: 78,
             height: 40,
             borderRadius: 999,
-            background: "#f3f4f6",
-            color: "#111827",
+            background: "#EFE9DF",
+            color: "#1F1B16",
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
             padding: "0 14px",
             fontSize: 13,
-            fontWeight: 800,
+            fontWeight: 600,
           }}
         >
           {currentPage} / {totalPages}
@@ -130,9 +130,9 @@ export default function CommunityPagination({
             minWidth: 72,
             height: 40,
             borderRadius: 999,
-            border: "1px solid #e5e7eb",
+            border: "1px solid #E4DDD0",
             background: "#fff",
-            color: currentPage >= totalPages ? "#d1d5db" : "#4b5563",
+            color: currentPage >= totalPages ? "#D3CABB" : "#5E554A",
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
@@ -140,7 +140,7 @@ export default function CommunityPagination({
             cursor: currentPage >= totalPages ? "default" : "pointer",
             padding: "0 14px",
             fontSize: 13,
-            fontWeight: 700,
+            fontWeight: 600,
             fontFamily: "inherit",
           }}
         >
@@ -171,7 +171,7 @@ export default function CommunityPagination({
           borderRadius: "50%",
           border: "none",
           background: "transparent",
-          color: currentPage <= 1 ? "#d1d5db" : "#6b7280",
+          color: currentPage <= 1 ? "#D3CABB" : "#7B7266",
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
@@ -193,7 +193,7 @@ export default function CommunityPagination({
               alignItems: "center",
               justifyContent: "center",
               fontSize: 14,
-              color: "#9ca3af",
+              color: "#A39A8E",
               userSelect: "none",
             }}
           >
@@ -209,8 +209,8 @@ export default function CommunityPagination({
               height: 36,
               borderRadius: "50%",
               border: "none",
-              background: item === currentPage ? "#1f2937" : "transparent",
-              color: item === currentPage ? "#fff" : "#6b7280",
+              background: item === currentPage ? "#2F2A23" : "transparent",
+              color: item === currentPage ? "#fff" : "#7B7266",
               fontSize: 14,
               fontWeight: item === currentPage ? 700 : 500,
               cursor: "pointer",
@@ -219,7 +219,7 @@ export default function CommunityPagination({
               justifyContent: "center",
               padding: 0,
               fontFamily: "inherit",
-              transition: "all 0.15s ease",
+              transition: "color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease",
             }}
           >
             {item}
@@ -237,7 +237,7 @@ export default function CommunityPagination({
           borderRadius: "50%",
           border: "none",
           background: "transparent",
-          color: currentPage >= totalPages ? "#d1d5db" : "#6b7280",
+          color: currentPage >= totalPages ? "#D3CABB" : "#7B7266",
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",

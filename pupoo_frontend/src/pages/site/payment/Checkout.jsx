@@ -125,7 +125,7 @@ export default function Checkout() {
   const eventName = eventDetail?.eventName || title;
 
   return (
-    <div style={{ fontFamily: "'Noto Sans KR', sans-serif", background: "#f8f9fc", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "var(--font-sans)", background: "#f8f9fc", minHeight: "100vh" }}>
       <style>{`
         .ck * { box-sizing: border-box; }
         .ck { max-width: 1100px; margin: 0 auto; padding: 36px 24px 88px; }
@@ -136,7 +136,7 @@ export default function Checkout() {
         }
 
         /* 왼쪽: 포스터 전체가 보이도록 contain, 뒤에는 같은 포스터를 흐리게 */
-        .ck-poster { position: relative; min-height: 620px; overflow: hidden; background: #111827; isolation: isolate; }
+        .ck-poster { position: relative; min-height: 620px; overflow: hidden; background: #1F1B16; isolation: isolate; }
         .ck-poster-bg {
           position: absolute; inset: -30px; background-size: cover; background-position: center;
           filter: blur(28px) brightness(.55); transform: scale(1.1); z-index: -1;
@@ -149,19 +149,19 @@ export default function Checkout() {
           position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 28px 26px; color: #fff;
           background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0));
         }
-        .ck-poster-name { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.35; }
-        .ck-poster-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13.5px; color: rgba(255,255,255,.82); }
+        .ck-poster-name { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.35; }
+        .ck-poster-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.82); }
         .ck-poster-meta span { display: inline-flex; align-items: center; gap: 6px; }
 
         /* 오른쪽: 결제 */
         .ck-pay { padding: 40px 44px; display: flex; flex-direction: column; }
-        .ck-sec-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; font-weight: 800; color: #111827; }
+        .ck-sec-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; font-weight: 600; color: #1F1B16; }
         .ck-sec-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: #90C450; }
 
         .ck-order { margin: 0 0 30px; padding: 4px 0; border-top: 1px solid #f1f3f5; }
         .ck-order div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f3f5; }
-        .ck-order dt { font-size: 14px; color: #9ca3af; font-weight: 600; }
-        .ck-order dd { margin: 0; font-size: 15px; color: #111827; font-weight: 600; word-break: keep-all; }
+        .ck-order dt { font-size: 14px; color: #A39A8E; font-weight: 600; }
+        .ck-order dd { margin: 0; font-size: 15px; color: #1F1B16; font-weight: 600; word-break: keep-all; }
 
         .ck-method {
           display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px;
@@ -171,45 +171,45 @@ export default function Checkout() {
           width: 48px; height: 48px; border-radius: 14px; background: #FEE500; flex-shrink: 0;
           display: flex; align-items: center; justify-content: center;
         }
-        .ck-method-name { font-size: 17px; font-weight: 800; color: #191919; }
-        .ck-method-sub { margin-top: 2px; font-size: 13px; color: #6b7280; }
+        .ck-method-name { font-size: 17px; font-weight: 600; color: #191919; }
+        .ck-method-sub { margin-top: 2px; font-size: 13px; color: #7B7266; }
         .ck-method-check {
           margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: #191919; color: #FEE500;
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .ck-note {
           display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
-          background: #f8f9fc; border: 1px solid #eef0f4; font-size: 13.5px; line-height: 1.6; color: #4b5563;
+          background: #f8f9fc; border: 1px solid #eef0f4; font-size: 13px; line-height: 1.6; color: #5E554A;
         }
-        .ck-note svg { flex-shrink: 0; margin-top: 2px; color: #6b7280; }
-        .ck-note b { color: #111827; }
+        .ck-note svg { flex-shrink: 0; margin-top: 2px; color: #7B7266; }
+        .ck-note b { color: #1F1B16; }
 
         .ck-total {
           display: flex; justify-content: space-between; align-items: baseline;
-          margin: 30px 0 16px; padding-top: 22px; border-top: 2px solid #111827;
+          margin: 30px 0 16px; padding-top: 22px; border-top: 2px solid #1F1B16;
         }
-        .ck-total-label { font-size: 16px; font-weight: 700; color: #374151; }
-        .ck-total-amount { font-size: 34px; font-weight: 900; color: #111827; letter-spacing: -0.5px; }
-        .ck-total-amount small { font-size: 18px; font-weight: 700; margin-left: 2px; }
+        .ck-total-label { font-size: 16px; font-weight: 600; color: #4A4239; }
+        .ck-total-amount { font-size: 34px; font-weight: 600; color: #1F1B16; }
+        .ck-total-amount small { font-size: 18px; font-weight: 600; margin-left: 2px; }
 
         .ck-error {
           margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; line-height: 1.6;
-          background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13.5px; font-weight: 600;
+          background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13px; font-weight: 600;
         }
-        .ck-error a { display: block; margin-top: 4px; color: #5E8F2A; font-weight: 700; }
+        .ck-error a { display: block; margin-top: 4px; color: #4A7A1E; font-weight: 600; }
 
         .ck-cta {
           width: 100%; height: 62px; border: none; border-radius: 16px; background: #FEE500; color: #191919;
-          font-size: 18px; font-weight: 800; font-family: inherit; cursor: pointer;
+          font-size: 18px; font-weight: 600; font-family: inherit; cursor: pointer;
           display: flex; align-items: center; justify-content: center; gap: 10px;
-          box-shadow: 0 10px 24px rgba(234, 208, 0, .35); transition: filter .15s, transform .15s;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: filter .15s, transform .15s;
         }
-        .ck-cta:hover:not(:disabled) { filter: brightness(.96); transform: translateY(-1px); }
+        .ck-cta:hover:not(:disabled) { filter: brightness(.96); }
         .ck-cta:disabled { opacity: .6; cursor: not-allowed; }
-        .ck-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 12.5px; color: #9ca3af; }
+        .ck-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 12px; color: #A39A8E; }
         .ck-foot span { display: inline-flex; align-items: center; gap: 5px; }
-        .ck-back { border: none; background: none; padding: 0; font-family: inherit; font-size: 13px; font-weight: 700; color: #6b7280; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-        .ck-back:hover { color: #111827; }
+        .ck-back { border: none; background: none; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #7B7266; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .ck-back:hover { color: #1F1B16; }
 
         @media (max-width: 860px) {
           .ck { padding: 20px 16px 64px; }

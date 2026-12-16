@@ -4,7 +4,7 @@ export default function PrivacyPolicy() {
       <div className="max-w-[820px] mx-auto px-[25px] text-gray-900">
         {/* 타이틀 */}
         <div className="mb-20">
-          <h1 className="text-5xl font-bold tracking-tight mb-6">
+          <h1 className="text-5xl font-semibold mb-6">
             개인정보처리방침
           </h1>
           <p className="text-gray-500 text-sm">작성일자 : 2025년 10월 24일</p>
@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제1장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제1장 개인정보의 처리 목적, 수집 항목 및 보유기간
           </h2>
 
@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제2장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제2장 개인정보의 제공 및 위탁
           </h2>
 
@@ -82,7 +82,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제3장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제3장 보유기간 및 파기
           </h2>
 
@@ -107,7 +107,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제4장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제4장 이용자의 권리 및 행사방법
           </h2>
 
@@ -121,7 +121,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제5장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제5장 자동수집 장치의 설치 및 거부
           </h2>
 
@@ -135,7 +135,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제6장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제6장 안전성 확보조치
           </h2>
 
@@ -148,7 +148,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제7장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제7장 개인정보보호 책임자
           </h2>
 
@@ -162,7 +162,7 @@ export default function PrivacyPolicy() {
 
         {/* ================= 제8장 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
+          <h2 className="text-2xl font-semibold mb-12">
             제8장 처리방침의 개정
           </h2>
 

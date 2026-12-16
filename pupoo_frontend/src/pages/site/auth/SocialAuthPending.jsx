@@ -40,7 +40,7 @@ const PROVIDERS = {
   },
   google: {
     name: "구글",
-    tile: { background: "#FFFFFF", boxShadow: "inset 0 0 0 1px #E5E7EB" },
+    tile: { background: "#FFFFFF", boxShadow: "inset 0 0 0 1px #E4DDD0" },
     mark: <GoogleMark />,
   },
   naver: {
@@ -110,33 +110,33 @@ export default function SocialAuthPending({ provider }) {
           position: fixed; inset: 0; z-index: 99999;
           display: flex; flex-direction: column; align-items: center; justify-content: center;
           padding: 24px; background: #FFFFFF;
-          font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, sans-serif;
+          font-family: var(--font-sans);
           opacity: 0; transition: opacity .2s ease;
         }
         .sap-root[data-visible="true"] { opacity: 1; }
         .sap-pair { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
         .sap-dots { display: flex; gap: 6px; }
         .sap-dots span {
-          width: 6px; height: 6px; border-radius: 50%; background: #D1D5DB;
+          width: 6px; height: 6px; border-radius: 50%; background: #D3CABB;
           animation: sap-flow 1.2s ease-in-out infinite;
         }
         .sap-dots span:nth-child(2) { animation-delay: .15s; }
         .sap-dots span:nth-child(3) { animation-delay: .3s; }
         @keyframes sap-flow {
-          0%, 60%, 100% { background: #D1D5DB; transform: scale(1); }
-          30% { background: #6FA436; transform: scale(1.25); }
+          0%, 60%, 100% { background: #D3CABB; transform: scale(1); }
+          30% { background: #90C450; transform: scale(1.25); }
         }
-        .sap-title { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: #111827; letter-spacing: -0.2px; }
-        .sap-desc { margin: 0; font-size: 14px; color: #6B7280; }
+        .sap-title { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: #1F1B16; }
+        .sap-desc { margin: 0; font-size: 14px; color: #7B7266; }
         .sap-back {
           margin-top: 20px; height: 44px; padding: 0 20px; border-radius: 12px;
-          border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151;
+          border: 1px solid #D3CABB; background: #FFFFFF; color: #4A4239;
           font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
         }
-        .sap-back:hover { border-color: #9CA3AF; color: #111827; }
+        .sap-back:hover { border-color: #A39A8E; color: #1F1B16; }
         @media (prefers-reduced-motion: reduce) {
           .sap-root { transition: none; }
-          .sap-dots span { animation: none; background: #9CA3AF; }
+          .sap-dots span { animation: none; background: #A39A8E; }
         }
       `}</style>
     </div>

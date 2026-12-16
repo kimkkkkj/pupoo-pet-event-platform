@@ -173,7 +173,7 @@ export default function QnADetailPage() {
                     border: "1px solid #bbf7d0",
                     color: "#166534",
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                   }}
                 >
                   {reportNotice}
@@ -192,14 +192,14 @@ export default function QnADetailPage() {
                       height: 38,
                       padding: "0 14px",
                       borderRadius: 999,
-                      border: "1px solid #cbd5e1",
+                      border: "1px solid #D3CABB",
                       background: "#fff",
-                      color: "#374151",
+                      color: "#4A4239",
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 8,
                       fontSize: 12,
-                      fontWeight: 800,
+                      fontWeight: 600,
                       cursor: "pointer",
                     }}
                   >
@@ -221,7 +221,7 @@ export default function QnADetailPage() {
                     alignItems: "center",
                     gap: 8,
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                     cursor: "pointer",
                   }}
                 >
@@ -239,15 +239,15 @@ export default function QnADetailPage() {
                 marginTop: 32,
                 padding: "20px 24px",
                 borderRadius: 0,
-                background: "#fafafa",
-                borderLeft: "3px solid #111827",
+                background: "#F7F4EE",
+                borderLeft: "3px solid #1F1B16",
               }}
             >
               <div
                 style={{
                   fontSize: 13,
-                  fontWeight: 700,
-                  color: "#374151",
+                  fontWeight: 600,
+                  color: "#4A4239",
                   marginBottom: 8,
                 }}
               >
@@ -257,7 +257,7 @@ export default function QnADetailPage() {
               <div
                 style={{
                   fontSize: 14,
-                  color: "#334155",
+                  color: "#4A4239",
                   lineHeight: 1.8,
                   whiteSpace: "pre-wrap",
                 }}

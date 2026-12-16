@@ -53,7 +53,7 @@ function renderStars(rating = 0, size = 14) {
       key={idx}
       size={size}
       fill={idx < rating ? "#F59E0B" : "none"}
-      color={idx < rating ? "#F59E0B" : "#D1D5DB"}
+      color={idx < rating ? "#F59E0B" : "#D3CABB"}
       strokeWidth={1.6}
     />
   ));
@@ -154,13 +154,13 @@ export default function Review() {
         title="행사후기"
         subtitle="행사에 참여한 사용자의 후기와 별점을 확인하세요"
         icon={<Award size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={COMMUNITY_CATEGORIES}
         currentPath="/community/review"
         onNavigate={(path) => navigate(path)}
       />
-      <style>{`.board-search-input::placeholder{color:#9ca3af;font-size:13px;font-weight:500;}`}</style>
+      <style>{`.board-search-input::placeholder{color:#A39A8E;font-size:13px;font-weight:500;}`}</style>
 
       <main
         style={{
@@ -171,7 +171,7 @@ export default function Review() {
               : "min(1400px, calc(100% - 40px))",
           margin: "0 auto",
           padding: isMobile ? "20px 0 40px" : isTablet ? "28px 0 52px" : "40px 0 64px",
-          fontFamily: "'Noto Sans KR', sans-serif",
+          fontFamily: "var(--font-sans)",
         }}
       >
         <div
@@ -185,7 +185,7 @@ export default function Review() {
             gap: isMobile ? 12 : 8,
           }}
         >
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#555" }}>총 {totalElements}개</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#5E554A" }}>총 {totalElements}개</span>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, width: isMobile ? "100%" : "auto", height: isMobile ? "auto" : 48, flexWrap: isMobile ? "wrap" : "nowrap", rowGap: isMobile ? 8 : 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 0, background: isMobile ? "transparent" : "#fff", border: isMobile ? "none" : "1px solid #e2e5ea", borderRadius: 12, height: isMobile ? "auto" : 48, width: isMobile ? "100%" : "auto", flexWrap: isMobile ? "wrap" : "nowrap", padding: 0, rowGap: isMobile ? 8 : 0 }}>
@@ -194,12 +194,12 @@ export default function Review() {
                 <button
                   type="button"
                   onClick={() => setRatingDdOpen((v) => !v)}
-                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <ListFilter size={14} style={{ color: "#9ca3af" }} />
+                  <ListFilter size={14} style={{ color: "#A39A8E" }} />
                   {currentRatingLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: ratingDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: ratingDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {ratingDdOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {RATING_OPTIONS.map((option) => (
@@ -207,11 +207,11 @@ export default function Review() {
                         key={option.value}
                         type="button"
                         onClick={() => { setRatingFilter(option.value); setRatingDdOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: ratingFilter === option.value ? "#111827" : "#6b7280", fontSize: 13, fontWeight: ratingFilter === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: ratingFilter === option.value ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: ratingFilter === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <ListFilter size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
+                        <ListFilter size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -226,12 +226,12 @@ export default function Review() {
                 <button
                   type="button"
                   onClick={() => setSortMenuOpen((prev) => !prev)}
-                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />
+                  <SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />
                   {currentSortLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -239,11 +239,11 @@ export default function Review() {
                         key={option.value}
                         type="button"
                         onClick={() => { setSortOption(option.value); setSortMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortOption === option.value ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortOption === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortOption === option.value ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortOption === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -263,7 +263,7 @@ export default function Review() {
                     left: 14,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#9ca3af",
+                    color: "#A39A8E",
                     pointerEvents: "none",
                   }}
                 />
@@ -281,7 +281,7 @@ export default function Review() {
                     height: isMobile ? 48 : 48,
                     fontSize: 13,
                     fontWeight: 500,
-                    color: "#111827",
+                    color: "#1F1B16",
                     outline: "none",
                     width: isMobile ? "100%" : 280,
                   }}
@@ -299,12 +299,12 @@ export default function Review() {
                 padding: "0 24px",
                 borderRadius: 12,
                 border: "none",
-                background: "#111827",
+                background: "#1F1B16",
                 color: "#fff",
                 fontSize: 13,
-                fontWeight: 700,
+                fontWeight: 600,
                 cursor: "pointer",
-                fontFamily: "'Noto Sans KR', sans-serif",
+                fontFamily: "var(--font-sans)",
                 width: isMobile ? "100%" : "auto", height: isMobile ? 40 : 48,
                 justifyContent: "center",
               }}
@@ -343,7 +343,7 @@ export default function Review() {
                   onClick: () => navigate(`/community/review/${item.reviewId}`),
                   title: (
                     <BoardTitle
-                      prefix={<span style={{ display: "inline-flex", alignItems: "center", height: 22, padding: "0 8px", borderRadius: 6, background: "#f1f5f9", color: "#475569", fontSize: 12, fontWeight: 700 }}>{eventLabel}</span>}
+                      prefix={<span style={{ display: "inline-flex", alignItems: "center", height: 22, padding: "0 8px", borderRadius: 6, background: "#EFE9DF", color: "#5E554A", fontSize: 12, fontWeight: 600 }}>{eventLabel}</span>}
                       text={item.reviewTitle || item.title || "행사 후기"}
                       comments={item.commentCount}
                       isNew={isNewPost(item.createdAt)}

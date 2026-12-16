@@ -80,7 +80,7 @@ export default function NoticeDetailPage() {
                 border: `1px solid ${scopeBadge.borderColor}`,
                 background: scopeBadge.background,
                 color: scopeBadge.color,
-                fontSize: 11.5,
+                fontSize: 11,
                 fontWeight: 600,
                 lineHeight: 1,
                 letterSpacing: 0.2,
@@ -88,8 +88,8 @@ export default function NoticeDetailPage() {
             >
               {scopeBadge.label}
             </span>
-            {notice.pinned ? <span style={{ fontSize: 12, fontWeight: 800, color: "#dc2626" }}>📌 고정</span> : null}
-            {eventLabel ? <span style={{ fontSize: 12, color: "#64748b" }}>{eventLabel}</span> : null}
+            {notice.pinned ? <span style={{ fontSize: 12, fontWeight: 600, color: "#dc2626" }}>고정</span> : null}
+            {eventLabel ? <span style={{ fontSize: 12, color: "#7B7266" }}>{eventLabel}</span> : null}
           </div>
         ) : null
       }
