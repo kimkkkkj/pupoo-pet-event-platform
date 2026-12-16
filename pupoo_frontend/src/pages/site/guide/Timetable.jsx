@@ -53,13 +53,13 @@ const styles = `
   .tt-day-btn {
     padding: 12px 28px;
     border-radius: 100px;
-    font-size: 13px; font-weight: 600;
+    font-size: 13.5px; font-weight: 700;
     font-family: inherit;
     border: 1.5px solid #d9cfc2;
     background: #fff;
     color: #8a8078;
     cursor: pointer;
-    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
+    transition: all 0.2s;
     display: flex; align-items: center; gap: 8px;
   }
   .tt-day-btn:hover {
@@ -107,7 +107,7 @@ const styles = `
   }
   .tt-time-label {
     font-family: 'Playfair Display', serif;
-    font-size: 18px; font-weight: 600;
+    font-size: 18px; font-weight: 700;
     color: #1a1a18;
     width: 32px; text-align: right;
     line-height: 1;
@@ -128,7 +128,7 @@ const styles = `
     border-radius: 14px;
     padding: 18px 22px;
     display: flex; align-items: flex-start; gap: 14px;
-    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
+    transition: all 0.2s;
     border: 1px solid transparent;
   }
   .tt-event-card:hover {
@@ -140,15 +140,15 @@ const styles = `
     border-color: #ebe6dd;
   }
   .tt-event-card.sub {
-    background: #f0f6ec;
+    background: linear-gradient(135deg, #f0f6ec 0%, #eef4ea 100%);
     border-color: #d5e4cd;
   }
   .tt-event-card.kids {
-    background: #fdf5ec;
+    background: linear-gradient(135deg, #fdf5ec 0%, #fdf0e4 100%);
     border-color: #ecd9c0;
   }
   .tt-event-card.food {
-    background: #fdf0ec;
+    background: linear-gradient(135deg, #fdf0ec 0%, #fce8e4 100%);
     border-color: #f0d0c8;
   }
 
@@ -166,8 +166,9 @@ const styles = `
   .tt-ev-body { flex: 1; }
   .tt-ev-tag {
     display: inline-block;
-    font-size: 10px; font-weight: 600;
+    font-size: 10px; font-weight: 700;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
     margin-bottom: 5px;
   }
   .tt-event-card.main .tt-ev-tag { color: #8a8078; }
@@ -176,11 +177,11 @@ const styles = `
   .tt-event-card.food .tt-ev-tag { color: #c0504d; }
 
   .tt-ev-name {
-    font-size: 14px; font-weight: 600;
+    font-size: 14.5px; font-weight: 700;
     color: #1a1a18; margin-bottom: 4px;
   }
   .tt-ev-meta {
-    font-size: 12px; color: #8a8078;
+    font-size: 12.5px; color: #8a8078;
   }
 
   /* 휴식 구분선 */
@@ -199,7 +200,7 @@ const styles = `
     background: repeating-linear-gradient(90deg, #d9cfc2 0, #d9cfc2 4px, transparent 4px, transparent 8px);
   }
   .tt-break-text {
-    font-size: 12px; font-weight: 600;
+    font-size: 12.5px; font-weight: 600;
     color: #b5a99a;
     display: flex; align-items: center; gap: 6px;
     white-space: nowrap;
@@ -227,7 +228,7 @@ const styles = `
     flex-shrink: 0; color: #e3874c;
   }
   .tt-alert-title {
-    font-size: 14px; font-weight: 600;
+    font-size: 14px; font-weight: 700;
     color: #faf5ee; margin-bottom: 5px;
   }
   .tt-alert-text {

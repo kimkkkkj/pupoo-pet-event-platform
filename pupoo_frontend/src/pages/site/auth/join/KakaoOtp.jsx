@@ -104,7 +104,7 @@ export default function KakaoOtp() {
     <div style={{ maxWidth: 440, margin: "60px auto", padding: 20 }}>
       <h2>휴대폰 인증(카카오)</h2>
 
-      <div style={{ marginTop: 12, fontSize: 14, color: "#5E554A" }}>
+      <div style={{ marginTop: 12, fontSize: 14, color: "#555" }}>
         <div>휴대폰: {ctx.phone || "(없음)"}</div>
         {ctx.devOtp ? (
           <div style={{ marginTop: 6 }}>
@@ -123,7 +123,7 @@ export default function KakaoOtp() {
             height: 44,
             padding: "0 12px",
             borderRadius: 10,
-            border: "1px solid #E4DDD0",
+            border: "1px solid #ddd",
           }}
         />
       </div>
@@ -141,7 +141,7 @@ export default function KakaoOtp() {
           border: "none",
           background: "#4A90E2",
           color: "white",
-          fontWeight: 600,
+          fontWeight: 700,
           cursor: "pointer",
         }}
       >
@@ -155,7 +155,7 @@ export default function KakaoOtp() {
           height: 44,
           marginTop: 10,
           borderRadius: 10,
-          border: "1px solid #E4DDD0",
+          border: "1px solid #ddd",
           background: "white",
           cursor: "pointer",
         }}

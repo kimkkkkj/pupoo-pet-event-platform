@@ -14,14 +14,14 @@ export default function CommunityContentTextarea({
         minHeight: height,
         padding: "14px 16px",
         borderRadius: 10,
-        border: "1px solid #D3CABB",
+        border: "1px solid #cbd5e1",
         fontSize: 14,
         lineHeight: 1.6,
-        color: "#1F1B16",
+        color: "#0f172a",
         background: "#fff",
         resize: "vertical",
         boxSizing: "border-box",
-        fontFamily: "var(--font-sans)",
+        fontFamily: "'Noto Sans KR', sans-serif",
       }}
     />
   );

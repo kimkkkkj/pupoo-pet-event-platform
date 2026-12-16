@@ -105,7 +105,7 @@ export function ChartTip({
   if (!active || !payload?.length) return null;
   // 어두운 관리자 테마에서 읽히도록 항상 짙은 말풍선을 쓴다(light는 예전 호출 호환용).
   void light;
-  const background = ds.raised;
+  const background = "#2A3038";
   const textColor = ds.ink;
   const labelColor = ds.ink3;
 
@@ -114,16 +114,16 @@ export function ChartTip({
       style={{
         background,
         color: textColor,
-        padding: "8px 12px",
-        borderRadius: 8,
+        padding: "8px 14px",
+        borderRadius: 10,
         fontSize: 12,
-        fontWeight: 500,
+        fontWeight: 600,
         fontFamily: ds.ff,
-        fontVariantNumeric: "tabular-nums",
-        border: `1px solid ${ds.line}`,
+        boxShadow: ds.sh2,
+        border: light ? `1px solid ${ds.line}` : "none",
       }}
     >
-      <div style={{ color: labelColor, fontSize: 12, marginBottom: 4 }}>{label}</div>
+      <div style={{ color: labelColor, fontSize: 11, marginBottom: 2 }}>{label}</div>
       {payload.map((p, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, color: labelColor }}>
           {showName ? (

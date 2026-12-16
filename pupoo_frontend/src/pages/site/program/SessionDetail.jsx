@@ -34,14 +34,14 @@ import {
   loadImageCache as loadProgramImageCache,
 } from "../../admin/shared/programImageStore";
 
-const FONT = "var(--font-sans)";
+const FONT = "'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
 
 const AVATAR_COLORS = ["#90C450", "#059669", "#d97706", "#dc2626", "#7c3aed"];
 const CATEGORY_META = {
-  SESSION: { label: "세션/강연", bg: "#eff4ff", color: "#4A7A1E" },
+  SESSION: { label: "세션/강연", bg: "#eff4ff", color: "#90C450" },
   EXPERIENCE: { label: "체험", bg: "#ecfdf5", color: "#059669" },
   CONTEST: { label: "콘테스트", bg: "#fef3c7", color: "#b45309" },
-  ETC: { label: "프로그램", bg: "#EFE9DF", color: "#5E554A" },
+  ETC: { label: "프로그램", bg: "#f3f4f6", color: "#4b5563" },
 };
 
 const avatarColor = (id) =>
@@ -84,7 +84,7 @@ function RecommendCard({ rel, onClick }) {
         </div>
         <div className="kd-recommend-top">
           <div className="kd-recommend-top-header">
-            <div style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>{location}</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.85)" }}>{location}</div>
             <div className="kd-recommend-cat-pill">{relMeta.label}</div>
           </div>
           <div className="kd-recommend-top-title">{title}</div>
@@ -122,35 +122,35 @@ const css = `
 
 .kd-bottom-btns {
   display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding-top: 32px; border-top: 1px solid #E4DDD0;
+  padding-top: 32px; border-top: 1px solid #e5e7eb;
   margin: 0;
 }
 .kd-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  border: 1px solid #D3CABB; background: #fff;
+  border: 1px solid #d1d5db; background: #fff;
   padding: 12px 28px; border-radius: 8px;
-  font-size: 15px; font-weight: 600; color: #4A4239;
-  cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; font-family: inherit;
+  font-size: 15px; font-weight: 700; color: #374151;
+  cursor: pointer; transition: all 0.15s; font-family: inherit;
 }
-.kd-btn:hover { background: #f8f9fc; border-color: #A39A8E; }
+.kd-btn:hover { background: #f8f9fc; border-color: #9ca3af; }
 .kd-btn-dark {
-  background: #1F1B16; color: #fff; border-color: #1F1B16;
+  background: #111827; color: #fff; border-color: #111827;
 }
-.kd-btn-dark:hover { opacity: 0.85; background: #1F1B16; border-color: #1F1B16; }
+.kd-btn-dark:hover { opacity: 0.85; background: #111827; border-color: #111827; }
 
 /* ── 히어로 ── */
 .kd-hero {
-  border: 1px solid #E4DDD0; border-radius: 20px;
+  border: 1px solid #e2e8f0; border-radius: 20px;
   padding: 40px 44px; margin-bottom: 20px;
-  background: #fff;
+  background: linear-gradient(135deg, #fff 0%, #fafbff 100%);
   position: relative; overflow: hidden;
   box-shadow: 0 2px 12px rgba(0,0,0,0.04);
 }
 .kd-hero::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-  background: #90C450;
+  background: linear-gradient(90deg, #90C450, #b5d98a, #90C450);
   background-size: 200% 100%;
-  animation: none;
+  animation: kd-bar 3s ease infinite;
 }
 @keyframes kd-bar { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .kd-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
@@ -158,17 +158,17 @@ const css = `
 .kd-hero-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .kd-hero-tag {
   display: inline-flex; align-items: center; padding: 4px 12px;
-  border-radius: 6px; font-size: 13px; font-weight: 600;
+  border-radius: 6px; font-size: 13px; font-weight: 700;
 }
 .kd-hero-title {
-  margin: 0; font-size: 32px; line-height: 1.15;
-  font-weight: 600; color: #1F1B16;
+  margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em;
+  font-weight: 900; color: #111827;
 }
-.kd-hero-event { margin-top: 8px; font-size: 15px; color: #A39A8E; font-weight: 500; }
-.kd-hero-divider { margin: 16px 0; border: none; border-top: 1px solid #EFE9DF; }
+.kd-hero-event { margin-top: 8px; font-size: 15px; color: #9ca3af; font-weight: 500; }
+.kd-hero-divider { margin: 16px 0; border: none; border-top: 1px solid #f0f0f0; }
 .kd-hero-info {
   display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  font-size: 15px; color: #A39A8E;
+  font-size: 15px; color: #9ca3af;
 }
 .kd-hero-info-item { display: inline-flex; align-items: center; gap: 5px; }
 
@@ -179,29 +179,29 @@ const css = `
 .kd-hero-kpi {
   border: 1px solid #ebebeb; border-radius: 16px; background: #fff; padding: 20px 22px;
 }
-.kd-hero-kpi-label { font-size: 13px; color: #A39A8E; font-weight: 600; margin-bottom: 8px; }
-.kd-hero-kpi-value { font-size: 24px; line-height: 1; font-weight: 600; color: #1F1B16; }
+.kd-hero-kpi-label { font-size: 13px; color: #9ca3af; font-weight: 600; margin-bottom: 8px; }
+.kd-hero-kpi-value { font-size: 24px; line-height: 1; font-weight: 900; color: #111827; letter-spacing: -0.02em; }
 
 .kd-hero-footer {
   display: flex; align-items: center; justify-content: flex-end;
-  margin-top: 20px; padding-top: 14px; border-top: 1px solid #EFE9DF;
+  margin-top: 20px; padding-top: 14px; border-top: 1px solid #f0f0f0;
 }
 
 /* ── 카드 ── */
 .kd-card {
-  background: #fff; border: 1px solid #E4DDD0; border-radius: 16px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
   padding: 28px 32px; margin-bottom: 16px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.03);
 }
 .kd-card-header {
   display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #EFE9DF;
+  margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0;
 }
 .kd-card-title {
-  margin: 0; font-size: 18px; font-weight: 600; color: #1F1B16;
+  margin: 0; font-size: 18px; font-weight: 800; color: #111827;
   display: flex; align-items: center; gap: 10px;
 }
-.kd-card-tag { font-size: 13px; color: #A39A8E; font-weight: 600; }
+.kd-card-tag { font-size: 13px; color: #9ca3af; font-weight: 600; }
 
 /* ── 포스터 영역 ── */
 .kd-product {
@@ -209,38 +209,38 @@ const css = `
   margin: 0 0 48px; padding: 0; align-items: center;
 }
 .kd-product-img {
-  width: 100%; border-radius: 20px; overflow: hidden; background: #F2EDE4;
+  width: 100%; border-radius: 20px; overflow: hidden; background: #f5f5f5;
   position: sticky; top: 24px;
   box-shadow: 0 12px 48px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
 }
 .kd-product-img img { width: 100%; display: block; }
 .kd-product-img-empty {
   aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
-  color: #D3CABB;
+  color: #ccc;
 }
 .kd-product-info { display: flex; flex-direction: column; padding-top: 4px; }
 .kd-product-cat {
   display: inline-flex; align-items: center; width: fit-content;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 14px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 14px;
   padding: 6px 14px; border-radius: 8px;
   border: 1px solid currentColor;
 }
 .kd-product-title {
-  margin: 0; font-size: 36px; line-height: 1.2;
-  font-weight: 600; color: #1F1B16;
+  margin: 0; font-size: 36px; line-height: 1.2; letter-spacing: -0.03em;
+  font-weight: 900; color: #111;
 }
 .kd-product-event-top {
   margin-top: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: #02A17E;
 }
 .kd-product-event {
-  margin-top: 10px; font-size: 16px; color: #A39A8E; font-weight: 500;
+  margin-top: 10px; font-size: 16px; color: #999; font-weight: 500;
 }
 .kd-product-event-link {
   margin-top: 10px; border: none; background: transparent; padding: 0;
-  font-size: 16px; color: #02A17E; font-weight: 600; cursor: pointer;
+  font-size: 16px; color: #02A17E; font-weight: 700; cursor: pointer;
   text-align: left; display: inline-flex; align-items: center; gap: 6px;
 }
 .kd-product-event-link:hover { text-decoration: underline; }
@@ -251,15 +251,15 @@ const css = `
 .kd-product-status-dot {
   width: 10px; height: 10px; border-radius: 50%;
   box-shadow: 0 0 6px currentColor;
-  animation: none;
+  animation: kd-glow 1.6s ease-in-out infinite;
 }
 @keyframes kd-glow {
   0%, 100% { opacity: 1; box-shadow: 0 0 6px currentColor; }
   50% { opacity: 0.5; box-shadow: 0 0 14px currentColor; }
 }
 .kd-product-status-ended .kd-product-status-dot { animation: none; box-shadow: none; }
-.kd-product-status-text { font-size: 16px; font-weight: 600; }
-.kd-product-divider { margin: 28px 0; border: none; border-top: 1px solid #EFE9DF; }
+.kd-product-status-text { font-size: 16px; font-weight: 800; }
+.kd-product-divider { margin: 28px 0; border: none; border-top: 1px solid #eee; }
 .kd-product-specs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
 }
@@ -269,21 +269,22 @@ const css = `
   border: 1px solid #eef0f4;
 }
 .kd-product-spec-label {
-  font-size: 13px; font-weight: 600; color: #ADA498;
+  font-size: 13px; font-weight: 600; color: #aaa; text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 .kd-product-spec-value {
-  font-size: 19px; font-weight: 600; color: #1F1B16; line-height: 1.4;
+  font-size: 19px; font-weight: 700; color: #111; line-height: 1.4;
 }
 .kd-product-spec-link {
-  color: #4A7A1E; text-decoration: none; cursor: pointer; font-weight: 600;
+  color: #90C450; text-decoration: none; cursor: pointer; font-weight: 700;
 }
 .kd-product-spec-link:hover { text-decoration: underline; }
 .kd-product-spec-speaker {
-  cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
+  cursor: pointer; transition: all 0.15s;
   grid-column: 1 / -1;
   border: 1px solid #e0f0d0; background: #f5fae8;
 }
-.kd-product-spec-speaker:hover { border-color: #d4e8b8; background: #f0f8e0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.kd-product-spec-speaker:hover { border-color: #d4e8b8; background: #f0f8e0; box-shadow: 0 2px 12px rgba(144,196,80,0.08); }
 .kd-speaker-row {
   display: flex; align-items: center; gap: 14px;
   min-height: 36px;
@@ -291,44 +292,44 @@ const css = `
 .kd-speaker-av-sm {
   width: 36px; height: 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px; font-weight: 600; color: #fff; flex-shrink: 0;
+  font-size: 15px; font-weight: 800; color: #fff; flex-shrink: 0;
   overflow: hidden;
 }
 .kd-speaker-av-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.kd-speaker-row-name { font-size: 19px; font-weight: 600; color: #1F1B16; }
-.kd-speaker-row-arrow { color: #b5d98a; margin-left: auto; flex-shrink: 0; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; }
-.kd-product-spec-speaker:hover .kd-speaker-row-arrow { color: #4A7A1E; transform: translateX(3px); }
-.kd-speaker-row-name { font-size: 19px; font-weight: 600; color: #1F1B16; }
+.kd-speaker-row-name { font-size: 19px; font-weight: 700; color: #111; }
+.kd-speaker-row-arrow { color: #b5d98a; margin-left: auto; flex-shrink: 0; transition: all 0.15s; }
+.kd-product-spec-speaker:hover .kd-speaker-row-arrow { color: #90C450; transform: translateX(3px); }
+.kd-speaker-row-name { font-size: 19px; font-weight: 700; color: #111; }
 .kd-speaker-row-hint { font-size: 12px; color: #b5d98a; font-weight: 600; margin-left: 4px; }
 .kd-product-desc-wrap {
   margin-top: 28px;
 }
 .kd-product-desc-label {
-  font-size: 17px; font-weight: 600; color: #1F1B16; margin-bottom: 16px;
+  font-size: 17px; font-weight: 700; color: #111; margin-bottom: 16px;
   display: flex; align-items: center; gap: 8px;
 }
 .kd-product-desc-label::after {
-  content: ""; flex: 1; height: 1px; background: #E4DDD0;
+  content: ""; flex: 1; height: 1px; background: #e5e5e5;
 }
 .kd-product-desc {
-  font-size: 18px; line-height: 1.85; color: #3A342C;
+  font-size: 18px; line-height: 1.85; color: #333;
   white-space: pre-wrap; word-break: keep-all;
-  padding: 20px 24px; background: #F7F4EE; border-radius: 14px;
+  padding: 20px 24px; background: #f9fafb; border-radius: 14px;
   border: 1px solid #eef0f4;
 }
 .kd-product-more {
-  border: none; background: none; color: #4A7A1E; font-size: 14px;
-  font-weight: 600; cursor: pointer; padding: 12px 0 0; font-family: inherit;
+  border: none; background: none; color: #90C450; font-size: 14px;
+  font-weight: 700; cursor: pointer; padding: 12px 0 0; font-family: inherit;
 }
 .kd-product-more:hover { text-decoration: underline; }
 
 /* ── 추천 프로그램 ── */
 .kd-recommend {
   margin: 0 0 60px;
-  padding-top: 48px; border-top: 1px solid #EFE9DF;
+  padding-top: 48px; border-top: 1px solid #eee;
 }
 .kd-recommend-title {
-  font-size: 20px; font-weight: 600; color: #1F1B16;
+  font-size: 20px; font-weight: 800; color: #111; letter-spacing: -0.01em;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   margin: 0 0 32px;
 }
@@ -338,14 +339,15 @@ const css = `
 .kd-recommend-card-wrap {
   cursor: pointer;
 }
-.kd-recommend-card-wrap:hover .kd-recommend-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+.kd-recommend-card-wrap:hover .kd-recommend-card {
+  transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12);
 }
 .kd-recommend-card {
   border-radius: 24px; overflow: hidden;
   display: flex; flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   height: 450px; position: relative;
-  background: #F2EDE4;
+  background: #f5f5f5;
 }
 .kd-recommend-bg {
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
@@ -365,13 +367,13 @@ const css = `
   display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;
 }
 .kd-recommend-cat-pill {
-  font-size: 13px; font-weight: 600; color: #fff;
+  font-size: 13px; font-weight: 800; color: #fff;
   background: rgba(255,255,255,0.25); backdrop-filter: blur(8px);
   padding: 6px 16px; border-radius: 99px;
   border: 1px solid rgba(255,255,255,0.2);
 }
 .kd-recommend-top-title {
-  font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.95); line-height: 1.35;
+  font-size: 20px; font-weight: 800; color: rgba(255,255,255,0.95); line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   text-shadow: 0 1px 10px rgba(0,0,0,0.2);
   margin-bottom: 8px;
@@ -412,7 +414,7 @@ const css = `
 
 /* ── 소개 ── */
 .kd-desc-text {
-  font-size: 16px; line-height: 1.8; color: #4A4239;
+  font-size: 16px; line-height: 1.8; color: #374151;
   white-space: pre-wrap; word-break: keep-all;
 }
 
@@ -420,34 +422,34 @@ const css = `
 .kd-speaker {
   display: flex; align-items: center; gap: 20px;
   padding: 20px 24px; background: #fafbfc; border: 1px solid #eef0f4;
-  border-radius: 14px; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
+  border-radius: 14px; cursor: pointer; transition: all 0.15s;
 }
-.kd-speaker:hover { border-color: #D3CABB; background: #f8f9fc; }
+.kd-speaker:hover { border-color: #d1d5db; background: #f8f9fc; }
 .kd-speaker-av {
   width: 56px; height: 56px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 22px; font-weight: 600; color: #fff; flex-shrink: 0; overflow: hidden;
+  font-size: 22px; font-weight: 900; color: #fff; flex-shrink: 0; overflow: hidden;
 }
 .kd-speaker-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.kd-speaker-name { font-size: 17px; font-weight: 600; color: #1F1B16; margin-bottom: 2px; }
-.kd-speaker-bio { font-size: 14px; color: #A39A8E; line-height: 1.4; }
+.kd-speaker-name { font-size: 17px; font-weight: 800; color: #111827; margin-bottom: 2px; }
+.kd-speaker-bio { font-size: 14px; color: #9ca3af; line-height: 1.4; }
 .kd-speaker-contact { margin-top: 6px; display: flex; gap: 14px; font-size: 13px; color: #b0b5bc; }
 .kd-speaker-contact-item { display: inline-flex; align-items: center; gap: 4px; }
-.kd-speaker-arrow { margin-left: auto; flex-shrink: 0; color: #D3CABB; }
+.kd-speaker-arrow { margin-left: auto; flex-shrink: 0; color: #d1d5db; }
 
 /* ── 소속 행사 ── */
 .kd-event-banner {
   display: flex; align-items: center; gap: 16px;
   padding: 18px 22px; background: #fafbfc; border: 1px solid #eef0f4;
-  border-radius: 14px; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
+  border-radius: 14px; cursor: pointer; transition: all 0.15s;
 }
-.kd-event-banner:hover { border-color: #D3CABB; background: #f8f9fc; }
+.kd-event-banner:hover { border-color: #d1d5db; background: #f8f9fc; }
 .kd-event-thumb {
   width: 48px; height: 48px; border-radius: 12px;
   object-fit: cover; flex-shrink: 0; background: #e8ecf4;
 }
-.kd-event-name { font-size: 16px; font-weight: 600; color: #1F1B16; }
-.kd-event-loc { font-size: 13px; color: #A39A8E; margin-top: 2px; }
+.kd-event-name { font-size: 16px; font-weight: 700; color: #111827; }
+.kd-event-loc { font-size: 13px; color: #9ca3af; margin-top: 2px; }
 
 /* ── 하단 ── */
 .kd-bottom-nav {
@@ -457,7 +459,7 @@ const css = `
 /* ── 로딩/에러 ── */
 .kd-center {
   min-height: 60vh; display: flex; align-items: center; justify-content: center;
-  color: #A39A8E; font-family: inherit; background: #fff;
+  color: #9ca3af; font-family: inherit; background: #fff;
 }
 @keyframes kd-dot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
 
@@ -649,7 +651,7 @@ export default function SessionDetail() {
         title="프로그램 상세"
         subtitle="프로그램의 상세 정보를 확인합니다"
         icon={<Tag size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
       />
       <main className="pdl-container">

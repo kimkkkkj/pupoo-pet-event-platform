@@ -72,7 +72,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -204,7 +204,7 @@ function SlidePanel({ item, initialForm, onSave, onClose, isEdit, saving, onDraf
           공개 범위{!isEdit ? <span style={{ color: ds.red, marginLeft: 3 }}>*</span> : null}
         </span>
         {isEdit ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: ds.ink4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: ds.ink4 }}>
             <Tag tone="neutral">{SCOPE_CHOICES.find((c) => c.id === form.scope)?.label || "전체"}</Tag>
             공개 범위는 등록 후에 바꿀 수 없어요.
           </div>
@@ -495,7 +495,7 @@ export default function Notice() {
             color: prefillExecution.supported ? ds.brandText : ds.red,
             borderRadius: 10,
             padding: "12px 14px",
-            fontSize: 12,
+            fontSize: 12.5,
             fontWeight: 600,
             lineHeight: 1.6,
           }}
@@ -537,7 +537,7 @@ export default function Notice() {
               checked={isAllSelected && rows.length > 0}
               onChange={toggleAll}
             />
-            <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+            <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
               공지사항
             </span>
             <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
@@ -546,8 +546,8 @@ export default function Notice() {
             {hasSelected && (
               <span
                 style={{
-                  fontSize: 12,
-                  fontWeight: 600,
+                  fontSize: 12.5,
+                  fontWeight: 700,
                   color: ds.brand,
                   background: `${ds.brand}0C`,
                   padding: "4px 10px",
@@ -669,8 +669,8 @@ export default function Notice() {
                 border: "none",
                 background: ds.brand,
                 color: "#fff",
-                fontSize: 12,
-                fontWeight: 600,
+                fontSize: 12.5,
+                fontWeight: 700,
                 cursor: "pointer",
                 fontFamily: ds.ff,
                 width: isMobile ? "100%" : "auto",
@@ -797,7 +797,7 @@ export default function Notice() {
                   )}
                   <span
                     style={{
-                      fontSize: 14,
+                      fontSize: 14.5,
                       fontWeight: 500,
                       color: ds.ink,
                       whiteSpace: isMobile ? "normal" : "nowrap",
@@ -810,7 +810,7 @@ export default function Notice() {
                   </span>
                 </div>
                 {!isMobile && (
-                  <span style={{ width: 96, flexShrink: 0, fontSize: 13, color: ds.ink3, textAlign: "right" }}>
+                  <span style={{ width: 96, flexShrink: 0, fontSize: 13.5, color: ds.ink3, textAlign: "right" }}>
                     {fmtDate(r.createdAt)}
                   </span>
                 )}
@@ -882,7 +882,7 @@ export default function Notice() {
                   background: i + 1 === page ? ds.brand : ds.card,
                   color: i + 1 === page ? "#fff" : ds.ink4,
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: "pointer",
                   fontFamily: ds.ff,
                   display: "flex",

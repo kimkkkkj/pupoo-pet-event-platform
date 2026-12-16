@@ -43,14 +43,14 @@ export default function FilePicker({
         }}
         onDragLeave={() => setIsDragOver(false)}
         style={{
-          border: `2px dashed ${isDragOver ? "#2563eb" : "#D3CABB"}`,
+          border: `2px dashed ${isDragOver ? "#2563eb" : "#cbd5e1"}`,
           background: isDragOver ? "#eff6ff" : "#fff",
           borderRadius: 10,
           padding: 16,
           cursor: disabled ? "not-allowed" : "pointer",
         }}
       >
-        <div style={{ fontSize: 14, color: "#4A4239" }}>{label}</div>
+        <div style={{ fontSize: 14, color: "#334155" }}>{label}</div>
       </div>
 
       <input
@@ -68,7 +68,7 @@ export default function FilePicker({
             <li key={item.id} style={{ marginBottom: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span>{item.file?.name}</span>
-                <span style={{ color: "#7B7266", fontSize: 12 }}>{item.status}</span>
+                <span style={{ color: "#64748b", fontSize: 12 }}>{item.status}</span>
                 {item.error ? <span style={{ color: "#b91c1c", fontSize: 12 }}>{item.error}</span> : null}
                 <button type="button" onClick={() => onRemove?.(item.id)}>
                   제거

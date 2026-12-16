@@ -221,7 +221,7 @@ export default function FindPassword() {
       </div>
 
       <style>{`
-        .fp-resend { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; color: #D3CABB; }
+        .fp-resend { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; color: #d1d5db; }
       `}</style>
     </AuthSplitLayout>
   );

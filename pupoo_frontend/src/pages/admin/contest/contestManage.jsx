@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Plus, X, Pencil, Trash2, ChevronLeft, Trophy, Users, Check, CalendarDays, MapPin, ImagePlus, BarChart3, Heart, Award, Crown, Dog, Camera, Star, Medal, AlertCircle, Info, Clock, AlertTriangle, RefreshCw, Play, Square } from "lucide-react";
+import { Plus, X, Pencil, Trash2, ChevronLeft, Trophy, Users, Check, CalendarDays, MapPin, ImagePlus, BarChart3, Heart, Award, Crown, Dog, Camera, Star, Medal, AlertCircle, Info, Clock, AlertTriangle } from "lucide-react";
 import ds, { statusMap } from "../shared/designTokens";
 import {
   resolveImageUrl,
@@ -36,7 +36,7 @@ const styles = `
 @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulseGlow{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.add-p-card{border:1.5px dashed rgba(255,255,255,0.14);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:260px;background:#19191B;transition:border-color .18s;}
+.add-p-card{border:1.5px dashed rgba(255,255,255,0.14);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:260px;background:#1F242A;transition:border-color .18s;}
 .add-p-card:hover{border-color:#0459F7 !important;}
 .add-p-card:hover .add-p-icon{background:#0459F7 !important;}
 .add-p-card:hover .add-p-label{color:#5B95FF !important;}
@@ -64,7 +64,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -212,7 +212,7 @@ function DarkImageUpload({
           <div
             style={{
               fontSize: 14,
-              fontWeight: 600,
+              fontWeight: 700,
               color: "#E5E7EB",
               marginBottom: 4,
             }}
@@ -243,7 +243,7 @@ function DarkImageUpload({
             style={{
               color: "#fff",
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               marginTop: 6,
             }}
           >
@@ -397,8 +397,8 @@ function ParticipantFormModal({ item, onSave, onClose, isEdit }) {
               border: `1.5px solid ${ds.line}`,
               background: ds.bg,
               color: ds.ink3,
-              fontSize: 13,
-              fontWeight: 600,
+              fontSize: 13.5,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
             }}
@@ -414,8 +414,8 @@ function ParticipantFormModal({ item, onSave, onClose, isEdit }) {
               border: "none",
               background: RED.primary,
               color: "#fff",
-              fontSize: 13,
-              fontWeight: 600,
+              fontSize: 13.5,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
             }}
@@ -492,13 +492,14 @@ function ContestCard({
     <div
       onClick={onClick}
       style={{
-        border: isSelected ? `1.5px solid ${ds.brand}` : `1px solid ${ds.line}`,
+        border: isSelected ? `2px solid #4F7FEF` : `1.5px solid #2E3A4E`,
         borderRadius: 12,
-        background: isSelected ? ds.raised : ds.card,
+        background: isSelected ? "#1A2540" : ds.card,
+        boxShadow: isSelected ? `0 0 0 3px #4F7FEF22` : "none",
         cursor: "pointer",
-        transition: `border-color 150ms ${ds.ease}, background-color 150ms ${ds.ease}`,
+        transition: "all .18s",
         overflow: "hidden",
-        opacity: isEnded ? 0.6 : 1,
+        opacity: isEnded ? 0.45 : 1,
       }}
     >
       {/* 상단 행 */}
@@ -529,7 +530,7 @@ function ContestCard({
           <div
             style={{
               fontSize: 14,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.ink,
               whiteSpace: compact ? "normal" : "nowrap",
               overflow: "hidden",
@@ -542,7 +543,7 @@ function ContestCard({
           </div>
           <div
             style={{
-              fontSize: 12,
+              fontSize: 12.5,
               color: "#A0A7B5",
               marginTop: 2,
               display: "flex",
@@ -567,8 +568,8 @@ function ContestCard({
             gap: 5,
             padding: "4px 12px",
             borderRadius: 100,
-            fontSize: 12,
-            fontWeight: 600,
+            fontSize: 12.5,
+            fontWeight: 700,
             background: badge.bg,
             color: badge.c,
             flexShrink: 0,
@@ -599,7 +600,7 @@ function ContestCard({
             justifyContent: compact ? "stretch" : "flex-end",
             gap: 6,
             padding: "7px 14px 10px",
-            borderTop: `1px solid ${ds.line}`,
+            borderTop: `1px solid #2E3A4E`,
             flexWrap: compact ? "wrap" : "nowrap",
           }}
         >
@@ -617,8 +618,8 @@ function ContestCard({
               background: "#232F45",
               border: "1px solid rgba(255,255,255,0.14)",
               color: "#A8B4CC",
-              fontSize: 12,
-              fontWeight: 600,
+              fontSize: 12.5,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               flex: compact ? "1 1 0" : "0 0 auto",
@@ -641,8 +642,8 @@ function ContestCard({
               background: RED.soft,
               border: `1px solid ${RED.border}`,
               color: RED.primary,
-              fontSize: 12,
-              fontWeight: 600,
+              fontSize: 12.5,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               flex: compact ? "1 1 0" : "0 0 auto",
@@ -669,6 +670,7 @@ function ParticipantCard({
   const pct = totalVotes > 0 ? Math.round((p.votes / totalVotes) * 100) : 0;
   const barPct = totalVotes > 0 ? (p.votes / totalVotes) * 100 : 0;
   const rankColor = RANK_COLORS[rank - 1] || "#94A3B8";
+  const rankEmoji = ["🥇", "🥈", "🥉"][rank - 1] ?? null;
 
   const statusStyle =
     p.status === "APPROVED"
@@ -676,35 +678,36 @@ function ParticipantCard({
           bg: "#0D2B1F",
           border: "#065F46",
           color: "#34D399",
-          label: "승인됨",
+          label: "승인됨 ✅",
         }
       : p.status === "REJECTED"
         ? {
             bg: "#2B0D0D",
             border: "#7F1D1D",
             color: "#F87171",
-            label: "반려됨",
+            label: "반려됨 ✕",
           }
         : {
             bg: "#2B2200",
             border: "#92400E",
             color: "#FCD34D",
-            label: "검토 중",
+            label: "검토 중 🔍",
           };
 
   return (
     <div
       style={{
-        background: ds.card,
+        background: "#151E2D",
         border:
           p.status === "APPROVED"
-            ? "1px solid #065F46"
+            ? "1.5px solid #065F46"
             : p.status === "REJECTED"
-              ? "1px solid #7F1D1D"
-              : `1px solid ${ds.line}`,
-        borderRadius: 14,
+              ? "1.5px solid #7F1D1D"
+              : "1.5px solid #2E3A4E",
+        borderRadius: 16,
         overflow: "hidden",
-        animation: `cardIn 400ms ${ds.ease} ${Math.min(rank - 1, 5) * 0.05}s both`,
+        animation: `cardIn .35s ease ${(rank - 1) * 0.07}s both`,
+        transition: "transform .18s, box-shadow .18s",
       }}
     >
       {/* 이미지 영역 */}
@@ -713,7 +716,7 @@ function ParticipantCard({
           width: "100%",
           aspectRatio: "1/1",
           position: "relative",
-          background: ds.sidebar,
+          background: "#0D1520",
         }}
       >
         {p.imageUrl ? (
@@ -733,35 +736,55 @@ function ParticipantCard({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              fontSize: 48,
             }}
           >
-            <Dog size={40} strokeWidth={1.5} color={ds.ink4} />
+            🐾
           </div>
         )}
-        {/* 순위 뱃지: 이모지 메달 대신 순위 숫자 (1~3위는 메달 색 점) */}
+        {/* 그라디언트 오버레이 */}
         <div
           style={{
             position: "absolute",
-            top: 12,
-            left: 12,
-            zIndex: 2,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            background: ds.sidebar,
-            border: `1px solid ${ds.line}`,
-            borderRadius: 6,
-            height: 24,
-            padding: "0 8px",
-            fontSize: 12,
-            fontWeight: 500,
-            color: ds.ink,
-            fontVariantNumeric: "tabular-nums",
+            inset: 0,
+            background:
+              "linear-gradient(180deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.6) 100%)",
+            pointerEvents: "none",
           }}
-        >
-          {rank <= 3 ? <span style={{ width: 6, height: 6, borderRadius: "50%", background: rankColor }} /> : null}
-          {rank}위
-        </div>
+        />
+
+        {/* 순위 뱃지 */}
+        {rankEmoji ? (
+          <div
+            style={{
+              position: "absolute",
+              top: 10,
+              left: 10,
+              fontSize: 20,
+              zIndex: 2,
+              filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))",
+            }}
+          >
+            {rankEmoji}
+          </div>
+        ) : (
+          <div
+            style={{
+              position: "absolute",
+              top: 10,
+              left: 10,
+              zIndex: 2,
+              background: "rgba(0,0,0,0.55)",
+              borderRadius: 8,
+              padding: "2px 8px",
+              fontSize: 12,
+              fontWeight: 700,
+              color: "#CBD5E1",
+            }}
+          >
+            #{rank}
+          </div>
+        )}
 
         {/* 상태 뱃지 */}
         <div
@@ -775,7 +798,7 @@ function ParticipantCard({
             borderRadius: 8,
             padding: "3px 9px",
             fontSize: 12,
-            fontWeight: 600,
+            fontWeight: 700,
             color: statusStyle.color,
           }}
         >
@@ -831,7 +854,7 @@ function ParticipantCard({
               borderRadius: 8,
               padding: "3px 9px",
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               color: "#fff",
             }}
           >
@@ -845,7 +868,7 @@ function ParticipantCard({
         <div
           style={{
             fontSize: 15,
-            fontWeight: 600,
+            fontWeight: 700,
             color: "#F1F5F9",
             marginBottom: 2,
             whiteSpace: "nowrap",
@@ -878,13 +901,13 @@ function ParticipantCard({
               }}
             >
               <span>득표율</span>
-              <span style={{ fontWeight: 600, color: rankColor }}>{pct}%</span>
+              <span style={{ fontWeight: 700, color: rankColor }}>{pct}%</span>
             </div>
             <div
               style={{
-                height: 4,
-                background: ds.raised,
-                borderRadius: 2,
+                height: 5,
+                background: "#1E293B",
+                borderRadius: 99,
                 overflow: "hidden",
               }}
             >
@@ -892,8 +915,9 @@ function ParticipantCard({
                 style={{
                   height: "100%",
                   width: `${barPct}%`,
-                  borderRadius: 2,
-                  background: rank === 1 ? ds.brand : ds.ink4,
+                  borderRadius: 99,
+                  background: `linear-gradient(90deg, ${rankColor}, ${rankColor}99)`,
+                  transition: "width .6s ease",
                 }}
               />
             </div>
@@ -916,11 +940,11 @@ function ParticipantCard({
                 background: "#065F46",
                 color: "#34D399",
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              <Check size={16} strokeWidth={1.5} /> 승인
+              ✅ 승인
             </button>
             <button
               onClick={(e) => {
@@ -935,11 +959,11 @@ function ParticipantCard({
                 background: "#2B0D0D",
                 color: "#F87171",
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              <X size={16} strokeWidth={1.5} /> 반려
+              ✕ 반려
             </button>
           </div>
         )}
@@ -950,11 +974,11 @@ function ParticipantCard({
               marginTop: 8,
               textAlign: "center",
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.amber,
             }}
           >
-            현재 1위
+            👑 1위
           </div>
         )}
       </div>
@@ -1369,7 +1393,7 @@ export default function ContestManage({
         { headers: authHeaders() },
       );
       showToast(
-        now ? "투표를 시작했어요" : "투표를 종료했어요",
+        now ? "🗳️ 투표가 시작되었습니다!" : "⏹️ 투표가 종료되었습니다.",
       );
       // 목록 새로고침 후 같은 콘테스트 다시 선택
       const eventId = selectedEvent?.eventId || selectedEvent?.id;
@@ -1596,7 +1620,7 @@ export default function ContestManage({
             <ChevronLeft size={16} strokeWidth={2.5} /> 행사 목록으로
           </button>
           <div>
-            <div style={{ fontSize: 17, fontWeight: 600, color: ds.ink }}>
+            <div style={{ fontSize: 17, fontWeight: 700, color: ds.ink }}>
               {selectedEvent.name}
             </div>
             <div style={{ fontSize: 12, color: ds.ink4 }}>
@@ -1616,7 +1640,7 @@ export default function ContestManage({
             background: RED.primary,
             color: "#fff",
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 700,
             cursor: "pointer",
             fontFamily: ds.ff,
             width: isMobile ? "100%" : "auto",
@@ -1675,7 +1699,7 @@ export default function ContestManage({
                 alignItems: "center",
                 gap: 8,
                 fontSize: 15,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink,
               }}
             >
@@ -1717,7 +1741,7 @@ export default function ContestManage({
                   <span
                     style={{
                       fontSize: 12,
-                      fontWeight: 600,
+                      fontWeight: 700,
                       color: ds.brand,
                       background: `${ds.brand}0C`,
                       padding: "3px 8px",
@@ -1836,7 +1860,11 @@ export default function ContestManage({
                 overflow: "hidden",
                 background: toPublicAssetUrl(selectedContest.imageUrl)
                   ? `url(${toPublicAssetUrl(selectedContest.imageUrl)}) center/cover no-repeat`
-                  : ds.card,
+                  : selectedContest.status === "active"
+                    ? "linear-gradient(135deg, #052e16 0%, #14532d 60%, #166534 100%)"
+                    : selectedContest.status === "ended"
+                      ? "linear-gradient(135deg, #111827 0%, #1f2937 100%)"
+                      : "linear-gradient(135deg, #0f172a 0%, #1e2d45 60%, #162032 100%)",
                 border: toPublicAssetUrl(selectedContest.imageUrl)
                   ? "none"
                   : "1px solid rgba(255,255,255,0.08)",
@@ -1849,8 +1877,23 @@ export default function ContestManage({
                   style={{
                     position: "absolute",
                     inset: 0,
-                    background: "rgba(0,0,0,0.55)",
+                    background:
+                      "linear-gradient(135deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.25) 100%)",
                     borderRadius: 14,
+                  }}
+                />
+              )}
+              {/* 이미지 없을 때 장식 원 */}
+              {!toPublicAssetUrl(selectedContest.imageUrl) && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: -50,
+                    right: -30,
+                    width: 160,
+                    height: 160,
+                    background: "rgba(255,255,255,0.06)",
+                    borderRadius: "50%",
                   }}
                 />
               )}
@@ -1873,7 +1916,7 @@ export default function ContestManage({
                     background: "rgba(255,255,255,0.18)",
                     borderRadius: 100,
                     fontSize: 12,
-                    fontWeight: 600,
+                    fontWeight: 700,
                     backdropFilter: "blur(4px)",
                   }}
                 >
@@ -1903,7 +1946,7 @@ export default function ContestManage({
               <div
                 style={{
                   fontSize: 22,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   position: "relative",
                   zIndex: 1,
                   display: "flex",
@@ -1978,7 +2021,7 @@ export default function ContestManage({
                 >
                   <Dog size={13} color={RED.dark} />
                 </div>
-                <span style={{ fontSize: 15, fontWeight: 600, color: ds.ink }}>
+                <span style={{ fontSize: 15, fontWeight: 700, color: ds.ink }}>
                   참가자 관리
                 </span>
                 <span
@@ -2005,21 +2048,18 @@ export default function ContestManage({
                   }}
                   title="새로고침"
                   style={{
-                    background: ds.raised,
-                    border: `1px solid ${ds.line}`,
-                    borderRadius: 6,
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid #2E3A4E",
+                    borderRadius: 7,
                     cursor: "pointer",
-                    color: ds.ink3,
-                    width: 28,
-                    height: 28,
-                    padding: 0,
+                    color: "#6B7A99",
+                    fontSize: 13,
+                    padding: "3px 8px",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
                   }}
-                  aria-label="참가자 새로고침"
                 >
-                  <RefreshCw size={16} strokeWidth={1.5} />
+                  🔄
                 </button>
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", width: isMobile ? "100%" : "auto" }}>
@@ -2028,42 +2068,42 @@ export default function ContestManage({
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 8,
-                    height: 36,
-                    padding: "0 16px",
-                    borderRadius: 8,
+                    gap: 6,
+                    padding: "8px 16px",
+                    borderRadius: 9,
                     border: "none",
-                    background: ds.brand,
+                    background: "linear-gradient(135deg,#3a4520,#059669)",
                     color: "#fff",
-                    fontSize: 13,
-                    fontWeight: 500,
+                    fontSize: 12.5,
+                    fontWeight: 700,
                     cursor: "pointer",
+                    boxShadow: "0 2px 8px rgba(16,185,129,.3)",
                     flex: isMobile ? "1 1 0" : "0 0 auto",
                     justifyContent: "center",
                   }}
                 >
-                  <Play size={16} strokeWidth={1.5} /> 투표 시작
+                  ▶ 투표 시작
                 </button>
                 <button
                   onClick={() => handleVoteStart(false)}
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 8,
-                    height: 36,
-                    padding: "0 16px",
-                    borderRadius: 8,
-                    border: `1px solid ${ds.line}`,
-                    background: ds.raised,
-                    color: ds.ink,
-                    fontSize: 13,
-                    fontWeight: 500,
+                    gap: 6,
+                    padding: "8px 16px",
+                    borderRadius: 9,
+                    border: "none",
+                    background: "linear-gradient(135deg,#6366f1,#4f46e5)",
+                    color: "#fff",
+                    fontSize: 12.5,
+                    fontWeight: 700,
                     cursor: "pointer",
+                    boxShadow: "0 2px 8px rgba(99,102,241,.3)",
                     flex: isMobile ? "1 1 0" : "0 0 auto",
                     justifyContent: "center",
                   }}
                 >
-                  <Square size={16} strokeWidth={1.5} /> 투표 종료
+                  ⏹ 투표 종료
                 </button>
               </div>
             </div>
@@ -2146,7 +2186,7 @@ export default function ContestManage({
               >
                 <ChevronLeft size={22} color={RED.primary} />
               </div>
-              <div style={{ fontSize: 15, fontWeight: 600, color: ds.ink3 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: ds.ink3 }}>
                 콘테스트를 선택하세요
               </div>
               <div style={{ fontSize: 13, color: ds.ink4, marginTop: 4 }}>

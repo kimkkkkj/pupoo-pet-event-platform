@@ -140,10 +140,12 @@ const css = `
 }
 .op-hero>*:not(.op-hero-video):not(.op-hero-overlay){position:relative;z-index:2;}
 .op-hero-over{
-  font-size:17px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:16px;
+  font-size:17px;font-weight:600;color:rgba(255,255,255,.7);
+  letter-spacing:-.01em;margin-bottom:16px;
 }
 .op-hero h1{
-  font-size:clamp(60px,10vw,120px);font-weight:600;line-height:1.05;margin:0;
+  font-size:clamp(60px,10vw,120px);font-weight:900;
+  letter-spacing:-.04em;line-height:1.05;margin:0;
   color:#fff;
 }
 .op-hero p{
@@ -154,7 +156,7 @@ const css = `
 .op-scroll-hint{
   margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:8px;
 }
-.op-scroll-wheel{animation: none}
+.op-scroll-wheel{animation:op-wheel 1.6s ease infinite}
 @keyframes op-wheel{0%{transform:translateY(0);opacity:1}60%{transform:translateY(10px);opacity:0}61%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
 
 /* ── DARK SECTION ── */
@@ -188,7 +190,7 @@ const css = `
   border-radius:20px;
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  font-size:15px;color:#6B6257;font-weight:500;
+  font-size:15px;color:#666;font-weight:500;
 }
 .op-hscroll-caption{
   margin-top:16px;
@@ -204,7 +206,8 @@ const css = `
   text-align:center;
 }
 .op-section h2{
-  font-size:clamp(48px,7vw,96px);font-weight:600;line-height:1.08;margin:0 0 24px;
+  font-size:clamp(48px,7vw,96px);font-weight:900;
+  letter-spacing:-.04em;line-height:1.08;margin:0 0 24px;
   color:#f5f5f7;
 }
 .op-section .op-sub{
@@ -227,7 +230,8 @@ const css = `
   margin-bottom:8px;letter-spacing:.02em;
 }
 .op-stat-val{
-  font-size:clamp(36px,5vw,64px);font-weight:600;color:#f5f5f7;line-height:1.1;
+  font-size:clamp(36px,5vw,64px);font-weight:900;
+  letter-spacing:-.04em;color:#f5f5f7;line-height:1.1;
 }
 .op-stat-desc{
   font-size:clamp(13px,1.1vw,15px);font-weight:400;
@@ -246,10 +250,12 @@ const css = `
   padding:clamp(36px,4vw,52px) clamp(32px,3vw,44px);
 }
 .op-step-num{
-  font-size:12px;font-weight:600;color:#86868b;margin-bottom:16px;
+  font-size:12px;font-weight:600;color:#86868b;
+  letter-spacing:.08em;margin-bottom:16px;text-transform:uppercase;
 }
 .op-step-title{
-  font-size:clamp(24px,2.8vw,36px);font-weight:600;color:#f5f5f7;margin-bottom:12px;
+  font-size:clamp(24px,2.8vw,36px);font-weight:800;
+  letter-spacing:-.03em;color:#f5f5f7;margin-bottom:12px;
 }
 .op-step-desc{
   font-size:clamp(14px,1.2vw,17px);font-weight:400;
@@ -262,17 +268,18 @@ const css = `
   padding:clamp(80px,10vw,160px) clamp(24px,5vw,80px);
 }
 .op-rules h2{
-  font-size:clamp(40px,6vw,72px);font-weight:600;margin:0 0 clamp(40px,5vw,72px);
+  font-size:clamp(40px,6vw,72px);font-weight:900;
+  letter-spacing:-.04em;margin:0 0 clamp(40px,5vw,72px);
   color:#f5f5f7;text-align:center;
 }
 .op-rule{
   padding:clamp(20px,2.5vw,32px) 0;
-  border-top:1px solid #3A342C;
+  border-top:1px solid #333;
   display:flex;gap:clamp(20px,4vw,56px);align-items:baseline;
 }
-.op-rule:last-child{border-bottom:1px solid #3A342C}
+.op-rule:last-child{border-bottom:1px solid #333}
 .op-rule-t{
-  font-size:clamp(16px,1.4vw,21px);font-weight:600;
+  font-size:clamp(16px,1.4vw,21px);font-weight:700;
   color:#f5f5f7;min-width:clamp(120px,14vw,200px);flex-shrink:0;
 }
 .op-rule-d{
@@ -288,7 +295,7 @@ const css = `
 }
 .op-notice p{
   font-size:clamp(14px,1.2vw,17px);font-weight:400;
-  color:#5E554A;line-height:1.8;max-width:500px;margin:0 auto;
+  color:#555;line-height:1.8;max-width:500px;margin:0 auto;
 }
 
 @media(max-width:734px){

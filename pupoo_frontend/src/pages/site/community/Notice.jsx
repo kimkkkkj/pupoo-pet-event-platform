@@ -120,13 +120,13 @@ export default function Notice() {
         title="공지사항"
         subtitle="중요한 행사와 서비스 소식을 확인해 보세요."
         icon={<Megaphone size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={COMMUNITY_CATEGORIES}
         currentPath="/community/notice"
         onNavigate={(path) => navigate(path)}
       />
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#A39A8E;font-size:13px;font-weight:500;}`}</style>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#9ca3af;font-size:13px;font-weight:500;}`}</style>
       <main
         style={{
           width: isMobile
@@ -136,7 +136,7 @@ export default function Notice() {
               : "min(1400px, calc(100% - 40px))",
           margin: "0 auto",
           padding: isMobile ? "20px 0 40px" : isTablet ? "28px 0 52px" : "40px 0 64px",
-          fontFamily: "var(--font-sans)",
+          fontFamily: "'Noto Sans KR', sans-serif",
         }}
       >
         <div
@@ -150,7 +150,7 @@ export default function Notice() {
             gap: isMobile ? 12 : 8,
           }}
         >
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#5E554A" }}>총 {totalFromApi}개</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#555" }}>총 {totalFromApi}개</span>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, width: isMobile ? "100%" : "auto" }}>
             <div
@@ -172,12 +172,12 @@ export default function Notice() {
                 <button
                   type="button"
                   onClick={() => setScopeDdOpen((v) => !v)}
-                  style={{ height: 40, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: 40, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <ListFilter size={14} style={{ color: "#A39A8E" }} />
+                  <ListFilter size={14} style={{ color: "#9ca3af" }} />
                   {currentScopeLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: scopeDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: scopeDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {scopeDdOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SCOPE_OPTIONS.map((option) => (
@@ -185,11 +185,11 @@ export default function Notice() {
                         key={option.key}
                         type="button"
                         onClick={() => { setScopeKey(option.key); setScopeDdOpen(false); setPage(1); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: scopeKey === option.key ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: scopeKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: scopeKey === option.key ? "#111827" : "#6b7280", fontSize: 13, fontWeight: scopeKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <ListFilter size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <ListFilter size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -204,12 +204,12 @@ export default function Notice() {
                 <button
                   type="button"
                   onClick={() => setSortMenuOpen((prev) => !prev)}
-                  style={{ height: 40, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: 40, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />
+                  <SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />
                   {currentSortLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -217,11 +217,11 @@ export default function Notice() {
                         key={option.key}
                         type="button"
                         onClick={() => { setSortKey(option.key); setSortMenuOpen(false); setPage(1); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -241,7 +241,7 @@ export default function Notice() {
                     left: 14,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#A39A8E",
+                    color: "#9ca3af",
                     pointerEvents: "none",
                   }}
                 />
@@ -265,7 +265,7 @@ export default function Notice() {
                     height: isMobile ? 48 : 48,
                     fontSize: 13,
                     fontWeight: 500,
-                    color: "#1F1B16",
+                    color: "#111827",
                     outline: "none",
                     width: isMobile ? "100%" : 280,
                   }}

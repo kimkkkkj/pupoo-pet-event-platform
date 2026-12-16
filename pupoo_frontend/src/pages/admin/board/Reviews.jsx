@@ -116,7 +116,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
             <h3
               style={{
                 fontSize: 17,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink,
                 margin: 0,
                 lineHeight: 1.4,
@@ -197,7 +197,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
             <span
               style={{
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink4,
                 marginBottom: 8,
                 display: "block",
@@ -211,7 +211,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
                 background: ds.bg,
                 borderRadius: 10,
                 border: "1px solid #F0F0F5",
-                fontSize: 13,
+                fontSize: 13.5,
                 color: ds.ink2,
                 lineHeight: 1.7,
                 whiteSpace: "pre-wrap",
@@ -231,7 +231,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
               borderRadius: 8,
               background: ds.redSoft,
               color: ds.red,
-              fontSize: 12,
+              fontSize: 12.5,
               fontWeight: 600,
               marginBottom: 20,
               display: "flex",
@@ -262,7 +262,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
                 borderRadius: 8,
                 border: `1px solid ${ds.line}`,
                 background: ds.card,
-                fontSize: 12,
+                fontSize: 12.5,
                 fontWeight: 600,
                 cursor: "pointer",
                 fontFamily: ds.ff,
@@ -282,7 +282,7 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
                 borderRadius: 8,
                 border: `1px solid ${ds.line}`,
                 background: ds.card,
-                fontSize: 12,
+                fontSize: 12.5,
                 fontWeight: 600,
                 cursor: "pointer",
                 fontFamily: ds.ff,
@@ -303,8 +303,8 @@ function DetailModal({ item, onClose, onBlind, onRestore, onDelete }) {
               border: "none",
               background: ds.red,
               color: "#fff",
-              fontSize: 12,
-              fontWeight: 600,
+              fontSize: 12.5,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               display: "flex",
@@ -689,8 +689,9 @@ export default function Reviews() {
               <div
                 style={{
                   fontSize: 22,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.ink,
+                  letterSpacing: -0.5,
                   lineHeight: 1.2,
                 }}
               >
@@ -724,7 +725,7 @@ export default function Reviews() {
             <h3
               style={{
                 fontSize: 15,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink,
                 margin: 0,
               }}
@@ -761,7 +762,7 @@ export default function Reviews() {
                   border: "none",
                   background: "none",
                   outline: "none",
-                  fontSize: 12,
+                  fontSize: 12.5,
                   color: ds.ink,
                   fontFamily: ds.ff,
                   width: 160,
@@ -858,7 +859,7 @@ export default function Reviews() {
               borderRadius: 8,
               background: ds.amberSoft,
               color: ds.amber,
-              fontSize: 12,
+              fontSize: 12.5,
               fontWeight: 600,
               display: "flex",
               alignItems: "center",
@@ -915,7 +916,7 @@ export default function Reviews() {
                         style={{
                           padding: "10px 14px",
                           fontSize: 12,
-                          fontWeight: 600,
+                          fontWeight: 700,
                           color: ds.ink4,
                           textAlign: h.align || "left",
                           background: ds.bg,
@@ -971,7 +972,7 @@ export default function Reviews() {
                           style={{
                             padding: "12px 14px",
                             fontSize: 13,
-                            fontWeight: 600,
+                            fontWeight: 700,
                             color: ds.ink,
                             whiteSpace: "nowrap",
                           }}
@@ -1013,7 +1014,7 @@ export default function Reviews() {
                         <td
                           style={{
                             padding: "12px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink4,
                             whiteSpace: "nowrap",
                             fontVariantNumeric: "tabular-nums",
@@ -1024,7 +1025,7 @@ export default function Reviews() {
                         <td
                           style={{
                             padding: "12px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink4,
                             textAlign: "right",
                             fontVariantNumeric: "tabular-nums",
@@ -1035,7 +1036,7 @@ export default function Reviews() {
                         <td
                           style={{
                             padding: "12px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             textAlign: "right",
                             fontWeight: r.totalReportCount > 0 ? 700 : 400,
                             color: r.totalReportCount > 0 ? ds.red : ds.ink4,

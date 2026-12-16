@@ -59,7 +59,7 @@ function CustomSelect({ value, onChange, options, disabled, placeholder, style }
 function HintBanner({ icon: Icon, children, variant = "default" }) {
   const bg = variant === "success" ? "#f0fdf4" : variant === "warn" ? "#fefce8" : "#f8f8fc";
   const border = variant === "success" ? "#bbf7d0" : variant === "warn" ? "#fef08a" : "#e8e6f0";
-  const color = variant === "success" ? "#15803d" : variant === "warn" ? "#a16207" : "#5E554A";
+  const color = variant === "success" ? "#15803d" : variant === "warn" ? "#a16207" : "#555";
   const iconColor = variant === "success" ? "#22c55e" : variant === "warn" ? "#eab308" : "#90C450";
   return (
     <div className="hint-banner" style={{ background: bg, borderColor: border, color }}>
@@ -91,17 +91,17 @@ const styles = `
   .signup-inner { padding: calc(var(--pupoo-site-header-offset, 92px) + 44px) 24px 96px; }
   .signup-wrap {
     max-width: 760px; margin: 0 auto;
-    font-family: var(--font-sans);
-    color: #3A342C; font-size: 16px;
+    font-family: 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    color: #333; font-size: 16px;
   }
 
   /* ── Title ── */
   .signup-title {
-    font-size: 34px; font-weight: 600; color: #1F1B16;
-    text-align: center; margin: 0 0 10px;
+    font-size: 34px; font-weight: 800; color: #111827;
+    text-align: center; margin: 0 0 10px; letter-spacing: -0.03em;
   }
   .signup-desc {
-    font-size: 15px; color: #7B7266; text-align: center;
+    font-size: 15.5px; color: #6b7280; text-align: center;
     margin: 0 0 36px; line-height: 1.6;
   }
 
@@ -111,16 +111,16 @@ const styles = `
   .step-num {
     width: 46px; height: 46px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #fff; color: #c0c5cc; transition: color 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s, transform 0.3s;
-    border: 1.5px solid #E4DDD0;
+    background: #fff; color: #c0c5cc; transition: all 0.3s;
+    border: 1.5px solid #e5e7eb;
   }
-  .step-num.active { background: #90C450; color: #1F1B16; border-color: #6FA436; box-shadow: 0 0 0 5px rgba(144, 196, 80, 0.2); }
+  .step-num.active { background: #6FA436; color: #fff; border-color: #6FA436; box-shadow: 0 0 0 5px rgba(144, 196, 80, 0.2); }
   .step-num.done   { background: #e3f0d2; color: #4d7a1f; border-color: #e3f0d2; }
-  .step-txt { font-size: 13px; color: #A39A8E; font-weight: 600; transition: color 0.3s; }
-  .step-txt.active { color: #1F1B16; font-weight: 600; }
-  .step-txt.done   { color: #4A7A1E; }
+  .step-txt { font-size: 13.5px; color: #9ca3af; font-weight: 600; transition: color 0.3s; }
+  .step-txt.active { color: #111827; font-weight: 800; }
+  .step-txt.done   { color: #5E8F2A; }
   .step-line {
-    width: 56px; height: 2px; background: #E4DDD0; border-radius: 2px;
+    width: 56px; height: 2px; background: #e5e7eb; border-radius: 2px;
     margin: 0 4px 30px; transition: background 0.3s;
   }
   .step-line.done { background: #90C450; }
@@ -128,13 +128,13 @@ const styles = `
   /* ── Card ── */
   .card-panel {
     background: #fff; border-radius: 24px; padding: 40px 44px; margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    box-shadow: 0 20px 60px rgba(40, 60, 20, 0.08), 0 4px 14px rgba(0, 0, 0, 0.03);
   }
 
   /* ── Section ── */
   .section-divider { border: none; border-top: 1px solid #eceef1; margin: 32px 0; }
   .section-label {
-    font-size: 20px; font-weight: 600; color: #1F1B16;
+    font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.02em;
     margin-bottom: 20px; padding-bottom: 16px;
     border-bottom: 1px solid #eceef1;
     display: flex; align-items: center; gap: 10px;
@@ -144,12 +144,12 @@ const styles = `
   .field { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
   .field-label {
     display: flex; align-items: center; gap: 4px;
-    font-size: 14px; font-weight: 600; color: #4A4239;
+    font-size: 14px; font-weight: 700; color: #374151;
     flex-shrink: 0;
   }
   .field-label .req { color: #6FA436; font-size: 14px; }
   .field-body { width: 100%; min-width: 0; }
-  .field-helper { margin-top: 10px; font-size: 13px; color: #A39A8E; line-height: 1.5; }
+  .field-helper { margin-top: 10px; font-size: 13px; color: #9ca3af; line-height: 1.5; }
 
   /* ── Hint banner ── */
   .hint-banner {
@@ -162,31 +162,31 @@ const styles = `
   /* ── Input ── */
   .fi {
     width: 100%; height: 54px;
-    border: 1.5px solid #E4DDD0; border-radius: 14px;
-    padding: 0 16px; font-size: 16px; color: #1F1B16;
+    border: 1.5px solid #e5e7eb; border-radius: 14px;
+    padding: 0 16px; font-size: 16px; color: #111827;
     outline: none; background: #fafbfa;
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; font-family: inherit;
     box-sizing: border-box;
   }
   .fi:focus { border-color: #90C450; background: #fff; box-shadow: 0 0 0 4px rgba(144, 196, 80, 0.16); }
   .fi::placeholder { color: #b0b6bf; font-size: 15px; }
-  .fi:disabled { background: #EFE9DF; color: #A39A8E; }
+  .fi:disabled { background: #f3f4f6; color: #9ca3af; }
 
   /* ── Custom Select ── */
   .cselect-wrap { position: relative; display: inline-block; }
   .cselect-trigger {
     display: flex; align-items: center; justify-content: space-between;
     gap: 10px; height: 54px; min-width: 110px; padding: 0 16px;
-    border: 1.5px solid #E4DDD0; border-radius: 14px;
+    border: 1.5px solid #e5e7eb; border-radius: 14px;
     background: #fafbfa; cursor: pointer; font-family: inherit;
-    font-size: 15px; font-weight: 600; color: #1F1B16;
-    outline: none; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; box-sizing: border-box;
+    font-size: 15px; font-weight: 600; color: #111827;
+    outline: none; transition: all 0.15s; box-sizing: border-box;
   }
-  .cselect-trigger:hover { border-color: #D3CABB; }
+  .cselect-trigger:hover { border-color: #d1d5db; }
   .cselect-trigger.open { border-color: #90C450; background: #fff; box-shadow: 0 0 0 4px rgba(144, 196, 80, 0.16); }
-  .cselect-trigger:disabled { background: #EFE9DF; color: #A39A8E; cursor: not-allowed; }
+  .cselect-trigger:disabled { background: #f3f4f6; color: #9ca3af; cursor: not-allowed; }
   .cselect-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cselect-arrow { flex-shrink: 0; transition: transform 0.15s ease; color: #A39A8E; }
+  .cselect-arrow { flex-shrink: 0; transition: transform 0.15s ease; color: #9ca3af; }
   .cselect-menu {
     position: absolute; top: calc(100% + 6px); left: 0;
     min-width: 100%; background: #fff; border-radius: 14px;
@@ -197,22 +197,22 @@ const styles = `
   @keyframes cselect-in { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
   .cselect-option {
     display: block; width: 100%; padding: 11px 14px; border-radius: 10px;
-    border: none; background: none; color: #5E554A;
-    font-size: 14px; font-weight: 500; cursor: pointer;
+    border: none; background: none; color: #4b5563;
+    font-size: 14.5px; font-weight: 500; cursor: pointer;
     text-align: left; font-family: inherit; transition: background 0.1s;
   }
   .cselect-option:hover { background: #f4f8ee; }
-  .cselect-option.active { color: #4d7a1f; font-weight: 600; background: #f4f8ee; }
+  .cselect-option.active { color: #4d7a1f; font-weight: 800; background: #f4f8ee; }
 
   /* ── Side button (중복확인 등) ── */
   .btn-addr {
-    height: 54px; padding: 0 22px; background: #fff; color: #4A7A1E;
-    border: 1.5px solid #90C450; border-radius: 14px; font-size: 15px; font-weight: 600;
+    height: 54px; padding: 0 22px; background: #fff; color: #5E8F2A;
+    border: 1.5px solid #90C450; border-radius: 14px; font-size: 15px; font-weight: 700;
     cursor: pointer; white-space: nowrap; font-family: inherit;
     transition: background 0.15s; flex-shrink: 0;
   }
   .btn-addr:hover { background: #f4f8ee; }
-  .btn-addr:disabled { color: #A39A8E; border-color: #E4DDD0; background: #EFE9DF; cursor: not-allowed; }
+  .btn-addr:disabled { color: #9ca3af; border-color: #e5e7eb; background: #f3f4f6; cursor: not-allowed; }
 
   /* ── Pet ── */
   .pet-card {
@@ -223,22 +223,22 @@ const styles = `
     display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
   }
   .pet-card-title {
-    font-size: 15px; font-weight: 600; color: #1F1B16;
+    font-size: 15.5px; font-weight: 800; color: #111827;
     display: flex; align-items: center; gap: 8px;
   }
   .pet-card-btns { display: flex; gap: 6px; }
   .pet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pet-grid .fi { height: 50px; font-size: 15px; background: #fff; }
-  .pet-grid .cselect-trigger { width: 100%; height: 50px; font-size: 14px; min-width: 100px; background: #fff; }
+  .pet-grid .cselect-trigger { width: 100%; height: 50px; font-size: 14.5px; min-width: 100px; background: #fff; }
   .btn-pet-circle {
     width: 34px; height: 34px; border: none; border-radius: 50%;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
     transition: background 0.15s; color: #fff;
   }
-  .btn-pet-add { background: #90C450; }
-  .btn-pet-add:hover { background: #7FB23F; }
-  .btn-pet-del { background: #D3CABB; }
-  .btn-pet-del:hover { background: #A39A8E; }
+  .btn-pet-add { background: #6FA436; }
+  .btn-pet-add:hover { background: #5E8F2A; }
+  .btn-pet-del { background: #d1d5db; }
+  .btn-pet-del:hover { background: #9ca3af; }
   .btn-pet-del:disabled { opacity: 0.4; cursor: not-allowed; }
 
   /* ── Verify ── */
@@ -248,12 +248,12 @@ const styles = `
     background: #eef6e4; display: flex; align-items: center;
     justify-content: center; margin: 0 auto 22px;
   }
-  .verify-title { font-size: 26px; font-weight: 600; color: #1F1B16; margin-bottom: 12px; }
-  .verify-desc { font-size: 16px; color: #8C8378; margin-bottom: 40px; line-height: 1.7; }
+  .verify-title { font-size: 26px; font-weight: 800; color: #111; margin-bottom: 12px; }
+  .verify-desc { font-size: 16px; color: #888; margin-bottom: 40px; line-height: 1.7; }
   .verify-input-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; }
   .verify-input-row .fi {
     max-width: 300px; text-align: center; font-size: 26px;
-    letter-spacing: 12px; font-weight: 600; height: 62px;
+    letter-spacing: 12px; font-weight: 700; height: 62px;
   }
 
   /* ── OTP 6-digit boxes ── */
@@ -262,28 +262,28 @@ const styles = `
     margin: 32px auto 28px; max-width: 420px;
   }
   .otp-digit-box {
-    width: 58px; height: 66px; border: 1.5px solid #E4DDD0;
+    width: 58px; height: 66px; border: 1.5px solid #e5e7eb;
     border-radius: 14px; background: #fafbfa;
-    text-align: center; font-size: 28px; font-weight: 600;
-    color: #1F1B16; caret-color: #6FA436;
+    text-align: center; font-size: 28px; font-weight: 800;
+    color: #111827; caret-color: #6FA436;
     outline: none; transition: border-color .15s, box-shadow .15s;
   }
   .otp-digit-box:focus {
     border-color: #90C450; box-shadow: 0 0 0 4px rgba(144, 196, 80, 0.16);
     background: #fff;
   }
-  .otp-digit-box::placeholder { color: #D3CABB; font-weight: 400; }
+  .otp-digit-box::placeholder { color: #ccc; font-weight: 400; }
 
   /* ── Countdown ── */
   .countdown-bar {
     display: flex; align-items: center; justify-content: center;
     gap: 8px; padding: 14px 24px; border-radius: 10px;
     background: #f8f8fc; border: 1px solid #e8e6f0;
-    font-size: 15px; font-weight: 600; color: #5E554A;
+    font-size: 15px; font-weight: 600; color: #555;
     margin-bottom: 24px;
   }
   .countdown-bar .count-num {
-    font-size: 22px; font-weight: 600; color: #4A7A1E;
+    font-size: 22px; font-weight: 800; color: #90C450;
     font-variant-numeric: tabular-nums;
   }
 
@@ -291,15 +291,15 @@ const styles = `
   .info-summary {
     display: flex; flex-wrap: wrap; gap: 14px 32px;
     justify-content: center;
-    background: #fafbfc; border: 1px solid #EFE9DF;
+    background: #fafbfc; border: 1px solid #eee;
     border-radius: 12px; padding: 20px 28px;
     margin-bottom: 28px; font-size: 14px;
   }
   .info-summary-item {
-    display: inline-flex; align-items: center; gap: 8px; color: #4A4239;
+    display: inline-flex; align-items: center; gap: 8px; color: #444;
   }
   .info-summary-item b {
-    color: #8C8378; font-weight: 500; font-size: 13px;
+    color: #888; font-weight: 500; font-size: 13px;
   }
   .info-summary-item .info-val {
     background: #eef3ed; color: #1a2d16; font-weight: 600;
@@ -311,28 +311,28 @@ const styles = `
   .btn-row { display: flex; gap: 12px; margin-top: 28px; justify-content: center; }
   .btn-primary {
     flex: 1; height: 58px; padding: 0 24px;
-    background: #90C450; color: #1F1B16; border: none; border-radius: 14px;
-    font-size: 17px; font-weight: 600; cursor: pointer;
+    background: #6FA436; color: #fff; border: none; border-radius: 14px;
+    font-size: 17px; font-weight: 800; cursor: pointer;
     transition: background 0.15s, box-shadow 0.15s; font-family: inherit;
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    box-sizing: border-box; box-shadow: 0 10px 24px rgba(111, 164, 54, 0.26);
   }
-  .btn-primary:hover { background: #7FB23F; }
-  .btn-primary:disabled { background: #E4DDD0; color: #A39A8E; box-shadow: none; cursor: not-allowed; }
+  .btn-primary:hover { background: #5E8F2A; }
+  .btn-primary:disabled { background: #e5e7eb; color: #9ca3af; box-shadow: none; cursor: not-allowed; }
   .btn-outline {
     flex: 0 0 34%; height: 58px; padding: 0 24px;
-    background: #fff; color: #5E554A; border: 1.5px solid #E4DDD0;
-    border-radius: 14px; font-size: 16px; font-weight: 600;
-    cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; font-family: inherit;
+    background: #fff; color: #4b5563; border: 1.5px solid #e5e7eb;
+    border-radius: 14px; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
     display: flex; align-items: center; justify-content: center; gap: 8px;
     box-sizing: border-box;
   }
-  .btn-outline:hover { background: #F7F4EE; border-color: #D3CABB; }
+  .btn-outline:hover { background: #f9fafb; border-color: #d1d5db; }
   .btn-text-link {
-    background: none; border: none; color: #7B7266; font-size: 14px;
+    background: none; border: none; color: #6b7280; font-size: 14px;
     cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; font-family: inherit;
   }
-  .btn-text-link:hover { color: #1F1B16; }
+  .btn-text-link:hover { color: #111827; }
 
   .error-text {
     display: flex; align-items: flex-start; gap: 8px;
@@ -359,54 +359,54 @@ const styles = `
     display: flex; align-items: flex-start; gap: 12px;
     background: #f4f8ee; border: 1px solid #e3f0d2;
     border-radius: 18px; padding: 18px 22px;
-    margin-bottom: 20px; font-size: 14px; color: #5E554A; line-height: 1.75;
+    margin-bottom: 20px; font-size: 14.5px; color: #4b5563; line-height: 1.75;
   }
-  .notice-box b { color: #1F1B16; font-weight: 600; }
+  .notice-box b { color: #111827; font-weight: 700; }
 
   /* ── Terms ── */
   .terms-all {
     display: flex; align-items: center; gap: 14px;
-    padding: 20px 22px; background: #fafbfa; border: 1.5px solid #E4DDD0;
+    padding: 20px 22px; background: #fafbfa; border: 1.5px solid #e5e7eb;
     border-radius: 16px; margin-bottom: 12px; cursor: pointer;
     transition: border-color 0.15s, background 0.15s;
   }
   .terms-all:hover { border-color: #c9ddb0; }
   .terms-all.checked { background: #f4f8ee; border-color: #90C450; }
-  .terms-all label { font-size: 17px; font-weight: 600; color: #1F1B16; cursor: pointer; }
+  .terms-all label { font-size: 17px; font-weight: 800; color: #111827; cursor: pointer; }
   .terms-item { padding: 16px 4px; border-bottom: 1px solid #f1f3f5; }
   .terms-item:last-child { border-bottom: none; }
   .terms-item-head { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-  .terms-item-head label { font-size: 15px; font-weight: 500; color: #4A4239; cursor: pointer; flex: 1; }
-  .terms-item-head .terms-tag { font-size: 14px; font-weight: 600; color: #4A7A1E; }
-  .terms-item-head .terms-tag-opt { font-size: 14px; font-weight: 500; color: #A39A8E; }
+  .terms-item-head label { font-size: 15.5px; font-weight: 500; color: #374151; cursor: pointer; flex: 1; }
+  .terms-item-head .terms-tag { font-size: 14px; font-weight: 700; color: #5E8F2A; }
+  .terms-item-head .terms-tag-opt { font-size: 14px; font-weight: 500; color: #9ca3af; }
   .btn-terms-view {
     padding: 7px 14px; font-size: 13px; font-weight: 600;
-    color: #7B7266; background: #fff; border: 1px solid #E4DDD0;
+    color: #6b7280; background: #fff; border: 1px solid #e5e7eb;
     border-radius: 999px; cursor: pointer; white-space: nowrap;
-    font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; flex-shrink: 0;
+    font-family: inherit; transition: all 0.15s; flex-shrink: 0;
   }
-  .btn-terms-view:hover { color: #1F1B16; border-color: #D3CABB; }
+  .btn-terms-view:hover { color: #111827; border-color: #d1d5db; }
   .terms-box {
     background: #fafbfa; border: 1px solid #eef0ea; border-radius: 12px;
     padding: 20px 22px; max-height: 200px; overflow-y: auto;
-    font-size: 13px; color: #5E554A; line-height: 1.9; margin-top: 12px;
+    font-size: 13px; color: #555; line-height: 1.9; margin-top: 12px;
   }
-  .terms-box h4 { font-size: 13px; font-weight: 600; color: #3A342C; margin: 16px 0 6px 0; }
+  .terms-box h4 { font-size: 13px; font-weight: 700; color: #333; margin: 16px 0 6px 0; }
   .terms-box h4:first-child { margin-top: 0; }
   .terms-checkbox {
     appearance: none; -webkit-appearance: none;
-    width: 24px; height: 24px; border: 2px solid #D3CABB;
+    width: 24px; height: 24px; border: 2px solid #d1d5db;
     border-radius: 50%; cursor: pointer; flex-shrink: 0;
-    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; background: #fff;
+    transition: all 0.15s; background: #fff;
   }
   .terms-checkbox:checked {
-    border-color: #6FA436; background: #90C450;
+    border-color: #6FA436; background: #6FA436;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 12 10 16 18 8'/%3E%3C/svg%3E");
     background-size: 16px; background-position: center; background-repeat: no-repeat;
   }
-  .terms-helper { margin: 16px 0 0; padding: 0 4px; font-size: 12px; color: #A39A8E; line-height: 1.8; }
+  .terms-helper { margin: 16px 0 0; padding: 0 4px; font-size: 12.5px; color: #9ca3af; line-height: 1.8; }
   .terms-helper li { list-style: none; padding-left: 12px; position: relative; }
-  .terms-helper li::before { content: '·'; position: absolute; left: 0; color: #D3CABB; }
+  .terms-helper li::before { content: '·'; position: absolute; left: 0; color: #ccc; }
 
   /* ── Responsive ── */
   @media (max-width: 900px) {
@@ -433,8 +433,8 @@ const styles = `
     .btn-addr { height: 50px; padding: 0 16px; font-size: 14px; }
     .btn-row { flex-direction: column-reverse; gap: 10px; margin-top: 20px; }
     .btn-primary, .btn-outline { flex: none; width: 100%; height: 54px; font-size: 16px; }
-    .hint-banner { font-size: 12px; padding: 8px 12px; }
-    .notice-box { padding: 14px 16px; font-size: 13px; }
+    .hint-banner { font-size: 12.5px; padding: 8px 12px; }
+    .notice-box { padding: 14px 16px; font-size: 13.5px; }
     .terms-all { padding: 16px 16px; }
     .terms-all label { font-size: 15px; }
     .terms-item-head label { font-size: 14px; }
@@ -757,7 +757,7 @@ export default function JoinNormal() {
         {step === "AGREE" && (
           <>
             <div className="card-panel">
-              <div className="section-label"><ClipboardCheck size={22} style={{ color: "#4A7A1E" }} /> 약관 동의</div>
+              <div className="section-label"><ClipboardCheck size={22} style={{ color: "#90C450" }} /> 약관 동의</div>
 
               <div className={`terms-all${agreeAll ? " checked" : ""}`} onClick={() => handleAgreeAll(!agreeAll)}>
                 <input type="checkbox" className="terms-checkbox" checked={agreeAll} onChange={(e) => handleAgreeAll(e.target.checked)} />
@@ -832,7 +832,7 @@ export default function JoinNormal() {
         {step === "FORM" && (
           <>
             <div className="notice-box">
-              <Info size={22} style={{ color: "#4A7A1E" }} />
+              <Info size={22} style={{ color: "#90C450" }} />
               <div>
                 본 서비스는 별도의 아이디 없이 <b>이메일</b>로 로그인합니다.<br />
                 가입 시 입력한 <b>휴대폰 번호</b>로 OTP 인증번호가 발송되며,<br />
@@ -841,7 +841,7 @@ export default function JoinNormal() {
             </div>
 
             <div className="card-panel">
-              <div className="section-label"><PenLine size={20} style={{ color: "#4A7A1E" }} /> 가입 정보 입력</div>
+              <div className="section-label"><PenLine size={20} style={{ color: "#90C450" }} /> 가입 정보 입력</div>
 
               <div className="field">
                 <label className="field-label">이메일 <span className="req">*</span></label>
@@ -919,9 +919,9 @@ export default function JoinNormal() {
                 <div className="field-body">
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <CustomSelect value={form.mobile1} onChange={(v) => setForm(p => ({ ...p, mobile1: v }))} options={[{ value: "010", label: "010" },{ value: "011", label: "011" },{ value: "016", label: "016" },{ value: "017", label: "017" },{ value: "018", label: "018" },{ value: "019", label: "019" }]} disabled={loading} style={{ flex: "0 0 auto" }} />
-                    <span style={{ color: "#E4DDD0", fontSize: 18 }}>-</span>
+                    <span style={{ color: "#ddd", fontSize: 18 }}>-</span>
                     <input className="fi" type="text" name="mobile2" value={form.mobile2} onChange={handleNumberOnlyChange} maxLength={4} placeholder="0000" disabled={loading} style={{ flex: 1 }} />
-                    <span style={{ color: "#E4DDD0", fontSize: 18 }}>-</span>
+                    <span style={{ color: "#ddd", fontSize: 18 }}>-</span>
                     <input className="fi" type="text" name="mobile3" value={form.mobile3} onChange={handleNumberOnlyChange} maxLength={4} placeholder="0000" disabled={loading} style={{ flex: 1 }} />
                   </div>
                   <HintBanner icon={Smartphone}>다음 단계에서 이 번호로 OTP 인증번호가 발송됩니다</HintBanner>
@@ -931,12 +931,12 @@ export default function JoinNormal() {
             </div>
 
             <div className="card-panel">
-              <div className="section-label"><PawPrint size={20} style={{ color: "#4A7A1E" }} /> 반려동물 정보</div>
+              <div className="section-label"><PawPrint size={20} style={{ color: "#90C450" }} /> 반려동물 정보</div>
 
               {pets.map((pet, index) => (
                 <div className="pet-card" key={index}>
                   <div className="pet-card-head">
-                    <span className="pet-card-title"><PawPrint size={16} style={{ color: "#4A7A1E" }} /> 반려동물 {index + 1}</span>
+                    <span className="pet-card-title"><PawPrint size={16} style={{ color: "#90C450" }} /> 반려동물 {index + 1}</span>
                     <div className="pet-card-btns">
                       <button type="button" className="btn-pet-circle btn-pet-del" onClick={() => removePet(index)} disabled={loading || pets.length === 1}><Minus size={14} /></button>
                       <button type="button" className="btn-pet-circle btn-pet-add" onClick={addPet} disabled={loading}><Plus size={14} /></button>
@@ -949,7 +949,7 @@ export default function JoinNormal() {
                     {pet.type === "DOG" ? (
                       <CustomSelect value={pet.weight} onChange={(v) => handlePetChange(index, "weight", v)} options={PET_WEIGHT_OPTIONS} disabled={loading} style={{ width: "100%" }} />
                     ) : (
-                      <div className="fi" style={{ display: "flex", alignItems: "center", color: "#ADA498", fontSize: 14, cursor: "default" }}>사이즈: 기본값 (M)</div>
+                      <div className="fi" style={{ display: "flex", alignItems: "center", color: "#aaa", fontSize: 14, cursor: "default" }}>사이즈: 기본값 (M)</div>
                     )}
                   </div>
                 </div>
@@ -971,14 +971,14 @@ export default function JoinNormal() {
         {step === "OTP" && (
           <div className="card-panel">
             <div className="verify-section">
-              <div style={{ fontSize: 28, fontWeight: 600, color: "#1F1B16", lineHeight: 1.4, marginBottom: 8 }}>
+              <div style={{ fontSize: 28, fontWeight: 800, color: "#111", lineHeight: 1.4, marginBottom: 8 }}>
                 문자로 받은<br />인증번호 6자리를 입력해주세요
               </div>
-              <div style={{ fontSize: 14, color: "#8C8378", marginBottom: 8 }}>
-                <b style={{ color: "#4A7A1E" }}>{form.mobile1}-{form.mobile2}-****</b> 로 발송되었습니다
+              <div style={{ fontSize: 14, color: "#888", marginBottom: 8 }}>
+                <b style={{ color: "#90C450" }}>{form.mobile1}-{form.mobile2}-****</b> 로 발송되었습니다
               </div>
               {otpCooldown > 0 && (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, fontSize: 14, color: "#4A7A1E", fontWeight: 600, marginBottom: 4 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, fontSize: 14, color: "#90C450", fontWeight: 600, marginBottom: 4 }}>
                   <Clock size={14} />
                   <span>남은 시간 {String(Math.floor(otpCooldown / 60)).padStart(2, "0")}:{String(otpCooldown % 60).padStart(2, "0")}</span>
                 </div>
@@ -1048,12 +1048,12 @@ export default function JoinNormal() {
 
               {!emailRequested && (
                 <>
-                  <div className="verify-icon-wrap"><Mail size={32} style={{ color: "#4A7A1E" }} /></div>
-                  <div style={{ fontSize: 28, fontWeight: 600, color: "#1F1B16", lineHeight: 1.4, marginBottom: 8 }}>
+                  <div className="verify-icon-wrap"><Mail size={32} style={{ color: "#90C450" }} /></div>
+                  <div style={{ fontSize: 28, fontWeight: 800, color: "#111", lineHeight: 1.4, marginBottom: 8 }}>
                     이메일 인증을 진행해주세요
                   </div>
-                  <div style={{ fontSize: 14, color: "#8C8378", marginBottom: 4 }}>
-                    <b style={{ color: "#4A7A1E" }}>{form.email}</b> 로 인증 메일을 보내드립니다
+                  <div style={{ fontSize: 14, color: "#888", marginBottom: 4 }}>
+                    <b style={{ color: "#90C450" }}>{form.email}</b> 로 인증 메일을 보내드립니다
                   </div>
                   <div className="btn-row" style={{ justifyContent: "center", maxWidth: 360, margin: "32px auto 0" }}>
                     <button type="button" className="btn-primary" onClick={requestEmailVerification} disabled={loading}>
@@ -1065,11 +1065,11 @@ export default function JoinNormal() {
 
               {emailRequested && !emailVerified && (
                 <>
-                  <div style={{ fontSize: 28, fontWeight: 600, color: "#1F1B16", lineHeight: 1.4, marginBottom: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 800, color: "#111", lineHeight: 1.4, marginBottom: 8 }}>
                     메일로 받은<br />인증 코드를 입력해주세요
                   </div>
-                  <div style={{ fontSize: 14, color: "#8C8378", marginBottom: 4 }}>
-                    <b style={{ color: "#4A7A1E" }}>{form.email}</b> 로 발송되었습니다
+                  <div style={{ fontSize: 14, color: "#888", marginBottom: 4 }}>
+                    <b style={{ color: "#90C450" }}>{form.email}</b> 로 발송되었습니다
                   </div>
                   {emailRequestMessage && (
                     <HintBanner icon={Mail}>{emailRequestMessage}</HintBanner>
@@ -1094,10 +1094,10 @@ export default function JoinNormal() {
               {emailVerified && (
                 <>
                   <div className="verify-icon-wrap" style={{ background: "#f0fdf4" }}><CheckCircle2 size={32} style={{ color: "#22c55e" }} /></div>
-                  <div style={{ fontSize: 28, fontWeight: 600, color: "#1F1B16", lineHeight: 1.4, marginBottom: 8 }}>
+                  <div style={{ fontSize: 28, fontWeight: 800, color: "#111", lineHeight: 1.4, marginBottom: 8 }}>
                     이메일 인증이 완료되었습니다
                   </div>
-                  <div style={{ fontSize: 14, color: "#8C8378", marginBottom: 4 }}>아래 버튼을 눌러 가입을 완료하세요</div>
+                  <div style={{ fontSize: 14, color: "#888", marginBottom: 4 }}>아래 버튼을 눌러 가입을 완료하세요</div>
                   <div className="btn-row" style={{ justifyContent: "center", maxWidth: 360, margin: "32px auto 0" }}>
                     <button type="submit" className="btn-primary" disabled={loading}>
                       {loading ? <><Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} /> 처리 중...</> : <><CheckCircle2 size={18} /> 가입 완료</>}

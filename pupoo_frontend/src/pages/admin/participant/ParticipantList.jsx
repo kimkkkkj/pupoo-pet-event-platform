@@ -134,7 +134,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
           }}
         >
           <h3
-            style={{ fontSize: 16, fontWeight: 600, color: ds.ink, margin: 0 }}
+            style={{ fontSize: 16, fontWeight: 700, color: ds.ink, margin: 0 }}
           >
             참가자 상세
           </h3>
@@ -184,7 +184,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 18,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.brand,
                 flexShrink: 0,
               }}
@@ -192,7 +192,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
               {(item.nickname || "?")[0]}
             </div>
             <div style={{ flex: 1, width: isCompact ? "100%" : "auto" }}>
-              <div style={{ fontSize: 17, fontWeight: 600, color: ds.ink }}>
+              <div style={{ fontSize: 17, fontWeight: 700, color: ds.ink }}>
                 {item.nickname}
               </div>
               <div style={{ fontSize: 12, color: ds.ink4, marginTop: 2 }}>
@@ -260,7 +260,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
           <div
             style={{
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.ink3,
               marginBottom: 8,
             }}
@@ -280,7 +280,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
                   border: "1px solid #D1FAE5",
                   background: ds.greenSoft,
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.green,
                   cursor: "pointer",
                   fontFamily: ds.ff,
@@ -302,7 +302,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
                   border: `1px solid ${ds.line}`,
                   background: ds.bg,
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.ink3,
                   cursor: "pointer",
                   fontFamily: ds.ff,
@@ -324,7 +324,7 @@ function DetailModal({ item, onClose, onStatusChange, onDelete }) {
                   border: `1px solid ${ds.red}33`,
                   background: ds.redSoft,
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.red,
                   cursor: "pointer",
                   fontFamily: ds.ff,
@@ -629,7 +629,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
               <h3
                 style={{
                   fontSize: 17,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -646,7 +646,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
             {selectedEvent.date && (
               <p
                 style={{
-                  fontSize: 12,
+                  fontSize: 12.5,
                   color: ds.ink4,
                   margin: "4px 0 0",
                   display: "flex",
@@ -724,12 +724,12 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
                   참가자 목록
                 </span>
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 12.5,
                     fontWeight: 600,
                     color: ds.ink4,
                     background: ds.lineSoft,
@@ -742,8 +742,8 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                 {hasSelected && (
                   <span
                     style={{
-                      fontSize: 12,
-                      fontWeight: 600,
+                      fontSize: 12.5,
+                      fontWeight: 700,
                       color: ds.brand,
                       background: `${ds.brand}0C`,
                       padding: "4px 10px",
@@ -798,7 +798,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                       padding: "6px 12px 6px 30px",
                       borderRadius: 7,
                       border: `1px solid ${ds.line}`,
-                      fontSize: 12,
+                      fontSize: 12.5,
                       fontFamily: ds.ff,
                       color: ds.ink,
                       outline: "none",
@@ -912,7 +912,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                               alignItems: "center",
                               justifyContent: "center",
                               fontSize: 13,
-                              fontWeight: 600,
+                              fontWeight: 700,
                               color: ds.brand,
                               flexShrink: 0,
                             }}
@@ -922,8 +922,8 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                           <div style={{ minWidth: 0, flex: 1 }}>
                             <div
                               style={{
-                                fontSize: 13,
-                                fontWeight: 600,
+                                fontSize: 13.5,
+                                fontWeight: 700,
                                 color: ds.ink,
                                 whiteSpace: "normal",
                                 wordBreak: "keep-all",
@@ -935,7 +935,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                             </div>
                             <div
                               style={{
-                                fontSize: 12,
+                                fontSize: 12.5,
                                 color: ds.ink4,
                                 marginTop: 4,
                                 whiteSpace: "normal",
@@ -951,23 +951,23 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
 
                         <div style={{ display: "grid", gap: 8 }}>
                           <div style={{ display: "grid", gap: 4 }}>
-                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>연락처</span>
-                            <span style={{ fontSize: 12, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>연락처</span>
+                            <span style={{ fontSize: 12.5, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                               {r.phone || "-"}
                             </span>
                           </div>
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
                             <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
-                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>가입유형</span>
+                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>가입유형</span>
                               <div><Pill color={sg.c} bg={sg.bg}>{sg.l}</Pill></div>
                             </div>
                             <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
-                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신청일</span>
-                              <span style={{ fontSize: 12, color: ds.ink3 }}>{fmtDateShort(r.appliedAt)}</span>
+                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신청일</span>
+                              <span style={{ fontSize: 12.5, color: ds.ink3 }}>{fmtDateShort(r.appliedAt)}</span>
                             </div>
                           </div>
                           <div style={{ display: "grid", gap: 4 }}>
-                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>상태</span>
+                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>상태</span>
                             <div><Pill color={st.c} bg={st.bg}>{st.l}</Pill></div>
                           </div>
                         </div>
@@ -1067,8 +1067,8 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                       key={i}
                       style={{
                         padding: "10px 14px",
-                        fontSize: 12,
-                        fontWeight: 600,
+                        fontSize: 12.5,
+                        fontWeight: 700,
                         color: ds.ink4,
                         textAlign: "left",
                         ...(c.w ? { width: c.w } : {}),
@@ -1181,7 +1181,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                                 alignItems: "center",
                                 justifyContent: "center",
                                 fontSize: 13,
-                                fontWeight: 600,
+                                fontWeight: 700,
                                 color: ds.brand,
                                 flexShrink: 0,
                               }}
@@ -1192,7 +1192,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                               <div
                                 style={{
                                   fontSize: 13,
-                                  fontWeight: 600,
+                                  fontWeight: 700,
                                   color: ds.ink,
                                 }}
                               >
@@ -1209,7 +1209,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                         <td
                           style={{
                             padding: "11px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink3,
                           }}
                         >
@@ -1227,7 +1227,7 @@ export default function ParticipantList({ subTab = "list", initialEventId = null
                         <td
                           style={{
                             padding: "11px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink3,
                           }}
                         >
@@ -1376,7 +1376,7 @@ function ParticipantCheckinPanel({ checkins }) {
             padding: "12px 20px",
             borderBottom: `1px solid ${ds.line}`,
             fontSize: 14,
-            fontWeight: 600,
+            fontWeight: 700,
             color: ds.ink,
           }}
         >
@@ -1392,8 +1392,8 @@ function ParticipantCheckinPanel({ checkins }) {
                     key={h}
                     style={{
                       padding: "10px 14px",
-                      fontSize: 12,
-                      fontWeight: 600,
+                      fontSize: 12.5,
+                      fontWeight: 700,
                       color: ds.ink4,
                       textAlign: "left",
                     }}
@@ -1413,7 +1413,7 @@ function ParticipantCheckinPanel({ checkins }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink4,
                   }}
                 >
@@ -1423,7 +1423,7 @@ function ParticipantCheckinPanel({ checkins }) {
                   style={{
                     padding: "10px 14px",
                     fontSize: 13,
-                    fontWeight: 600,
+                    fontWeight: 700,
                     color: ds.ink,
                   }}
                 >
@@ -1432,7 +1432,7 @@ function ParticipantCheckinPanel({ checkins }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1441,7 +1441,7 @@ function ParticipantCheckinPanel({ checkins }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1450,7 +1450,7 @@ function ParticipantCheckinPanel({ checkins }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1459,7 +1459,7 @@ function ParticipantCheckinPanel({ checkins }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1492,7 +1492,7 @@ function ParticipantSessionPanel({ sessions }) {
             padding: "12px 20px",
             borderBottom: `1px solid ${ds.line}`,
             fontSize: 14,
-            fontWeight: 600,
+            fontWeight: 700,
             color: ds.ink,
           }}
         >
@@ -1508,8 +1508,8 @@ function ParticipantSessionPanel({ sessions }) {
                     key={h}
                     style={{
                       padding: "10px 14px",
-                      fontSize: 12,
-                      fontWeight: 600,
+                      fontSize: 12.5,
+                      fontWeight: 700,
                       color: ds.ink4,
                       textAlign: "left",
                     }}
@@ -1530,7 +1530,7 @@ function ParticipantSessionPanel({ sessions }) {
                   style={{
                     padding: "10px 14px",
                     fontSize: 13,
-                    fontWeight: 600,
+                    fontWeight: 700,
                     color: ds.ink,
                   }}
                 >
@@ -1539,7 +1539,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1548,7 +1548,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1557,7 +1557,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1566,7 +1566,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1575,7 +1575,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >
@@ -1584,7 +1584,7 @@ function ParticipantSessionPanel({ sessions }) {
                 <td
                   style={{
                     padding: "10px 14px",
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink3,
                   }}
                 >

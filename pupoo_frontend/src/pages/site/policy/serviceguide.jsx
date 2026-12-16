@@ -4,7 +4,7 @@ export default function ServiceGuide() {
       <div className="max-w-[820px] mx-auto px-[25px] text-gray-900">
         {/* 타이틀 */}
         <div className="mb-20">
-          <h1 className="text-5xl font-semibold mb-6">이용안내</h1>
+          <h1 className="text-5xl font-bold tracking-tight mb-6">이용안내</h1>
           <p className="text-gray-500 text-sm">
             Pupoo 서비스 이용 절차 및 주요 안내사항
           </p>
@@ -12,7 +12,7 @@ export default function ServiceGuide() {
 
         {/* ================= 1. 회원가입 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12">
+          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
             1. 회원가입 및 로그인
           </h2>
 
@@ -35,7 +35,7 @@ export default function ServiceGuide() {
 
         {/* ================= 2. 행사 신청 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12">
+          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
             2. 행사 참가 신청 및 결제
           </h2>
 
@@ -62,7 +62,7 @@ export default function ServiceGuide() {
 
         {/* ================= 3. QR 체크인 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12">
+          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
             3. QR 체크인 및 현장 이용
           </h2>
 
@@ -84,7 +84,7 @@ export default function ServiceGuide() {
 
         {/* ================= 4. 환불 및 변경 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12">
+          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
             4. 취소 및 환불 안내
           </h2>
 
@@ -103,7 +103,7 @@ export default function ServiceGuide() {
 
         {/* ================= 5. 고객센터 ================= */}
         <section className="mb-24">
-          <h2 className="text-2xl font-semibold mb-12">
+          <h2 className="text-2xl font-semibold mb-12 tracking-tight">
             5. 고객센터 및 문의
           </h2>
 

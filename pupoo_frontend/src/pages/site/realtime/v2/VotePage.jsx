@@ -11,17 +11,17 @@ const voteStyles = `
   .vp-contest + .vp-contest { margin-top: 18px; }
   .vp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
   .vp-total { text-align: right; }
-  .vp-total-num { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .vp-total-num small { font-size: 16px; font-weight: 600; color: var(--sub); margin-left: 3px; }
+  .vp-total-num { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .vp-total-num small { font-size: 16px; font-weight: 700; color: var(--sub); margin-left: 3px; }
   .vp-rank { display: grid; grid-template-columns: 36px 52px minmax(0, 1fr) 180px 90px; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); }
-  .vp-rank-no { font-size: 20px; font-weight: 600; color: var(--mute); text-align: center; font-variant-numeric: tabular-nums; }
+  .vp-rank-no { font-size: 20px; font-weight: 800; color: var(--mute); text-align: center; font-variant-numeric: tabular-nums; }
   .vp-rank.first .vp-rank-no { color: var(--ink); }
-  .vp-name { font-size: 17px; font-weight: 600; word-break: keep-all; }
+  .vp-name { font-size: 17px; font-weight: 700; word-break: keep-all; }
   .vp-owner { margin-top: 3px; font-size: 14px; color: var(--sub); }
   .vp-bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
   .vp-bar span { display: block; height: 100%; border-radius: 4px; background: #c9c5bd; }
   .vp-rank.first .vp-bar span { background: var(--ink); }
-  .vp-votes { text-align: right; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vp-votes { text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .vp-votes small { display: block; font-size: 13px; font-weight: 600; color: var(--mute); }
   .vp-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
   @media (max-width: 760px) {
@@ -83,7 +83,7 @@ function VoteView({ eventId }) {
             <span className="rk-verdict-label" style={{ color: view.live.length ? "var(--ink)" : "#78716c" }}>
               <i style={{ background: view.live.length ? "#3f7d3a" : "var(--mute)" }} />{hero.label}
             </span>
-            <h2 className="rk-verdict-title" style={{ fontWeight: 600 }}>{hero.title}</h2>
+            <h2 className="rk-verdict-title" style={{ fontWeight: 700 }}>{hero.title}</h2>
             {hero.sub ? <p className="rk-verdict-sub">{hero.sub}</p> : null}
             <div className="rk-stats">
               <div className="rk-stat">

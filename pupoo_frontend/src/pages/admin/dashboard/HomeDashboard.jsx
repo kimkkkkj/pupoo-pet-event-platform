@@ -606,15 +606,14 @@ function ChartEmpty({ title, description }) {
 function FilterControl({ value, onChange, placeholder, compact = false }) {
   return (
     <div style={{ position: "relative", minWidth: 0, width: compact ? "100%" : "auto" }}>
-      <div style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: ds.ink4, pointerEvents: "none", display: "flex" }}>
-        <Search size={16} strokeWidth={1.5} />
+      <div style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: ds.ink4, pointerEvents: "none" }}>
+        <Search size={15} strokeWidth={2} />
       </div>
       <input
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="adm-focus"
-        style={{ width: "100%", minWidth: compact ? 0 : 180, height: 36, padding: "0 12px 0 36px", borderRadius: ds.rs, border: `1px solid ${ds.line}`, background: ds.card, color: ds.ink, fontSize: 13, fontFamily: ds.ff, outline: "none", boxSizing: "border-box" }}
+        style={{ width: "100%", minWidth: compact ? 0 : 180, height: 38, padding: "0 12px 0 34px", borderRadius: ds.rs, border: `1px solid ${ds.line}`, background: ds.card, color: ds.ink, fontSize: 13.5, fontFamily: ds.ff, outline: "none" }}
       />
     </div>
   );
@@ -1013,7 +1012,7 @@ export default function HomeDashboard({ initialEventId = null }) {
       setError("");
     } catch (loadError) {
       console.error("[HomeDashboard] load failed:", loadError);
-      setError("운영 분석 데이터를 불러오지 못했어요");
+      setError("홈 대시보드 데이터를 불러오지 못했습니다.");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -1070,18 +1069,18 @@ export default function HomeDashboard({ initialEventId = null }) {
 
   if (loading && !snapshot) {
     return (
-      <div style={{ minHeight: 420, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12 }}>
-        <div style={{ width: 24, height: 24, borderRadius: "50%", border: `2px solid ${ds.raised}`, borderTopColor: ds.ink3, animation: "spin 1s linear infinite" }} />
-        <div style={{ fontSize: 13, color: ds.ink3 }}>운영 지표를 불러오는 중</div>
+      <div style={{ minHeight: 420, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14 }}>
+        <div style={{ width: 38, height: 38, borderRadius: "50%", border: `3px solid ${ds.brandSoft}`, borderTopColor: ds.brand, animation: "spin 1s linear infinite" }} />
+        <div style={{ fontSize: 13.5, fontWeight: 700, color: ds.ink3 }}>운영 지표를 불러오는 중입니다...</div>
       </div>
     );
   }
 
   if (!snapshot) {
     return (
-      <div style={{ ...cardStyle, padding: 20 }}>
-        <div style={{ fontSize: 14, fontWeight: 500, color: ds.red }}>
-          {error || "운영 분석 데이터를 표시할 수 없어요"}
+      <div style={cardStyle}>
+        <div style={{ fontSize: 14, fontWeight: 700, color: ds.red }}>
+          {error || "홈 대시보드 데이터를 표시할 수 없습니다."}
         </div>
       </div>
     );
@@ -1206,14 +1205,13 @@ export default function HomeDashboard({ initialEventId = null }) {
   const refundTone = { REQUESTED: ds.amber, REFUNDED: ds.green };
   const chartTick = { fontSize: 12, fill: ds.ink4 };
   const inputBox = {
-    height: 36,
-    boxSizing: "border-box",
+    height: 38,
     padding: "0 12px",
     borderRadius: ds.rs,
     border: `1px solid ${ds.line}`,
     background: ds.card,
     color: ds.ink,
-    fontSize: 13,
+    fontSize: 13.5,
     fontFamily: ds.ff,
     outline: "none",
   };
@@ -1226,7 +1224,6 @@ export default function HomeDashboard({ initialEventId = null }) {
         <select
           value={selectedEventId}
           onChange={(event) => setSelectedEventId(event.target.value)}
-          className="adm-focus"
           style={{ ...inputBox, minWidth: isHandset ? 0 : 260, width: isHandset ? "100%" : "auto" }}
         >
           <option value="ALL">전체 행사</option>
@@ -1243,8 +1240,7 @@ export default function HomeDashboard({ initialEventId = null }) {
             min={focusEventStartDate || undefined}
             max={focusEventEndDate || undefined}
             onChange={(event) => setSelectedCongestionDate(event.target.value)}
-            className="adm-focus"
-            style={{ ...inputBox, colorScheme: "dark", fontVariantNumeric: "tabular-nums" }}
+            style={inputBox}
           />
         ) : null}
         <div style={{ flex: 1 }} />
@@ -1252,17 +1248,14 @@ export default function HomeDashboard({ initialEventId = null }) {
         <button
           type="button"
           onClick={() => loadDashboard()}
-          className="adm-focus"
-          style={{ ...inputBox, display: "inline-flex", alignItems: "center", gap: 8, background: ds.raised, color: ds.ink, fontWeight: 500, cursor: "pointer", transition: `background-color 150ms ${ds.ease}` }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "#2B2B2E"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = ds.raised; }}
+          style={{ ...inputBox, display: "inline-flex", alignItems: "center", gap: 6, background: "transparent", color: ds.ink2, fontWeight: 600, cursor: "pointer" }}
         >
-          <RefreshCw size={16} strokeWidth={1.5} color={ds.ink3} style={refreshing ? { animation: "spin 1s linear infinite" } : undefined} />
+          <RefreshCw size={15} />
           {refreshing ? "갱신 중" : "새로고침"}
         </button>
       </div>
 
-      {error ? <div style={{ fontSize: 13, color: ds.amber }}>{error}</div> : null}
+      {error ? <div style={{ fontSize: 13.5, color: ds.amber }}>{error}</div> : null}
 
       {/* 핵심 지표 */}
       <div
@@ -1278,15 +1271,15 @@ export default function HomeDashboard({ initialEventId = null }) {
           <div
             key={kpi.label}
             style={{
-              padding: 20,
+              padding: "18px 22px",
               borderLeft: !isHandset && i ? `1px solid ${ds.line}` : "none",
               borderTop: isHandset && i >= 2 ? `1px solid ${ds.line}` : "none",
               minWidth: 0,
             }}
           >
-            <div style={{ fontSize: 13, lineHeight: "20px", color: ds.ink3 }}>{kpi.label}</div>
-            <div style={{ marginTop: 8, fontSize: 28, lineHeight: 1, fontWeight: 500, color: ds.ink, fontVariantNumeric: "tabular-nums" }}>{kpi.value}</div>
-            <div style={{ marginTop: 8, fontSize: 12, lineHeight: "16px", color: ds.ink4, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ fontSize: 13.5, color: ds.ink3 }}>{kpi.label}</div>
+            <div style={{ marginTop: 8, fontSize: 26, fontWeight: 700, letterSpacing: -0.5, color: ds.ink }}>{kpi.value}</div>
+            <div style={{ marginTop: 4, fontSize: 12.5, color: ds.ink4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {kpi.sub}
             </div>
           </div>
@@ -1306,15 +1299,15 @@ export default function HomeDashboard({ initialEventId = null }) {
           }
           aside={
             measured.length ? (
-              <span style={{ fontSize: 13, color: ds.ink3, fontVariantNumeric: "tabular-nums" }}>
-                평균 <span style={{ color: ds.ink, fontWeight: 500 }}>{congestionAvg}%</span> · 측정 {measured.length}회
+              <span style={{ fontSize: 13, color: ds.ink3 }}>
+                평균 <b style={{ color: ds.ink }}>{congestionAvg}%</b> · 측정 {measured.length}회
               </span>
             ) : null
           }
         >
           {measured.length ? (
             <>
-              <ResponsiveContainer width="100%" height={320}>
+              <ResponsiveContainer width="100%" height={280}>
                 <LineChart data={chartRows} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke={ds.lineSoft} vertical={false} />
                   <XAxis dataKey="label" tick={chartTick} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
@@ -1325,9 +1318,9 @@ export default function HomeDashboard({ initialEventId = null }) {
                     dataKey="lightgbm"
                     name={snapshot.isPredictionCongestionView ? "LightGBM 예측" : "혼잡도"}
                     stroke={ds.brand}
-                    strokeWidth={2}
-                    dot={{ r: 3, fill: ds.brand, strokeWidth: 0 }}
-                    activeDot={{ r: 4, fill: ds.brand, strokeWidth: 0 }}
+                    strokeWidth={2.4}
+                    dot={{ r: 3.5, fill: ds.brand, strokeWidth: 0 }}
+                    activeDot={{ r: 5, fill: ds.brand, strokeWidth: 0 }}
                     connectNulls
                   />
                   {snapshot.isPredictionCongestionView ? (
@@ -1353,8 +1346,8 @@ export default function HomeDashboard({ initialEventId = null }) {
                 }
               />
               {showPlannedPrediction && snapshot.plannedDailyCongestion?.length > 0 ? (
-                <div style={{ marginTop: 16, paddingTop: 16, borderTop: `1px solid ${ds.line}` }}>
-                  <div style={{ fontSize: 13, color: ds.ink3, marginBottom: 8 }}>행사 기간 일별 평균 (AI 예측)</div>
+                <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid ${ds.line}` }}>
+                  <div style={{ fontSize: 13.5, color: ds.ink3, marginBottom: 8 }}>행사 기간 일별 평균 (AI 예측)</div>
                   <ResponsiveContainer width="100%" height={150}>
                     <LineChart data={snapshot.plannedDailyCongestion} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                       <CartesianGrid stroke={ds.lineSoft} vertical={false} />
@@ -1370,8 +1363,8 @@ export default function HomeDashboard({ initialEventId = null }) {
             </>
           ) : (
             <ChartEmpty
-              title="표시할 혼잡도 데이터가 없어요"
-              description={isSelectedPlannedEvent ? "예정 행사는 날짜를 고르면 AI 예측을 보여줘요" : "위에서 행사를 선택해 주세요"}
+              title="표시할 혼잡도 데이터가 없습니다."
+              description={isSelectedPlannedEvent ? "예정 행사는 날짜를 고르면 AI 예측을 보여줍니다." : "위에서 행사를 선택해 주세요."}
             />
           )}
         </ChartCard>
@@ -1383,14 +1376,14 @@ export default function HomeDashboard({ initialEventId = null }) {
                 const rate = Math.min(Number(event.attendanceRate) || 0, 100);
                 return (
                   <div key={event.eventId}>
-                    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
+                    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
                       <span style={{ fontSize: 14, color: ds.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{event.eventName}</span>
-                      <span style={{ fontSize: 14, fontWeight: 500, color: ds.ink, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{rate}%</span>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink, flexShrink: 0 }}>{rate}%</span>
                     </div>
-                    <div style={{ height: 4, borderRadius: 2, background: ds.raised, overflow: "hidden" }}>
-                      <div style={{ width: `${rate}%`, height: "100%", borderRadius: 2, background: ds.brand }} />
+                    <div style={{ height: 8, borderRadius: 4, background: ds.lineSoft, overflow: "hidden" }}>
+                      <div style={{ width: `${rate}%`, height: "100%", borderRadius: 4, background: ds.brand }} />
                     </div>
-                    <div style={{ marginTop: 4, fontSize: 12, lineHeight: "16px", color: ds.ink4, fontVariantNumeric: "tabular-nums" }}>
+                    <div style={{ marginTop: 5, fontSize: 12.5, color: ds.ink4 }}>
                       등록 {formatNumber(event.approvedRegistrationCount)}명 · 체크인 {formatNumber(event.checkinCount)}명
                     </div>
                   </div>
@@ -1398,12 +1391,12 @@ export default function HomeDashboard({ initialEventId = null }) {
               })}
               {noRegCount > 0 ? (
                 <div style={{ paddingTop: 12, borderTop: `1px solid ${ds.line}`, fontSize: 13, color: ds.ink4 }}>
-                  등록이 없는 행사 {noRegCount}개는 목록에서 뺐어요
+                  등록이 없는 행사 {noRegCount}개는 목록에서 뺐어요.
                 </div>
               ) : null}
             </div>
           ) : (
-            <ChartEmpty title="참가 데이터가 없어요" description="등록 승인과 체크인이 쌓이면 표시돼요" />
+            <ChartEmpty title="참가 데이터가 없습니다." description="등록 승인과 체크인이 쌓이면 표시됩니다." />
           )}
         </ChartCard>
       </div>
@@ -1423,11 +1416,11 @@ export default function HomeDashboard({ initialEventId = null }) {
                 <YAxis tick={chartTick} axisLine={false} tickLine={false} width={40} allowDecimals={false} />
                 <Tooltip content={<ChartTip suffix="건" showName />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
                 <Bar dataKey="eventCount" name="행사 수" fill={ds.ink4} radius={[4, 4, 0, 0]} maxBarSize={36} />
-                <Line type="monotone" dataKey="approvedRegistrationCount" name="승인 등록" stroke={ds.brand} strokeWidth={2} dot={{ r: 3, fill: ds.brand, strokeWidth: 0 }} />
+                <Line type="monotone" dataKey="approvedRegistrationCount" name="승인 등록" stroke={ds.brand} strokeWidth={2.4} dot={{ r: 3.5, fill: ds.brand, strokeWidth: 0 }} />
               </ComposedChart>
             </ResponsiveContainer>
           ) : (
-            <ChartEmpty title="연도별 데이터가 없어요" description="행사가 쌓이면 표시돼요" />
+            <ChartEmpty title="연도별 데이터가 없습니다." description="행사가 쌓이면 표시됩니다." />
           )}
         </ChartCard>
 
@@ -1448,10 +1441,10 @@ export default function HomeDashboard({ initialEventId = null }) {
 function ChartCard({ title, subtitle, aside, children }) {
   return (
     <section style={{ background: ds.card, border: `1px solid ${ds.line}`, borderRadius: ds.r, minWidth: 0, display: "flex", flexDirection: "column" }}>
-      <header style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "20px 20px 0" }}>
+      <header style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "18px 20px 0" }}>
         <div style={{ minWidth: 0 }}>
-          <h3 style={{ margin: 0, fontSize: 16, lineHeight: "24px", fontWeight: 600, color: ds.ink }}>{title}</h3>
-          {subtitle ? <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: "20px", color: ds.ink4 }}>{subtitle}</p> : null}
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: ds.ink }}>{title}</h3>
+          {subtitle ? <p style={{ margin: "4px 0 0", fontSize: 13, color: ds.ink4 }}>{subtitle}</p> : null}
         </div>
         {aside ? <div style={{ flexShrink: 0 }}>{aside}</div> : null}
       </header>
@@ -1462,9 +1455,9 @@ function ChartCard({ title, subtitle, aside, children }) {
 
 function Legend({ items }) {
   return (
-    <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 8 }}>
+    <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 8 }}>
       {items.map((item) => (
-        <span key={item.label} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, lineHeight: "16px", color: ds.ink3 }}>
+        <span key={item.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: ds.ink3 }}>
           {item.square ? (
             <span style={{ width: 10, height: 10, borderRadius: 2, background: item.color }} />
           ) : (
@@ -1481,15 +1474,15 @@ function StatusBars({ title, rows, tone }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
   return (
     <div>
-      <div style={{ fontSize: 13, color: ds.ink3, marginBottom: 12 }}>{title}</div>
-      <div style={{ display: "grid", gap: 12 }}>
+      <div style={{ fontSize: 13.5, color: ds.ink3, marginBottom: 10 }}>{title}</div>
+      <div style={{ display: "grid", gap: 10 }}>
         {rows.map((row) => (
-          <div key={row.status} style={{ display: "grid", gridTemplateColumns: "84px minmax(0, 1fr) 32px", alignItems: "center", gap: 12 }}>
-            <span style={{ fontSize: 13, color: ds.ink2, whiteSpace: "nowrap" }}>{row.label.replace(/^(결제|환불) /, "")}</span>
-            <div style={{ height: 4, borderRadius: 2, background: ds.raised, overflow: "hidden" }}>
-              <div style={{ width: `${(row.count / max) * 100}%`, height: "100%", borderRadius: 2, background: tone[row.status] || ds.ink4 }} />
+          <div key={row.status} style={{ display: "grid", gridTemplateColumns: "84px minmax(0, 1fr) 32px", alignItems: "center", gap: 10 }}>
+            <span style={{ fontSize: 13.5, color: ds.ink2, whiteSpace: "nowrap" }}>{row.label.replace(/^(결제|환불) /, "")}</span>
+            <div style={{ height: 8, borderRadius: 4, background: ds.lineSoft, overflow: "hidden" }}>
+              <div style={{ width: `${(row.count / max) * 100}%`, height: "100%", borderRadius: 4, background: tone[row.status] || ds.ink4 }} />
             </div>
-            <span style={{ fontSize: 13, fontWeight: 500, color: ds.ink, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{row.count}</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink, textAlign: "right" }}>{row.count}</span>
           </div>
         ))}
       </div>

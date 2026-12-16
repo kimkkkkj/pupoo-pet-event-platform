@@ -82,7 +82,7 @@ function clamp(value, min = 0, max = 100) {
 function getProgramCategoryMeta(category) {
   const normalized = String(category || "").toUpperCase();
   if (normalized.includes("SESSION")) {
-    return { label: "세션/강연", bg: "#f4f8ee", color: "#4A7A1E" };
+    return { label: "세션/강연", bg: "#f4f8ee", color: "#90C450" };
   }
   if (normalized.includes("EXPERIENCE")) {
     return { label: "체험존", bg: "#ecfdf5", color: "#059669" };
@@ -90,7 +90,7 @@ function getProgramCategoryMeta(category) {
   if (normalized.includes("CONTEST")) {
     return { label: "콘테스트", bg: "#fff7ed", color: "#ea580c" };
   }
-  return { label: "프로그램", bg: "#EFE9DF", color: "#5E554A" };
+  return { label: "프로그램", bg: "#f1f5f9", color: "#475569" };
 }
 
 function mapEvent(raw) {
@@ -147,24 +147,24 @@ function DonutStatCard({ icon, label, value, max, suffix = "", maxSuffix, color,
   const display = Math.round(animated).toLocaleString();
 
   return (
-    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #E4DDD0", background: "#fff", display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #e2e8f0", background: "#fff", display: "flex", flexDirection: "column", alignItems: "center" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: compact ? 10 : 16, alignSelf: "flex-start", minWidth: 0 }}>
         <div style={{ width: compact ? 28 : 34, height: compact ? 28 : 34, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: bg, flexShrink: 0 }}>
           {icon}
         </div>
-        <div style={{ fontSize: compact ? 12 : 14, color: "#7B7266", fontWeight: 600, lineHeight: 1.3, wordBreak: "keep-all" }}>{label}</div>
+        <div style={{ fontSize: compact ? 12 : 14, color: "#64748b", fontWeight: 700, lineHeight: 1.3, wordBreak: "keep-all" }}>{label}</div>
       </div>
       <div style={{ position: "relative", width: r * 2 + stroke, height: r * 2 + stroke, marginBottom: compact ? 8 : 12 }}>
         <svg width={r * 2 + stroke} height={r * 2 + stroke} style={{ transform: "rotate(-90deg)" }}>
-          <circle cx={r + stroke / 2} cy={r + stroke / 2} r={r} fill="none" stroke="#EFE9DF" strokeWidth={stroke} />
+          <circle cx={r + stroke / 2} cy={r + stroke / 2} r={r} fill="none" stroke="#f1f5f9" strokeWidth={stroke} />
           <circle cx={r + stroke / 2} cy={r + stroke / 2} r={r} fill="none" stroke={color} strokeWidth={stroke}
             strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={dashOffset}
             style={{ transition: "stroke-dashoffset 0.05s linear" }}
           />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ fontSize: compact ? 14 : 18, fontWeight: 600, color }}>{display}{suffix}</span>
-          {maxSuffix && <span style={{ fontSize: compact ? 10 : 11, color: "#A39A8E", fontWeight: 600, marginTop: 2 }}>{maxSuffix}</span>}
+          <span style={{ fontSize: compact ? 14 : 18, fontWeight: 900, color }}>{display}{suffix}</span>
+          {maxSuffix && <span style={{ fontSize: compact ? 10 : 11, color: "#94a3b8", fontWeight: 600, marginTop: 2 }}>{maxSuffix}</span>}
         </div>
       </div>
     </div>
@@ -194,7 +194,7 @@ function StarRatingCard({ label, value, color, bg, compact = false }) {
     const fill = Math.min(1, Math.max(0, animated - i));
     stars.push(
       <div key={i} style={{ position: "relative", width: starSize, height: starSize }}>
-        <Star size={starSize} color="#E4DDD0" fill="#E4DDD0" strokeWidth={0} />
+        <Star size={starSize} color="#e2e8f0" fill="#e2e8f0" strokeWidth={0} />
         <div style={{ position: "absolute", inset: 0, overflow: "hidden", width: `${fill * 100}%` }}>
           <Star size={starSize} color={color} fill={color} strokeWidth={0} />
         </div>
@@ -203,20 +203,20 @@ function StarRatingCard({ label, value, color, bg, compact = false }) {
   }
 
   return (
-    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #E4DDD0", background: "#fff", display: "flex", flexDirection: "column" }}>
+    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #e2e8f0", background: "#fff", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", gap: compact ? 6 : 8, marginBottom: compact ? 10 : 16 }}>
         <div style={{ width: compact ? 28 : 34, height: compact ? 28 : 34, borderRadius: compact ? 8 : 10, display: "flex", alignItems: "center", justifyContent: "center", background: bg, flexShrink: 0 }}>
           <Star size={compact ? 13 : 16} color={color} />
         </div>
-        <div style={{ fontSize: compact ? 12 : 14, color: "#7B7266", fontWeight: 600 }}>{label}</div>
+        <div style={{ fontSize: compact ? 12 : 14, color: "#64748b", fontWeight: 700 }}>{label}</div>
       </div>
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
         <div style={{ display: "flex", gap: compact ? 2 : 4 }}>
           {stars}
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 3 }}>
-          <span style={{ fontSize: compact ? 20 : 28, fontWeight: 600, color }}>{animated.toFixed(1)}</span>
-          <span style={{ fontSize: compact ? 11 : 14, color: "#A39A8E", fontWeight: 600 }}>/ 5.0</span>
+          <span style={{ fontSize: compact ? 20 : 28, fontWeight: 900, color }}>{animated.toFixed(1)}</span>
+          <span style={{ fontSize: compact ? 11 : 14, color: "#94a3b8", fontWeight: 600 }}>/ 5.0</span>
         </div>
       </div>
     </div>
@@ -248,15 +248,15 @@ function BarStatCard({ icon, label, value, suffix = "", color, bg, compact = fal
   }, [value]);
 
   return (
-    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #E4DDD0", background: "#fff", display: "flex", flexDirection: "column" }}>
+    <div style={{ padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 18, border: "1px solid #e2e8f0", background: "#fff", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", gap: compact ? 6 : 8, marginBottom: compact ? 10 : 16 }}>
         <div style={{ width: compact ? 28 : 34, height: compact ? 28 : 34, borderRadius: compact ? 8 : 10, display: "flex", alignItems: "center", justifyContent: "center", background: bg, flexShrink: 0 }}>
           {icon}
         </div>
-        <div style={{ fontSize: compact ? 12 : 14, color: "#7B7266", fontWeight: 600 }}>{label}</div>
+        <div style={{ fontSize: compact ? 12 : 14, color: "#64748b", fontWeight: 700 }}>{label}</div>
       </div>
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ width: "55%", height: compact ? 5 : 6, borderRadius: 3, background: "#EFE9DF", overflow: "hidden" }}>
+        <div style={{ width: "55%", height: compact ? 5 : 6, borderRadius: 3, background: "#f1f5f9", overflow: "hidden" }}>
           <div style={{
             height: "100%", borderRadius: 3, background: color,
             width: `${barWidth}%`,
@@ -264,8 +264,8 @@ function BarStatCard({ icon, label, value, suffix = "", color, bg, compact = fal
           }} />
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-          <span style={{ fontSize: compact ? 20 : 28, fontWeight: 600, color }}>{Math.round(animated).toLocaleString()}</span>
-          <span style={{ fontSize: compact ? 11 : 14, color: "#A39A8E", fontWeight: 600 }}>{suffix}</span>
+          <span style={{ fontSize: compact ? 20 : 28, fontWeight: 900, color }}>{Math.round(animated).toLocaleString()}</span>
+          <span style={{ fontSize: compact ? 11 : 14, color: "#94a3b8", fontWeight: 600 }}>{suffix}</span>
         </div>
       </div>
     </div>
@@ -293,38 +293,38 @@ function MonthDropdown({ month, setMonth }) {
         style={{
           width: "100%", height: 52, padding: "0 16px",
           borderRadius: 14,
-          border: open ? "2px solid #90C450" : "1.5px solid #E4DDD0",
+          border: open ? "2px solid #90C450" : "1.5px solid #e2e8f0",
           background: "#fff", cursor: "pointer",
           display: "flex", alignItems: "center", gap: 10,
           transition: "border-color 0.25s, box-shadow 0.25s",
-          boxShadow: open ? "0 0 0 3px rgba(144,196,80,0.2)" : "none",
+          boxShadow: open ? "0 0 0 3px rgba(37,99,235,0.1)" : "none",
           position: "relative",
         }}
       >
-        <Calendar size={16} color={open ? "#90C450" : "#A39A8E"} style={{ transition: "color 0.25s" }} />
+        <Calendar size={16} color={open ? "#90C450" : "#94a3b8"} style={{ transition: "color 0.25s" }} />
         {!open && !hasValue && (
           <span style={{
             position: "absolute", left: 42, top: "50%",
             transform: "translateY(-50%)",
             fontSize: 15,
-            color: "#A39A8E",
+            color: "#94a3b8",
             fontWeight: 600, pointerEvents: "none",
           }}>월 선택</span>
         )}
         <span style={{
           flex: 1, textAlign: "left",
-          fontSize: 15, fontWeight: 600, color: "#1F1B16",
+          fontSize: 15, fontWeight: 800, color: "#0f172a",
           opacity: hasValue ? 1 : 0, transition: "opacity 0.2s",
         }}>{label}</span>
-        <ChevronDown size={16} color={open ? "#90C450" : "#A39A8E"}
+        <ChevronDown size={16} color={open ? "#90C450" : "#94a3b8"}
           style={{ transition: "transform 0.25s, color 0.25s", transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
         />
       </button>
       {open && (
         <div style={{
           position: "absolute", top: "calc(100% + 6px)", left: 0, right: 0,
-          background: "#fff", borderRadius: 14, border: "1.5px solid #E4DDD0",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+          background: "#fff", borderRadius: 14, border: "1.5px solid #e2e8f0",
+          boxShadow: "0 12px 32px rgba(15,23,42,0.12)",
           zIndex: 50, padding: "6px",
           maxHeight: 260, overflowY: "auto",
         }}>
@@ -337,7 +337,7 @@ function MonthDropdown({ month, setMonth }) {
                   width: "100%", padding: "10px 14px",
                   borderRadius: 10, border: "none",
                   background: month === val ? "#f4f8ee" : "transparent",
-                  color: month === val ? "#4A7A1E" : "#4A4239",
+                  color: month === val ? "#90C450" : "#334155",
                   fontSize: 16, fontWeight: month === val ? 800 : 600,
                   cursor: "pointer", textAlign: "left",
                   transition: "background 0.15s",
@@ -535,7 +535,7 @@ export default function Closed() {
   }, []);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F7F4EE", fontFamily: "var(--font-sans)" }}>
+    <div style={{ minHeight: "100vh", background: "#f8fafc", fontFamily: "'Noto Sans KR', sans-serif" }}>
       <style>{`
         .closed-prog-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
         .closed-prog-scroll:hover { scrollbar-color: rgba(0,0,0,0.15) transparent; }
@@ -548,7 +548,7 @@ export default function Closed() {
           0%, 100% { transform: translateY(0); opacity: 0.4; }
           50% { transform: translateY(5px); opacity: 1; }
         }
-        .closed-scroll-hint { animation: none; }
+        .closed-scroll-hint { animation: closed-scroll-bounce 1.8s ease-in-out infinite; }
       `}</style>
       <PageHeader
         title="종료 행사"
@@ -597,35 +597,35 @@ export default function Closed() {
                   style={{
                     width: "100%", height: 52, padding: "0 16px",
                     borderRadius: 14,
-                    border: yearOpen ? "2px solid #90C450" : "1.5px solid #E4DDD0",
+                    border: yearOpen ? "2px solid #90C450" : "1.5px solid #e2e8f0",
                     background: "#fff", cursor: "pointer",
                     display: "flex", alignItems: "center", gap: 10,
                     transition: "border-color 0.25s, box-shadow 0.25s",
-                    boxShadow: yearOpen ? "0 0 0 3px rgba(144,196,80,0.2)" : "none",
+                    boxShadow: yearOpen ? "0 0 0 3px rgba(37,99,235,0.1)" : "none",
                     position: "relative",
                   }}
                 >
-                  <Calendar size={16} color={yearOpen ? "#90C450" : "#A39A8E"} style={{ transition: "color 0.25s" }} />
+                  <Calendar size={16} color={yearOpen ? "#90C450" : "#94a3b8"} style={{ transition: "color 0.25s" }} />
                   {!yearOpen && year === "all" && (
                     <span style={{
                       position: "absolute", left: 42, top: "50%",
                       transform: "translateY(-50%)",
                       fontSize: 15,
-                      color: "#A39A8E",
+                      color: "#94a3b8",
                       fontWeight: 600,
                       pointerEvents: "none",
                     }}>연도 선택</span>
                   )}
                   <span style={{
                     flex: 1, textAlign: "left",
-                    fontSize: 15, fontWeight: 600, color: "#1F1B16",
+                    fontSize: 15, fontWeight: 800, color: "#0f172a",
                     opacity: year !== "all" ? 1 : 0,
                     transition: "opacity 0.2s",
                   }}>
                     {year === "all" ? "" : `${year}년`}
                   </span>
                   <ChevronDown
-                    size={16} color={yearOpen ? "#90C450" : "#A39A8E"}
+                    size={16} color={yearOpen ? "#90C450" : "#94a3b8"}
                     style={{
                       transition: "transform 0.25s, color 0.25s",
                       transform: yearOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -636,8 +636,8 @@ export default function Closed() {
                   <div style={{
                     position: "absolute", top: "calc(100% + 6px)", left: 0, right: 0,
                     background: "#fff", borderRadius: 14,
-                    border: "1.5px solid #E4DDD0",
-                    boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+                    border: "1.5px solid #e2e8f0",
+                    boxShadow: "0 12px 32px rgba(15,23,42,0.12)",
                     zIndex: 50, padding: "6px",
                     maxHeight: 260, overflowY: "auto",
                   }}>
@@ -649,7 +649,7 @@ export default function Closed() {
                           width: "100%", padding: "10px 14px",
                           borderRadius: 10, border: "none",
                           background: year === value ? "#f4f8ee" : "transparent",
-                          color: year === value ? "#4A7A1E" : "#4A4239",
+                          color: year === value ? "#90C450" : "#334155",
                           fontSize: 16, fontWeight: year === value ? 800 : 600,
                           cursor: "pointer", textAlign: "left",
                           transition: "background 0.15s",
@@ -673,7 +673,7 @@ export default function Closed() {
               <div style={{ position: "relative", width: isMobile ? "100%" : 280 }}>
                 <Search
                   size={16}
-                  color={searchFocused ? "#90C450" : "#A39A8E"}
+                  color={searchFocused ? "#90C450" : "#94a3b8"}
                   style={{
                     position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)",
                     transition: "color 0.25s", zIndex: 1,
@@ -685,7 +685,7 @@ export default function Closed() {
                     top: "50%",
                     transform: "translateY(-50%)",
                     fontSize: 15,
-                    color: "#A39A8E",
+                    color: "#94a3b8",
                     fontWeight: 600,
                     pointerEvents: "none", zIndex: 1,
                   }}>행사 검색</span>
@@ -698,12 +698,12 @@ export default function Closed() {
                   style={{
                     width: "100%", height: 44,
                     borderRadius: 12,
-                    border: searchFocused ? "2px solid #90C450" : "1.5px solid #E4DDD0",
+                    border: searchFocused ? "2px solid #90C450" : "1.5px solid #e2e8f0",
                     padding: "0 14px 0 38px",
-                    fontSize: 15, fontWeight: 600, color: "#1F1B16",
+                    fontSize: 15, fontWeight: 700, color: "#0f172a",
                     background: "#fff", outline: "none",
                     transition: "border-color 0.25s, box-shadow 0.25s",
-                    boxShadow: searchFocused ? "0 0 0 3px rgba(144,196,80,0.2)" : "none",
+                    boxShadow: searchFocused ? "0 0 0 3px rgba(37,99,235,0.1)" : "none",
                     fontFamily: "inherit",
                   }}
                 />
@@ -735,12 +735,12 @@ export default function Closed() {
                       maxWidth: isMobile ? 420 : "none",
                       margin: isMobile ? "0 auto" : 0,
                       aspectRatio: "3 / 4",
-                      background: "#F7F4EE",
-                      border: "1px solid #E4DDD0",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
                       borderRadius: 24,
                       overflow: "hidden",
                       isolation: "isolate",
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+                      boxShadow: "0 18px 36px rgba(15,23,42,0.05)",
                     }}
                   >
                     {selected.image ? (
@@ -770,30 +770,30 @@ export default function Closed() {
                             display: "inline-flex", alignItems: "center", gap: 6,
                             padding: "6px 12px", borderRadius: 999,
                             background: "rgba(15,23,42,0.72)", backdropFilter: "blur(4px)",
-                            color: "#fff", fontSize: 13, fontWeight: 600,
-                            boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+                            color: "#fff", fontSize: 13, fontWeight: 700,
+                            boxShadow: "0 4px 12px rgba(15,23,42,0.18)",
                           }}
                         >
                           <Archive size={13} /> 종료된 행사
                         </span>
                       </>
                     ) : (
-                      <div style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, color: "#A39A8E", background: "#F7F4EE" }}>
+                      <div style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, color: "#94a3b8", background: "linear-gradient(180deg, #f8fafc 0%, #f4f8ee 100%)" }}>
                         <ImageOff size={36} />
-                        <span style={{ fontSize: 15, fontWeight: 600 }}>행사 이미지가 없습니다.</span>
+                        <span style={{ fontSize: 15, fontWeight: 700 }}>행사 이미지가 없습니다.</span>
                       </div>
                     )}
                   </div>
 
-                  <div style={{ background: "#fff", border: "1px solid #E4DDD0", borderRadius: 24, overflow: "hidden", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
+                  <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 24, overflow: "hidden", boxShadow: "0 18px 36px rgba(15,23,42,0.05)" }}>
                     {/* 종료된 행사의 결과 영역임을 드러내도록 헤더는 중립 회색 톤으로 둔다 (본문·통계 색은 유지) */}
-                    <div style={{ padding: isMobile ? "18px 16px" : "26px 28px", borderBottom: "1px solid #eef0f3", background: "#ffffff" }}>
+                    <div style={{ padding: isMobile ? "18px 16px" : "26px 28px", borderBottom: "1px solid #eef0f3", background: "linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%)" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: isMobile ? "stretch" : "flex-start", flexDirection: isMobile ? "column" : "row", gap: 12 }}>
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "#f1f3f5", color: "#7B7266", fontSize: 14, fontWeight: 600, border: "1px solid #E4DDD0" }}>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 999, background: "#f1f3f5", color: "#64748b", fontSize: 14, fontWeight: 600, border: "1px solid #e5e7eb" }}>
                           <Archive size={12} /> 종료 · 결과 요약
                         </div>
                       </div>
-                      <h2 style={{ margin: "14px 0 16px", fontSize: isMobile ? 24 : 32, lineHeight: 1.25, fontWeight: 600, color: "#1F1B16" }}>{selected.title}</h2>
+                      <h2 style={{ margin: "14px 0 16px", fontSize: isMobile ? 24 : 32, lineHeight: 1.25, fontWeight: 900, color: "#0f172a", letterSpacing: "-0.5px" }}>{selected.title}</h2>
                       {/* 기간·장소: 라벨이 있는 정보 칸으로 분리해 한눈에 읽히게 */}
                       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 }}>
                         {[
@@ -815,10 +815,10 @@ export default function Closed() {
                           <div key={info.key} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 14, background: "#fff", border: "1px solid #eef2f7" }}>
                             <span style={{ width: 36, height: 36, borderRadius: 10, background: "#f4f8ee", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{info.icon}</span>
                             <div style={{ minWidth: 0 }}>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: "#A39A8E", marginBottom: 2 }}>{info.label}</div>
-                              <div style={{ fontSize: isMobile ? 14 : 15, fontWeight: 600, color: "#2F2A23", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: "#94a3b8", marginBottom: 2 }}>{info.label}</div>
+                              <div style={{ fontSize: isMobile ? 14 : 15, fontWeight: 700, color: "#1e293b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {info.value}
-                                {info.sub ? <span style={{ marginLeft: 6, fontSize: 12, fontWeight: 600, color: "#4A7A1E" }}>{info.sub}</span> : null}
+                                {info.sub ? <span style={{ marginLeft: 6, fontSize: 12, fontWeight: 600, color: "#90C450" }}>{info.sub}</span> : null}
                               </div>
                             </div>
                           </div>
@@ -826,7 +826,7 @@ export default function Closed() {
                       </div>
                     </div>
                     <div style={{ padding: isMobile ? 16 : 28 }}>
-                      <p style={{ margin: 0, fontSize: isMobile ? 14 : 16, lineHeight: 1.8, color: "#5E554A" }}>
+                      <p style={{ margin: 0, fontSize: isMobile ? 14 : 16, lineHeight: 1.8, color: "#475569" }}>
                         {selected.description || "등록된 행사 설명이 없습니다."}
                       </p>
                       {/* 데스크톱: 통계 4개를 한 줄로 작게 두어 요약 영역이 포스터 높이와 맞게 한다 */}
@@ -870,17 +870,17 @@ export default function Closed() {
                       </div>
                       <div style={{ marginTop: 24, paddingTop: 22, borderTop: "1px solid #eef2f7" }}>
                         <div>
-                          <div style={{ fontSize: 20, fontWeight: 600, color: "#1F1B16" }}>이 행사에 포함된 프로그램</div>
-                          <div style={{ marginTop: 6, fontSize: 15, color: "#7B7266" }}>행사와 함께 운영된 프로그램을 카테고리별로 확인할 수 있습니다.</div>
+                          <div style={{ fontSize: 20, fontWeight: 900, color: "#0f172a" }}>이 행사에 포함된 프로그램</div>
+                          <div style={{ marginTop: 6, fontSize: 15, color: "#64748b" }}>행사와 함께 운영된 프로그램을 카테고리별로 확인할 수 있습니다.</div>
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
                             <button
                               type="button"
                               onClick={() => setProgramFilter("전체")}
                               style={{
                                 padding: isMobile ? "7px 14px" : "10px 26px", borderRadius: 999, border: "none", cursor: "pointer",
-                                background: programFilter === "전체" ? "#2F2A23" : "rgb(241,241,241)",
+                                background: programFilter === "전체" ? "#1e293b" : "rgb(241,241,241)",
                                 color: programFilter === "전체" ? "#fff" : "rgb(51,65,85)",
-                                fontSize: isMobile ? 13 : 15, fontWeight: programFilter === "전체" ? 700 : 500, transition: "color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s",
+                                fontSize: isMobile ? 13 : 15, fontWeight: programFilter === "전체" ? 700 : 500, transition: "all 0.2s",
                               }}
                             >
                               전체 {selectedProgramSummary.total || 0}개
@@ -894,9 +894,9 @@ export default function Closed() {
                                   onClick={() => setProgramFilter(key)}
                                   style={{
                                     padding: isMobile ? "7px 14px" : "10px 26px", borderRadius: 999, border: "none", cursor: "pointer",
-                                    background: programFilter === key ? "#2F2A23" : "rgb(241,241,241)",
+                                    background: programFilter === key ? "#1e293b" : "rgb(241,241,241)",
                                     color: programFilter === key ? "#fff" : "rgb(51,65,85)",
-                                    fontSize: isMobile ? 13 : 15, fontWeight: programFilter === key ? 700 : 500, transition: "color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s",
+                                    fontSize: isMobile ? 13 : 15, fontWeight: programFilter === key ? 700 : 500, transition: "all 0.2s",
                                   }}
                                 >
                                   {key} {value}개
@@ -916,7 +916,7 @@ export default function Closed() {
                             <span style={{ fontSize: 14, fontWeight: 500, color: "#adb5bd" }}>프로그램 목록을 불러오는 중입니다</span>
                           </div>
                         ) : filteredPrograms.length === 0 ? (
-                          <div style={{ padding: "28px 0 10px", fontSize: 15, color: "#A39A8E" }}>연결된 프로그램이 없습니다.</div>
+                          <div style={{ padding: "28px 0 10px", fontSize: 15, color: "#94a3b8" }}>연결된 프로그램이 없습니다.</div>
                         ) : (
                           <div style={{ marginTop: 18 }}>
                             <div className="closed-prog-scroll" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 12, maxHeight: isMobile ? "none" : 440, overflowY: isMobile ? "visible" : "auto", paddingRight: isMobile ? 0 : 4 }}>
@@ -926,7 +926,7 @@ export default function Closed() {
                                   <div
                                     key={program?.programId || `${selected.id}-${index}`}
                                     style={{
-                                      border: "1px solid #EFE9DF",
+                                      border: "1px solid #eee",
                                       borderRadius: 14,
                                       padding: "20px 20px",
                                       background: "#fff",
@@ -935,24 +935,24 @@ export default function Closed() {
                                       gap: 14,
                                       transition: "background 0.15s",
                                     }}
-                                    onMouseEnter={(e) => e.currentTarget.style.background = "#F7F4EE"}
+                                    onMouseEnter={(e) => e.currentTarget.style.background = "#fafafa"}
                                     onMouseLeave={(e) => e.currentTarget.style.background = "#fff"}
                                   >
                                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                                         <div style={{ width: 8, height: 8, borderRadius: "50%", background: categoryMeta.color, flexShrink: 0 }} />
-                                        <span style={{ fontSize: 13, fontWeight: 600, color: categoryMeta.color, letterSpacing: "0.02em" }}>
+                                        <span style={{ fontSize: 13, fontWeight: 700, color: categoryMeta.color, letterSpacing: "0.02em" }}>
                                           {categoryMeta.label}
                                         </span>
                                       </div>
-                                      <span style={{ fontSize: 13, fontWeight: 600, color: "#D3CABB" }}>
+                                      <span style={{ fontSize: 13, fontWeight: 600, color: "#ccc" }}>
                                         {String(index + 1).padStart(2, "0")}
                                       </span>
                                     </div>
-                                    <div style={{ fontSize: 17, fontWeight: 600, color: "#1F1B16", lineHeight: 1.5 }}>
+                                    <div style={{ fontSize: 17, fontWeight: 700, color: "#111", lineHeight: 1.5 }}>
                                       {program?.programTitle || "프로그램"}
                                     </div>
-                                    <div style={{ display: "flex", gap: 14, fontSize: 14, color: "#A39A8E", flexDirection: isMobile ? "column" : "row" }}>
+                                    <div style={{ display: "flex", gap: 14, fontSize: 14, color: "#999", flexDirection: isMobile ? "column" : "row" }}>
                                       <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
                                         <Calendar size={12} />
                                         {fmtProgramSchedule(program?.startAt, program?.endAt)}
@@ -964,9 +964,9 @@ export default function Closed() {
                                     </div>
                                     <div
                                       style={{
-                                        fontSize: 14,
+                                        fontSize: 14.5,
                                         lineHeight: 1.7,
-                                        color: "#8C8378",
+                                        color: "#888",
                                         display: "-webkit-box",
                                         WebkitLineClamp: 2,
                                         WebkitBoxOrient: "vertical",
@@ -993,10 +993,10 @@ export default function Closed() {
                                     minHeight: 42,
                                     borderRadius: 12,
                                     border: "1px solid #dbe3ee",
-                                    background: "#F7F4EE",
-                                    color: "#5E554A",
+                                    background: "#f8fafc",
+                                    color: "#475569",
                                     fontSize: 13,
-                                    fontWeight: 600,
+                                    fontWeight: 700,
                                     cursor: "pointer",
                                     display: "inline-flex",
                                     alignItems: "center",
@@ -1011,7 +1011,7 @@ export default function Closed() {
                             )}
                             {!isMobile && filteredPrograms.length > 4 && (
                               <div style={{ textAlign: "center", padding: "24px 0 12px" }}>
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: "#A39A8E", fontWeight: 500, letterSpacing: "0.5px" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: "#94a3b8", fontWeight: 500, letterSpacing: "0.5px" }}>
                                   <ChevronDown size={14} /> 스크롤하여 더보기 ({filteredPrograms.length - 4}개 더)
                                 </span>
                               </div>
@@ -1028,10 +1028,10 @@ export default function Closed() {
               </>
             ) : null}
 
-            <section style={{ borderRadius: 24, border: "1px solid #E4DDD0", background: "#fff", overflow: "hidden", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 8 : 12, padding: isMobile ? "16px" : "20px 24px", borderBottom: "1px solid #E4DDD0" }}>
-                <div style={{ fontSize: 16, fontWeight: 600, color: "#1F1B16" }}>종료 행사 목록</div>
-                <div style={{ fontSize: 12, color: "#A39A8E" }}>{filtered.length}개 행사</div>
+            <section style={{ borderRadius: 24, border: "1px solid #e2e8f0", background: "#fff", overflow: "hidden", boxShadow: "0 18px 36px rgba(15,23,42,0.05)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 8 : 12, padding: isMobile ? "16px" : "20px 24px", borderBottom: "1px solid #e2e8f0" }}>
+                <div style={{ fontSize: 16, fontWeight: 900, color: "#0f172a" }}>종료 행사 목록</div>
+                <div style={{ fontSize: 12, color: "#94a3b8" }}>{filtered.length}개 행사</div>
               </div>
               {filtered.length === 0 ? (
                 <EmptyState message={query ? `"${query}" 검색 결과가 없습니다` : "조건에 맞는 종료 행사가 없습니다"} description={query ? "다른 검색어로 다시 시도해 보세요" : "연도 또는 월 필터를 변경해 보세요"} />
@@ -1041,7 +1041,7 @@ export default function Closed() {
                     {filtered.slice(0, visibleCount).map((event) => {
                       const active = event.id === selected?.id;
                       return (
-                        <div key={event.id} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) 170px 110px 140px 110px", alignItems: "center", gap: isMobile ? 12 : 16, padding: isMobile ? "16px" : "16px 24px", borderTop: "1px solid #EFE9DF", background: active ? "#f4f8ee" : "#F7F4EE" }}>
+                        <div key={event.id} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) 170px 110px 140px 110px", alignItems: "center", gap: isMobile ? 12 : 16, padding: isMobile ? "16px" : "16px 24px", borderTop: "1px solid #f1f5f9", background: active ? "#f4f8ee" : "#f9fafb" }}>
                           <button type="button" onClick={() => handleSelectEvent(event.id)} style={{ border: "none", background: "none", padding: 0, textAlign: "left", cursor: "pointer", display: "grid", gap: 6 }}>
                             <div style={{ fontSize: 15, fontWeight: 600, color: "rgb(121,121,121)" }}>{event.title}</div>
                             <div style={{ fontSize: 12, color: "rgb(121,121,121)" }}>{event.dateLabel} · {event.location}</div>
@@ -1049,9 +1049,9 @@ export default function Closed() {
                           <div style={{ display: "grid", gap: 4 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                               <Users size={11} color="#90C450" />
-                              <span style={{ fontSize: 13, fontWeight: 600, color: "rgb(121,121,121)" }}>{event.participants.toLocaleString()}명</span>
+                              <span style={{ fontSize: 13, fontWeight: 800, color: "rgb(121,121,121)" }}>{event.participants.toLocaleString()}명</span>
                             </div>
-                            <div style={{ width: "100%", height: 4, borderRadius: 2, background: "#E4DDD0", overflow: "hidden" }}>
+                            <div style={{ width: "100%", height: 4, borderRadius: 2, background: "#e5e7eb", overflow: "hidden" }}>
                               <div style={{ height: "100%", borderRadius: 2, background: "#90C450", width: `${clamp((event.participants / Math.max(event.capacity || 0, event.participants || 0, 1)) * 100)}%`, transition: "width 0.3s" }} />
                             </div>
                           </div>
@@ -1065,10 +1065,10 @@ export default function Closed() {
                             return (
                               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                                 <svg width={26} height={26} style={{ transform: "rotate(-90deg)" }}>
-                                  <circle cx={13} cy={13} r={miniR} fill="none" stroke="#E4DDD0" strokeWidth={3} />
+                                  <circle cx={13} cy={13} r={miniR} fill="none" stroke="#e5e7eb" strokeWidth={3} />
                                   <circle cx={13} cy={13} r={miniR} fill="none" stroke={rateColor} strokeWidth={3} strokeLinecap="round" strokeDasharray={miniC} strokeDashoffset={miniOff} />
                                 </svg>
-                                <span style={{ fontSize: 13, fontWeight: 600, color: "rgb(121,121,121)" }}>{r}%</span>
+                                <span style={{ fontSize: 13, fontWeight: 800, color: "rgb(121,121,121)" }}>{r}%</span>
                               </div>
                             );
                           })()}
@@ -1078,7 +1078,7 @@ export default function Closed() {
                               return (
                                 <div key={i} style={{ position: "relative", width: 14, height: 14 }}>
                                   <svg width={14} height={14} viewBox="0 0 24 24">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#E4DDD0" />
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#e5e7eb" />
                                   </svg>
                                   <div style={{ position: "absolute", inset: 0, overflow: "hidden", width: `${fill * 100}%` }}>
                                     <svg width={14} height={14} viewBox="0 0 24 24" style={{ minWidth: 14 }}>
@@ -1088,7 +1088,7 @@ export default function Closed() {
                                 </div>
                               );
                             })}
-                            <span style={{ fontSize: 12, color: "rgb(121,121,121)", fontWeight: 600, marginLeft: 2 }}>{event.ratingText}</span>
+                            <span style={{ fontSize: 12, color: "rgb(121,121,121)", fontWeight: 700, marginLeft: 2 }}>{event.ratingText}</span>
                           </div>
                           <button
                             type="button"
@@ -1096,14 +1096,14 @@ export default function Closed() {
                             style={{
                               justifySelf: isMobile ? "stretch" : "end", height: 40, padding: isMobile ? "0 16px" : "5px 25px", borderRadius: 999,
                               border: "none",
-                              background: active ? "#2F2A23" : "#EFE9DF",
+                              background: active ? "#1e293b" : "rgb(235,235,235)",
                               color: active ? "#fff" : "rgb(89,89,89)",
-                              fontSize: 12, fontWeight: 600, cursor: "pointer",
+                              fontSize: 12, fontWeight: 800, cursor: "pointer",
                               display: "inline-flex", alignItems: "center", gap: 5,
-                              transition: "color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s",
+                              transition: "all 0.2s",
                             }}
                             onMouseEnter={(e) => { if (!active) { e.currentTarget.style.background = "#d4d4d4"; } }}
-                            onMouseLeave={(e) => { if (!active) { e.currentTarget.style.background = "#EFE9DF"; } }}
+                            onMouseLeave={(e) => { if (!active) { e.currentTarget.style.background = "rgb(235,235,235)"; } }}
                           >
                             {active ? <ChevronRight size={12} /> : null}
                             {active ? "선택됨" : "결과 보기"}
@@ -1113,20 +1113,20 @@ export default function Closed() {
                     })}
                   </div>
                   {visibleCount < filtered.length && (
-                    <div style={{ padding: isMobile ? "16px" : "16px 24px", borderTop: "1px solid #EFE9DF" }}>
+                    <div style={{ padding: isMobile ? "16px" : "16px 24px", borderTop: "1px solid #f1f5f9" }}>
                       <button
                         type="button"
                         onClick={() => setVisibleCount((v) => v + listLoadStep)}
                         style={{
                           width: "100%", height: 44, borderRadius: 12,
-                          border: "1.5px solid #E4DDD0", background: "#F7F4EE",
-                          color: "#5E554A", fontSize: 16, fontWeight: 600,
+                          border: "1.5px solid #e2e8f0", background: "#f8fafc",
+                          color: "#475569", fontSize: 16, fontWeight: 700,
                           cursor: "pointer", display: "flex", alignItems: "center",
                           justifyContent: "center", gap: 8,
-                          transition: "color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s",
+                          transition: "all 0.2s",
                         }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = "#f4f8ee"; e.currentTarget.style.borderColor = "#90C450"; e.currentTarget.style.color = "#90C450"; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.background = "#F7F4EE"; e.currentTarget.style.borderColor = "#E4DDD0"; e.currentTarget.style.color = "#5E554A"; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.borderColor = "#e2e8f0"; e.currentTarget.style.color = "#475569"; }}
                       >
                         <ChevronDown size={16} />
                         더보기 ({Math.min(5, filtered.length - visibleCount)}개)

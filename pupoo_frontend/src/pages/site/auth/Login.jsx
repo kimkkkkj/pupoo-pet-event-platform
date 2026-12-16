@@ -48,7 +48,7 @@ const SocialButton = ({ onClick, style, children, compact = false }) => {
         border: "none",
         cursor: "pointer",
         fontSize: compact ? 14 : 16,
-        fontFamily: "var(--font-sans)",
+        fontFamily: "'Noto Sans KR', sans-serif",
         fontWeight: 600,
         transition: "filter 0.15s, box-shadow 0.15s",
         filter: hovered ? "brightness(0.93)" : "brightness(1)",
@@ -406,7 +406,7 @@ const LoginPage = ({ leftBgImage = null }) => {
       {toast && (
         <div style={{
           position: "fixed", bottom: isMobile ? "calc(env(safe-area-inset-bottom, 0px) + 16px)" : 40, left: "50%", transform: "translateX(-50%)",
-          background: "#fff", color: "#3A342C", fontSize: isMobile ? 13 : 14, fontWeight: 600,
+          background: "#fff", color: "#333", fontSize: isMobile ? 13 : 14, fontWeight: 600,
           padding: isMobile ? "12px 20px" : "14px 32px", borderRadius: 14, border: "1px solid #e8e8e8",
           boxShadow: "0 8px 32px rgba(0,0,0,.12)", zIndex: 9999,
           animation: "login-toast-in .3s ease, login-toast-out .3s ease 2s forwards",
@@ -420,7 +420,7 @@ const LoginPage = ({ leftBgImage = null }) => {
         @keyframes login-toast-out { from { opacity:1; } to { opacity:0; transform:translateX(-50%) translateY(16px); } }
 
         .lg-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 20px; }
-        .lg-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #5E554A; cursor: pointer; user-select: none; }
+        .lg-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #4b5563; cursor: pointer; user-select: none; }
         .lg-check input { width: 18px; height: 18px; accent-color: #6FA436; cursor: pointer; }
 
         .lg-social { display: flex; flex-direction: column; gap: 8px; }

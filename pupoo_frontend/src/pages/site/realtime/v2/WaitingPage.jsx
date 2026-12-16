@@ -74,7 +74,7 @@ function WaitingView({ eventId }) {
             <span className="rk-verdict-label" style={{ color: view.isOpen ? "var(--ink)" : "#78716c" }}>
               <i style={{ background: view.isOpen ? "#3f7d3a" : "var(--mute)" }} />{view.isOpen ? "지금 대기" : "운영 시간 아님"}
             </span>
-            <h2 className="rk-verdict-title" style={{ fontWeight: 600 }}>{hero.title}</h2>
+            <h2 className="rk-verdict-title" style={{ fontWeight: 700 }}>{hero.title}</h2>
             {hero.sub ? <p className="rk-verdict-sub">{hero.sub}</p> : null}
             <div className="rk-stats">
               <div className="rk-stat">

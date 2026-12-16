@@ -30,9 +30,10 @@ const styles = {
   },
   title: {
     fontSize: 46,
-    fontWeight: 600,
-    color: "#1F1B16",
+    fontWeight: 800,
+    color: "#111827",
     margin: 0,
+    letterSpacing: "-1px",
     lineHeight: "66px",
   },
   breadcrumb: {
@@ -47,16 +48,16 @@ const styles = {
     flexShrink: 0,
   },
   breadcrumbSep: {
-    color: "#D3CABB",
+    color: "#d1d5db",
     fontSize: 10,
   },
   breadcrumbCurrent: {
-    color: "#7B7266",
+    color: "#6b7280",
     fontWeight: 600,
   },
   subtitle: {
     fontSize: 20,
-    color: "#7B7266",
+    color: "#6b7280",
     fontWeight: 400,
     margin: "8px 0 0",
     lineHeight: 1.6,
@@ -78,12 +79,12 @@ const styles = {
     padding: "13px 8px",
     fontSize: 17,
     fontWeight: 600,
-    background: "#EFE9DF",
+    background: "rgb(235,235,235)",
     border: "none",
     cursor: "pointer",
-    transition: "color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s",
-    fontFamily: "var(--font-sans)",
-    color: "#7B7266",
+    transition: "all 0.15s",
+    fontFamily: "'JeonjuCraftGothic', Apple SD Gothic Neo, Malgun Gothic, '맑은 고딕', sans-serif",
+    color: "#6b7280",
     textAlign: "center",
     whiteSpace: "nowrap",
     borderRadius: 0,
@@ -93,12 +94,12 @@ const styles = {
     gap: 8,
   },
   tabActive: {
-    color: "#1F1B16",
+    color: "#fff",
     background: "#90C450",
     borderRadius: 8,
   },
   tabHover: {
-    color: "#4A7A1E",
+    color: "#90C450",
   },
 };
 
@@ -179,7 +180,7 @@ export default function PageHeader({ title, subtitle, icon, titleStyle, subtitle
     fontSize: isMobile ? 12 : (subtitleStyle?.fontSize ?? styles.subtitle.fontSize),
     margin: isMobile ? "4px 0 0" : styles.subtitle.margin,
     lineHeight: isMobile ? 1.5 : styles.subtitle.lineHeight,
-    color: isMobile ? "#A39A8E" : (subtitleStyle?.color ?? styles.subtitle.color),
+    color: isMobile ? "#9ca3af" : (subtitleStyle?.color ?? styles.subtitle.color),
   };
 
   const tabsStyle = {
@@ -257,10 +258,10 @@ export default function PageHeader({ title, subtitle, icon, titleStyle, subtitle
                 whiteSpace: "nowrap",
                 borderRadius: 8,
                 border: "none",
-                background: isActive ? "#1F1B16" : "#EFE9DF",
-                color: isActive ? "#fff" : "#8C8378",
+                background: isActive ? "#111827" : "rgb(235,235,235)",
+                color: isActive ? "#fff" : "#888",
                 cursor: "pointer",
-                transition: "color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s",
+                transition: "all 0.15s",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -297,9 +298,9 @@ export default function PageHeader({ title, subtitle, icon, titleStyle, subtitle
                     <span style={{
                       display: "inline-flex", alignItems: "center", justifyContent: "center",
                       minWidth: 22, height: isMobile ? 20 : 22, borderRadius: 11, padding: "0 6px",
-                      fontSize: isMobile ? 11 : 12, fontWeight: 600, lineHeight: 1,
+                      fontSize: isMobile ? 11 : 12, fontWeight: 700, lineHeight: 1,
                       background: isActive ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.07)",
-                      color: isActive ? "#fff" : "#7B7266",
+                      color: isActive ? "#fff" : "#6b7280",
                     }}>
                       {tabCounts[cat.countKey] ?? 0}
                     </span>

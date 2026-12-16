@@ -49,30 +49,30 @@ const styles = `
     max-width: 1400px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; height: 64px;
   }
-  .dt-header-title { font-size: 17px; font-weight: 600; color: #1F1B16; }
-  .dt-header-sub { font-size: 12px; color: #A39A8E; margin-top: 1px; }
+  .dt-header-title { font-size: 17px; font-weight: 800; color: #111827; }
+  .dt-header-sub { font-size: 12px; color: #9ca3af; margin-top: 1px; }
   .dt-nav { display: flex; gap: 4px; }
   .dt-nav-btn {
     height: 34px; padding: 0 14px; border: none; border-radius: 8px;
-    font-size: 13px; font-weight: 500; color: #7B7266; background: transparent;
-    cursor: pointer; font-family: inherit; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
+    font-size: 13px; font-weight: 500; color: #6b7280; background: transparent;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
   }
-  .dt-nav-btn:hover { background: #f8f9fc; color: #1F1B16; }
-  .dt-nav-btn.active { background: #90C450; color: #1F1B16; font-weight: 600; }
+  .dt-nav-btn:hover { background: #f8f9fc; color: #111827; }
+  .dt-nav-btn.active { background: #90C450; color: #fff; font-weight: 600; }
 
   .dt-container { max-width: 1400px; margin: 0 auto; padding: 32px 25px 64px; }
 
   /* Event picker */
   .dt-event-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
   .dt-event-tab {
-    padding: 10px 20px; border: 1px solid #E4DDD0; border-radius: 10px;
-    background: #fff; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; text-align: left;
+    padding: 10px 20px; border: 1px solid #e2e8f0; border-radius: 10px;
+    background: #fff; cursor: pointer; transition: all 0.15s; text-align: left;
   }
   .dt-event-tab:hover { border-color: #90C450; }
   .dt-event-tab.active { border-color: #90C450; background: #eff4ff; }
-  .dt-event-tab-name { font-size: 13px; font-weight: 600; color: #1F1B16; }
-  .dt-event-tab.active .dt-event-tab-name { color: #4A7A1E; }
-  .dt-event-tab-date { font-size: 11px; color: #A39A8E; margin-top: 2px; }
+  .dt-event-tab-name { font-size: 13px; font-weight: 700; color: #111827; }
+  .dt-event-tab.active .dt-event-tab-name { color: #90C450; }
+  .dt-event-tab-date { font-size: 11px; color: #9ca3af; margin-top: 2px; }
 
   /* Hero banner */
   .dt-hero {
@@ -82,18 +82,18 @@ const styles = `
   }
   .dt-hero-content { position: relative; z-index: 1; }
   .dt-hero-category { font-size: 12px; font-weight: 600; opacity: 0.8; margin-bottom: 8px; }
-  .dt-hero-title { font-size: 26px; font-weight: 600; margin-bottom: 12px; line-height: 1.25; }
+  .dt-hero-title { font-size: 26px; font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
   .dt-hero-meta { display: flex; gap: 20px; flex-wrap: wrap; }
   .dt-hero-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; opacity: 0.9; }
   .dt-hero-actions { display: flex; gap: 8px; flex-shrink: 0; position: relative; z-index: 1; align-self: flex-start; }
   .dt-hero-btn {
-    height: 36px; padding: 0 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    height: 36px; padding: 0 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
     cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: inherit;
-    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; white-space: nowrap;
+    transition: all 0.15s; white-space: nowrap;
   }
   .dt-hero-btn.white { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
   .dt-hero-btn.white:hover { background: rgba(255,255,255,0.35); }
-  .dt-hero-btn.solid { background: #fff; color: #4A7A1E; border: none; font-weight: 600; }
+  .dt-hero-btn.solid { background: #fff; color: #90C450; border: none; font-weight: 700; }
   .dt-hero-btn.solid:hover { opacity: 0.92; }
 
   /* Layout */
@@ -103,7 +103,7 @@ const styles = `
   .dt-card { background: #fff; border: 1px solid #e9ecef; border-radius: 13px; padding: 24px 28px; margin-bottom: 16px; }
   .dt-card:last-child { margin-bottom: 0; }
   .dt-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #f1f3f5; }
-  .dt-card-title { font-size: 15px; font-weight: 600; color: #1F1B16; display: flex; align-items: center; gap: 8px; }
+  .dt-card-title { font-size: 15px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 8px; }
   .dt-card-title-icon { width: 24px; height: 24px; border-radius: 6px; background: #eff4ff; display: flex; align-items: center; justify-content: center; }
 
   /* Schedule timeline */
@@ -113,17 +113,17 @@ const styles = `
     border-bottom: 1px solid #f1f3f5; cursor: pointer;
   }
   .dt-tl-item:last-child { border-bottom: none; }
-  .dt-tl-item:hover .dt-tl-title { color: #4A7A1E; }
-  .dt-tl-time { flex-shrink: 0; width: 80px; font-size: 12px; font-weight: 600; color: #A39A8E; padding-top: 2px; }
+  .dt-tl-item:hover .dt-tl-title { color: #90C450; }
+  .dt-tl-time { flex-shrink: 0; width: 80px; font-size: 12px; font-weight: 600; color: #9ca3af; padding-top: 2px; }
   .dt-tl-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; }
   .dt-tl-body { flex: 1; min-width: 0; }
-  .dt-tl-title { font-size: 14px; font-weight: 600; color: #1F1B16; margin-bottom: 3px; transition: color 0.15s; }
-  .dt-tl-speaker { font-size: 12px; color: #7B7266; margin-bottom: 4px; }
+  .dt-tl-title { font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 3px; transition: color 0.15s; }
+  .dt-tl-speaker { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
   .dt-tl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
   .dt-tl-tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-  .dt-tl-chevron { flex-shrink: 0; color: #D3CABB; margin-top: 2px; transition: transform 0.15s; }
+  .dt-tl-chevron { flex-shrink: 0; color: #d1d5db; margin-top: 2px; transition: transform 0.15s; }
   .dt-tl-chevron.open { transform: rotate(180deg); }
-  .dt-tl-expand { padding: 12px 0 4px 24px; font-size: 13px; color: #7B7266; line-height: 1.6; }
+  .dt-tl-expand { padding: 12px 0 4px 24px; font-size: 13px; color: #6b7280; line-height: 1.6; }
 
   /* Speakers */
   .dt-speaker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -134,31 +134,31 @@ const styles = `
   .dt-speaker-avatar {
     width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 600;
+    font-size: 18px; font-weight: 700;
   }
-  .dt-speaker-name { font-size: 13px; font-weight: 600; color: #1F1B16; margin-bottom: 2px; }
-  .dt-speaker-title { font-size: 11px; color: #7B7266; }
-  .dt-speaker-org { font-size: 11px; color: #A39A8E; margin-top: 2px; }
+  .dt-speaker-name { font-size: 13.5px; font-weight: 700; color: #111827; margin-bottom: 2px; }
+  .dt-speaker-title { font-size: 11.5px; color: #6b7280; }
+  .dt-speaker-org { font-size: 11px; color: #9ca3af; margin-top: 2px; }
 
   /* Right info */
   .dt-info-row { padding: 12px 0; border-bottom: 1px solid #f1f3f5; display: flex; gap: 12px; align-items: flex-start; }
   .dt-info-row:last-child { border-bottom: none; }
-  .dt-info-icon { color: #A39A8E; flex-shrink: 0; margin-top: 1px; }
-  .dt-info-label { font-size: 11px; color: #A39A8E; margin-bottom: 3px; }
-  .dt-info-val { font-size: 13px; font-weight: 600; color: #1F1B16; line-height: 1.4; }
+  .dt-info-icon { color: #9ca3af; flex-shrink: 0; margin-top: 1px; }
+  .dt-info-label { font-size: 11.5px; color: #9ca3af; margin-bottom: 3px; }
+  .dt-info-val { font-size: 13px; font-weight: 600; color: #111827; line-height: 1.4; }
 
   .dt-cta-btn {
     width: 100%; height: 46px; border: none; border-radius: 10px;
-    background: #90C450; color: #1F1B16; font-size: 14px; font-weight: 600;
+    background: #90C450; color: #fff; font-size: 14px; font-weight: 700;
     cursor: pointer; font-family: inherit; display: flex; align-items: center;
     justify-content: center; gap: 8px; margin-top: 20px; transition: background 0.15s;
   }
   .dt-cta-btn:hover { background: #1640b0; }
   .dt-map-thumb {
-    width: 100%; height: 120px; background: #e8edf5;
+    width: 100%; height: 120px; background: linear-gradient(135deg, #e8edf5 0%, #d1dae9 100%);
     border-radius: 10px; margin-top: 16px; display: flex; align-items: center;
-    justify-content: center; color: #7B7266; font-size: 13px; font-weight: 600; gap: 6px;
-    border: 1px solid #E4DDD0;
+    justify-content: center; color: #6b7280; font-size: 13px; font-weight: 600; gap: 6px;
+    border: 1px solid #e2e8f0;
   }
 
   @media (max-width: 1000px) {
@@ -186,7 +186,7 @@ const EVENTS = [
     location: "코엑스 컨벤션홀 A·B동, 서울 강남구",
     capacity: 1200,
     registered: 748,
-    gradient: "#90C450",
+    gradient: "linear-gradient(135deg, #90C450 0%, #6366f1 100%)",
     organizer: "한국클라우드산업협회",
     contact: "summit@kcca.or.kr",
     website: "https://cloudtech2026.kr",
@@ -196,7 +196,7 @@ const EVENTS = [
         title: "등록 및 입장",
         speaker: "",
         type: "break",
-        color: "#A39A8E",
+        color: "#9ca3af",
         desc: "사전 등록 확인 후 네임택 수령 및 행사장 입장.",
       },
       {
@@ -204,7 +204,7 @@ const EVENTS = [
         title: "개막식 및 키노트",
         speaker: "이승현 회장 · 한국클라우드산업협회",
         type: "keynote",
-        color: "#4A7A1E",
+        color: "#90C450",
         desc: "2026 클라우드 시장 전망과 국내외 동향을 발표합니다.",
       },
       {
@@ -220,7 +220,7 @@ const EVENTS = [
         title: "네트워킹 런치",
         speaker: "",
         type: "break",
-        color: "#A39A8E",
+        color: "#9ca3af",
         desc: "참가자 간 자유 네트워킹 시간입니다. 도시락이 제공됩니다.",
       },
       {
@@ -255,7 +255,7 @@ const EVENTS = [
         org: "한국클라우드산업협회",
         emoji: "👤",
         bg: "#eff4ff",
-        color: "#4A7A1E",
+        color: "#90C450",
       },
       {
         name: "박민준",
@@ -292,7 +292,7 @@ const EVENTS = [
     location: "강남 D.CAMP 4층, 서울",
     capacity: 80,
     registered: 62,
-    gradient: "#7c3aed",
+    gradient: "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
     organizer: "D.CAMP × 모두의연구소",
     contact: "workshop@dcamp.kr",
     website: "https://dcamp.kr",
@@ -302,7 +302,7 @@ const EVENTS = [
         title: "환경 설정 및 오리엔테이션",
         speaker: "",
         type: "break",
-        color: "#A39A8E",
+        color: "#9ca3af",
         desc: "Python 환경 및 Colab 세팅을 함께 진행합니다.",
       },
       {
@@ -326,7 +326,7 @@ const EVENTS = [
         title: "Q&A 및 마무리",
         speaker: "",
         type: "break",
-        color: "#A39A8E",
+        color: "#9ca3af",
         desc: "자유 질의응답 시간입니다.",
       },
     ],
@@ -382,7 +382,7 @@ export default function Detail() {
         title="행사 일정 안내"
         subtitle={SUBTITLE_MAP[currentPath]}
         icon={<CalendarDays size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={SERVICE_CATEGORIES}
         currentPath={currentPath}
@@ -523,9 +523,9 @@ export default function Detail() {
                   <div key={i} className="dt-speaker-card">
                     <div
                       className="dt-speaker-avatar"
-                      style={{ background: "#EFE9DF", color: "#5E554A" }}
+                      style={{ background: sp.bg, color: sp.color }}
                     >
-                      {sp.name?.slice(0, 1)}
+                      {sp.emoji}
                     </div>
                     <div>
                       <div className="dt-speaker-name">{sp.name}</div>

@@ -191,7 +191,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -221,7 +221,7 @@ function StatusDot({ status, label }) {
         alignItems: "center",
         gap: 4,
         fontSize: 12,
-        fontWeight: 600,
+        fontWeight: 700,
         padding: "3px 10px",
         borderRadius: 99,
         background: s.bg,
@@ -594,8 +594,8 @@ function SlidePanel({
                     {on ? <Check size={12} color="#fff" strokeWidth={3} /> : null}
                   </span>
                   <span style={{ minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: 14, fontWeight: 600, color: ds.ink }}>{option.label}</span>
-                    <span style={{ display: "block", marginTop: 3, fontSize: 12, color: ds.ink4, lineHeight: 1.5 }}>
+                    <span style={{ display: "block", fontSize: 14.5, fontWeight: 600, color: ds.ink }}>{option.label}</span>
+                    <span style={{ display: "block", marginTop: 3, fontSize: 12.5, color: ds.ink4, lineHeight: 1.5 }}>
                       {RECIPIENT_DESC[option.value]}
                     </span>
                   </span>
@@ -870,11 +870,11 @@ export default function AlertManage() {
                 border: active ? `1px solid ${ds.brand}` : `1px solid ${ds.line}`,
                 background: active ? ds.brand : "transparent",
                 color: active ? "#fff" : ds.ink3,
-                fontSize: 13,
+                fontSize: 13.5,
                 fontWeight: 600,
                 cursor: "pointer",
                 fontFamily: ds.ff,
-                transition: `background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
+                transition: "all .15s ease",
               }}
             >
               <span>{option.label}</span>
@@ -889,7 +889,7 @@ export default function AlertManage() {
                   alignItems: "center",
                   justifyContent: "center",
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: active ? ds.brandText : ds.ink4,
                 }}
               >
@@ -924,7 +924,7 @@ export default function AlertManage() {
               checked={selected.length === rows.length && rows.length > 0}
               onChange={toggleAll}
             />
-            <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+            <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
               알림 발송 내역
             </span>
             <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
@@ -941,7 +941,7 @@ export default function AlertManage() {
                   borderRadius: 6,
                   border: `1px solid ${ds.red}33`,
                   background: ds.redSoft,
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: 600,
                   color: ds.red,
                   cursor: "pointer",
@@ -965,7 +965,7 @@ export default function AlertManage() {
                   padding: "0 12px 0 30px",
                   borderRadius: 7,
                   border: `1px solid ${ds.line}`,
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontFamily: ds.ff,
                   color: ds.ink,
                   outline: "none",
@@ -997,8 +997,8 @@ export default function AlertManage() {
                 border: "none",
                 background: ds.brand,
                 color: "#fff",
-                fontSize: 12,
-                fontWeight: 600,
+                fontSize: 12.5,
+                fontWeight: 700,
                 cursor: "pointer",
                 fontFamily: ds.ff,
                 justifyContent: "center",
@@ -1082,9 +1082,9 @@ export default function AlertManage() {
                   </div>
                   <span
                     style={{
-                      fontSize: 13,
+                      fontSize: 13.5,
                       color: ds.ink,
-                      fontWeight: 600,
+                      fontWeight: 700,
                       minWidth: 0,
                       wordBreak: "keep-all",
                     }}
@@ -1094,7 +1094,7 @@ export default function AlertManage() {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                     <span
                       style={{
-                        fontSize: 12,
+                        fontSize: 12.5,
                         color: ds.ink4,
                         maxWidth: "100%",
                         wordBreak: "keep-all",
@@ -1130,8 +1130,8 @@ export default function AlertManage() {
                           borderRadius: 8,
                           border: `1px solid ${ds.green}25`,
                           background: ds.greenSoft,
-                          fontSize: 12,
-                          fontWeight: 600,
+                          fontSize: 12.5,
+                          fontWeight: 700,
                           color: ds.green,
                           cursor: "pointer",
                           fontFamily: ds.ff,
@@ -1155,8 +1155,8 @@ export default function AlertManage() {
                         borderRadius: 8,
                         border: `1px solid ${ds.brand}25`,
                         background: `${ds.brand}08`,
-                        fontSize: 12,
-                        fontWeight: 600,
+                        fontSize: 12.5,
+                        fontWeight: 700,
                         color: ds.brand,
                         cursor: "pointer",
                         fontFamily: ds.ff,
@@ -1175,8 +1175,8 @@ export default function AlertManage() {
                         borderRadius: 8,
                         border: `1px solid ${ds.red}22`,
                         background: ds.redSoft,
-                        fontSize: 12,
-                        fontWeight: 600,
+                        fontSize: 12.5,
+                        fontWeight: 700,
                         color: ds.red,
                         cursor: "pointer",
                         fontFamily: ds.ff,
@@ -1198,7 +1198,7 @@ export default function AlertManage() {
               <span
                 style={{
                   flex: 1,
-                  fontSize: 13,
+                  fontSize: 13.5,
                   color: ds.ink,
                   fontWeight: 600,
                   overflow: "hidden",
@@ -1222,7 +1222,7 @@ export default function AlertManage() {
                   style={{
                     width: 160,
                     minWidth: 0,
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: ds.ink4,
                     textAlign: "left",
                     whiteSpace: "nowrap",

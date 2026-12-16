@@ -61,7 +61,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -182,7 +182,7 @@ function ProgramFormModal({ item, onSave, onClose, isEdit, eventName }) {
   return (
     <FormSheet
       title={isEdit ? "프로그램 수정" : "새 프로그램 등록"}
-      description={<><span style={{ color: ds.brand, fontWeight: 600 }}>
+      description={<><span style={{ color: ds.brand, fontWeight: 700 }}>
                     {eventName}
                   </span>{" "}
                   행사에 프로그램을 {isEdit ? "수정" : "등록"}합니다</>}
@@ -217,7 +217,7 @@ function ProgramFormModal({ item, onSave, onClose, isEdit, eventName }) {
                 background: ds.brand,
                 color: "#fff",
                 fontSize: 14,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: "pointer",
                 fontFamily: ds.ff,
               }}
@@ -234,7 +234,7 @@ function ProgramFormModal({ item, onSave, onClose, isEdit, eventName }) {
                   border: `1px solid ${ds.red}33`,
                   borderRadius: 10,
                   padding: "10px 14px",
-                  fontSize: 12,
+                  fontSize: 12.5,
                   color: ds.red,
                   marginBottom: 18,
                   fontWeight: 600,
@@ -265,7 +265,7 @@ function ProgramFormModal({ item, onSave, onClose, isEdit, eventName }) {
                     textAlign: "center",
                     cursor: "pointer",
                     background: dragOver ? `${ds.brand}08` : ds.bg,
-                    transition: `background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}`,
+                    transition: "all .2s ease",
                   }}
                   onMouseEnter={(e) => {
                     if (!dragOver) {
@@ -498,7 +498,7 @@ function ProgramFormModal({ item, onSave, onClose, isEdit, eventName }) {
                   >
                     <span style={{ fontSize: 14 }}>{s.icon}</span>
                     <span
-                      style={{ fontSize: 12, fontWeight: 600, color: s.c }}
+                      style={{ fontSize: 12.5, fontWeight: 700, color: s.c }}
                     >
                       상태: {s.l} (일정 기준 자동)
                     </span>
@@ -538,7 +538,7 @@ function ProgramDetailModal({ item, onClose, onEdit, onDelete }) {
           }}
         >
           <h3
-            style={{ fontSize: 16, fontWeight: 600, color: ds.ink, margin: 0 }}
+            style={{ fontSize: 16, fontWeight: 700, color: ds.ink, margin: 0 }}
           >
             프로그램 상세
           </h3>
@@ -599,7 +599,7 @@ function ProgramDetailModal({ item, onClose, onEdit, onDelete }) {
             <span
               style={{
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink4,
               }}
             >
@@ -612,7 +612,7 @@ function ProgramDetailModal({ item, onClose, onEdit, onDelete }) {
           <h4
             style={{
               fontSize: 17,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.ink,
               margin: "0 0 14px",
             }}
@@ -693,7 +693,7 @@ function ProgramDetailModal({ item, onClose, onEdit, onDelete }) {
               background: ds.brand,
               color: "#fff",
               fontSize: 13,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               display: "flex",
@@ -1027,7 +1027,7 @@ export default function ProgramManage({ subTab = "all" }) {
               <h3
                 style={{
                   fontSize: 17,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -1044,7 +1044,7 @@ export default function ProgramManage({ subTab = "all" }) {
             {selectedEvent.date && (
               <p
                 style={{
-                  fontSize: 12,
+                  fontSize: 12.5,
                   color: ds.ink4,
                   margin: "4px 0 0",
                   display: "flex",
@@ -1119,12 +1119,12 @@ export default function ProgramManage({ subTab = "all" }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", minWidth: 0 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
                   프로그램 목록
                 </span>
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 12.5,
                     fontWeight: 600,
                     color: ds.ink4,
                     background: ds.lineSoft,
@@ -1137,8 +1137,8 @@ export default function ProgramManage({ subTab = "all" }) {
                 {hasSelected && (
                   <span
                     style={{
-                      fontSize: 12,
-                      fontWeight: 600,
+                      fontSize: 12.5,
+                      fontWeight: 700,
                       color: ds.brand,
                       background: `${ds.brand}0C`,
                       padding: "4px 10px",
@@ -1203,8 +1203,8 @@ export default function ProgramManage({ subTab = "all" }) {
                     border: "none",
                     background: ds.brand,
                     color: "#fff",
-                    fontSize: 12,
-                    fontWeight: 600,
+                    fontSize: 12.5,
+                    fontWeight: 700,
                     cursor: "pointer",
                     fontFamily: ds.ff,
                     width: isMobile ? "100%" : "auto",
@@ -1260,7 +1260,7 @@ export default function ProgramManage({ subTab = "all" }) {
                                 />
                               )}
                               <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                                <div style={{ fontSize: 14, fontWeight: 700, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                   {r.name}
                                 </div>
                                 <div style={{ fontSize: 12, color: ds.ink4, fontFamily: "monospace", marginTop: 2 }}>
@@ -1272,7 +1272,7 @@ export default function ProgramManage({ subTab = "all" }) {
                               <Pill color={ds.violet} bg="#8B5CF610">{r.category}</Pill>
                               <Pill color={st.c} bg={st.bg}>{st.l}</Pill>
                             </div>
-                            <div style={{ marginTop: 10, fontSize: 12, color: ds.ink3 }}>
+                            <div style={{ marginTop: 10, fontSize: 12.5, color: ds.ink3 }}>
                               등록 인원 {r.enrolled || 0}명
                             </div>
                           </div>
@@ -1300,7 +1300,7 @@ export default function ProgramManage({ subTab = "all" }) {
                                 background: action.bg,
                                 color: action.color,
                                 fontSize: 12,
-                                fontWeight: 600,
+                                fontWeight: 700,
                                 cursor: "pointer",
                                 fontFamily: ds.ff,
                               }}
@@ -1332,8 +1332,8 @@ export default function ProgramManage({ subTab = "all" }) {
                       key={i}
                       style={{
                         padding: "10px 14px",
-                        fontSize: 12,
-                        fontWeight: 600,
+                        fontSize: 12.5,
+                        fontWeight: 700,
                         color: ds.ink4,
                         textAlign: c.align || "left",
                         letterSpacing: 0.3,
@@ -1457,7 +1457,7 @@ export default function ProgramManage({ subTab = "all" }) {
                               <div
                                 style={{
                                   fontSize: 13,
-                                  fontWeight: 600,
+                                  fontWeight: 700,
                                   color: ds.ink,
                                 }}
                               >
@@ -1484,7 +1484,7 @@ export default function ProgramManage({ subTab = "all" }) {
                           style={{
                             padding: "11px 14px",
                             fontSize: 13,
-                            fontWeight: 600,
+                            fontWeight: 700,
                             color: ds.ink,
                             textAlign: "right",
                           }}

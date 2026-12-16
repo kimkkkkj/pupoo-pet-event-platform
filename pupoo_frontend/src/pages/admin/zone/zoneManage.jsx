@@ -38,7 +38,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -208,7 +208,7 @@ function BoothDetailModal({ item, onClose, onEdit, onDelete }) {
           }}
         >
           <h3
-            style={{ fontSize: 16, fontWeight: 600, color: ds.ink, margin: 0 }}
+            style={{ fontSize: 16, fontWeight: 700, color: ds.ink, margin: 0 }}
           >
             체험존 상세
           </h3>
@@ -248,7 +248,7 @@ function BoothDetailModal({ item, onClose, onEdit, onDelete }) {
             <span
               style={{
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink4,
               }}
             >
@@ -261,7 +261,7 @@ function BoothDetailModal({ item, onClose, onEdit, onDelete }) {
           <h4
             style={{
               fontSize: 17,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.ink,
               margin: "0 0 14px",
             }}
@@ -341,7 +341,7 @@ function BoothDetailModal({ item, onClose, onEdit, onDelete }) {
               background: ds.brand,
               color: "#fff",
               fontSize: 13,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               display: "flex",
@@ -589,7 +589,7 @@ export default function ZoneManage({ subTab = "all" }) {
               <h3
                 style={{
                   fontSize: 17,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -653,12 +653,12 @@ export default function ZoneManage({ subTab = "all" }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", minWidth: 0 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
                   체험존 목록
                 </span>
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 12.5,
                     fontWeight: 600,
                     color: ds.ink4,
                     background: ds.lineSoft,
@@ -671,8 +671,8 @@ export default function ZoneManage({ subTab = "all" }) {
                 {hasSelected && (
                   <span
                     style={{
-                      fontSize: 12,
-                      fontWeight: 600,
+                      fontSize: 12.5,
+                      fontWeight: 700,
                       color: ds.brand,
                       background: `${ds.brand}0C`,
                       padding: "4px 10px",
@@ -737,8 +737,8 @@ export default function ZoneManage({ subTab = "all" }) {
                     border: "none",
                     background: ds.brand,
                     color: "#fff",
-                    fontSize: 12,
-                    fontWeight: 600,
+                    fontSize: 12.5,
+                    fontWeight: 700,
                     cursor: "pointer",
                     fontFamily: ds.ff,
                     width: isMobile ? "100%" : "auto",
@@ -776,7 +776,7 @@ export default function ZoneManage({ subTab = "all" }) {
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start" }}>
                           <div style={{ minWidth: 0, flex: 1 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", minWidth: 0 }}>
-                              <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                              <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                 {r.placeName}
                               </span>
                               <Pill color={sc.c} bg={sc.bg}>
@@ -795,13 +795,13 @@ export default function ZoneManage({ subTab = "all" }) {
                               </div>
                               <div style={{ minWidth: 0 }}>
                                 <div style={{ fontSize: 12, color: ds.ink4, marginBottom: 3 }}>구역</div>
-                                <div style={{ fontSize: 12, color: ds.ink3, fontWeight: 600, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                                <div style={{ fontSize: 12.5, color: ds.ink3, fontWeight: 600, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                   {zoneLabel(r.zone)}
                                 </div>
                               </div>
                               <div style={{ minWidth: 0, gridColumn: "1 / -1" }}>
                                 <div style={{ fontSize: 12, color: ds.ink4, marginBottom: 3 }}>업체</div>
-                                <div style={{ fontSize: 12, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                                <div style={{ fontSize: 12.5, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                   {r.company || "-"}
                                 </div>
                               </div>
@@ -831,7 +831,7 @@ export default function ZoneManage({ subTab = "all" }) {
                                 background: action.bg,
                                 color: action.color,
                                 fontSize: 12,
-                                fontWeight: 600,
+                                fontWeight: 700,
                                 cursor: "pointer",
                                 fontFamily: ds.ff,
                               }}
@@ -864,8 +864,8 @@ export default function ZoneManage({ subTab = "all" }) {
                       key={i}
                       style={{
                         padding: "10px 14px",
-                        fontSize: 12,
-                        fontWeight: 600,
+                        fontSize: 12.5,
+                        fontWeight: 700,
                         color: ds.ink4,
                         textAlign: "left",
                         ...(c.w ? { width: c.w } : {}),
@@ -957,7 +957,7 @@ export default function ZoneManage({ subTab = "all" }) {
                           <div
                             style={{
                               fontSize: 13,
-                              fontWeight: 600,
+                              fontWeight: 700,
                               color: ds.ink,
                             }}
                           >
@@ -980,7 +980,7 @@ export default function ZoneManage({ subTab = "all" }) {
                         <td
                           style={{
                             padding: "11px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink3,
                             fontWeight: 600,
                           }}
@@ -990,7 +990,7 @@ export default function ZoneManage({ subTab = "all" }) {
                         <td
                           style={{
                             padding: "11px 14px",
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: ds.ink3,
                           }}
                         >

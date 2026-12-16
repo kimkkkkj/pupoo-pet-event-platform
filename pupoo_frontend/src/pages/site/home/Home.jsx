@@ -184,8 +184,8 @@ function EventSection() {
   const leftItems = events.slice(0, 3);
   const rightItems = events.length > 3 ? events.slice(3, 6) : events.slice(0, Math.min(3, events.length));
   const sides = [
-    { items: leftItems, color: { bg: "bg-[#EEF4E3]", text: "text-[#4A7A1E]" } },
-    { items: rightItems, color: { bg: "bg-[#EFE9DF]", text: "text-[#4A7A1E]" } },
+    { items: leftItems, color: { bg: "bg-gradient-to-r from-[#E6F7F2] to-[#EDF9F5]", text: "text-[#90C450]" } },
+    { items: rightItems, color: { bg: "bg-gradient-to-r from-emerald-50 to-teal-100/50", text: "text-teal-700" } },
   ];
   const groupDate = (items) => {
     const first = items.find((e) => e.startAt);
@@ -193,13 +193,13 @@ function EventSection() {
   };
 
   return (
-      <section className="w-full bg-gray-50 py-16">
+      <section className="w-full bg-gradient-to-b from-gray-50 to-white py-16">
         <div className="max-w-[1400px] mx-auto px-[25px]">
           <RevealSection>
             <div className="text-center mb-10">
-              <p className="text-[14px] font-semibold text-gray-500 mb-1">진행 중인 행사 안내</p>
-              <h2 className="text-4xl font-semibold text-gray-900 mb-4 leading-tight">현재 진행 중인 행사</h2>
-              <button onClick={() => navigate("/event/current")} className="inline-flex items-center gap-1.5 text-white text-sm font-semibold px-6 py-2 rounded-full transition duration-300" style={{ background: "#90C450" }}>자세히 보기</button>
+              <p className="text-[14px] font-semibold text-gray-500 uppercase mb-1">진행 중인 행사 안내</p>
+              <h2 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">현재 진행 중인 행사</h2>
+              <button onClick={() => navigate("/event/current")} className="inline-flex items-center gap-1.5 text-white text-sm font-semibold px-6 py-2 rounded-full transition-all duration-300" style={{ background: "#90C450" }}>자세히 보기</button>
             </div>
           </RevealSection>
           <RevealSection delay={0.15}>
@@ -208,7 +208,7 @@ function EventSection() {
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 relative">
                   <div className="hidden lg:block absolute left-1/2 top-6 bottom-0 -translate-x-1/2">
-                    <div className="w-px h-full" style={{ backgroundImage: "radial-gradient(circle, #D3CABB 1px, transparent 1px)", backgroundSize: "1px 5px" }} />
+                    <div className="w-px h-full" style={{ backgroundImage: "radial-gradient(circle, #d1d5db 1px, transparent 1px)", backgroundSize: "1px 5px" }} />
                   </div>
                   {sides.map((side, si) => (
                       <div key={si} className="space-y-4">
@@ -238,12 +238,12 @@ function EventSection() {
 function EventCard({ event, isHovered, onHover, onLeave, onClick }) {
   return (
       <div className="cursor-pointer" onMouseEnter={onHover} onMouseLeave={onLeave} onClick={onClick}>
-        <div className={`rounded-xl p-5 border border-gray-200 transition duration-300 ${isHovered ? "bg-gray-100 border-gray-300" : "bg-white"}`}>
+        <div className={`rounded-xl p-5 border border-gray-200 transition-all duration-300 ${isHovered ? "bg-gray-100 border-gray-300" : "bg-white"}`}>
           <div className="text-center">
             <h3 className="text-base font-semibold text-gray-900 mb-1">{event.title}</h3>
             <p className="text-[13px] text-gray-600 leading-tight">{event.time}</p>
             <p className="text-[13px] text-gray-600 leading-tight">{event.location}</p>
-            <div className={`overflow-hidden transition duration-300 ease-out ${isHovered ? "max-h-16 mt-3" : "max-h-0 mt-0"}`}>
+            <div className={`overflow-hidden transition-all duration-300 ease-out ${isHovered ? "max-h-16 mt-3" : "max-h-0 mt-0"}`}>
               <button type="button" onClick={(e) => { e.stopPropagation(); onClick?.(); }} className="text-white text-xs font-semibold px-4 py-1.5 rounded-full" style={{ background: "#90C450" }}>자세히 보기</button>
             </div>
           </div>
@@ -361,9 +361,9 @@ function SessionLineup() {
         <div className="max-w-[1400px] mx-auto px-[25px]">
           <RevealSection>
             <div className="text-center mb-10">
-              <p className="text-[14px] font-semibold text-gray-500 mb-1">PuPoo Session</p>
-              <h2 className="text-2xl md:text-4xl font-semibold text-gray-900 mb-4 leading-tight"><span className="md:hidden">현재 행사에서<br />운영 중인 프로그램</span><span className="hidden md:inline">현재 행사에서 운영 중인 프로그램</span></h2>
-              <button onClick={() => navigate("/program/current")} className="inline-flex items-center gap-1.5 text-white text-sm font-semibold px-6 py-2 rounded-full transition duration-300" style={{ background: "#90C450" }}>전체 프로그램 보기</button>
+              <p className="text-[14px] font-semibold text-gray-500 uppercase mb-1">PuPoo Session</p>
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight"><span className="md:hidden">현재 행사에서<br />운영 중인 프로그램</span><span className="hidden md:inline">현재 행사에서 운영 중인 프로그램</span></h2>
+              <button onClick={() => navigate("/program/current")} className="inline-flex items-center gap-1.5 text-white text-sm font-semibold px-6 py-2 rounded-full transition-all duration-300" style={{ background: "#90C450" }}>전체 프로그램 보기</button>
             </div>
           </RevealSection>
           <RevealSection delay={0.12}>
@@ -376,7 +376,7 @@ function SessionLineup() {
                       {extended.map((s, i) => {
                         const isH = hovered === i;
                         return (
-                            <div key={i} style={{ width: CARD_W, transform: "none", transition: "transform 0.3s cubic-bezier(0.16,1,0.3,1)" }} className="shrink-0" onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} onClick={() => navigate("/program/current")}>
+                            <div key={i} style={{ width: CARD_W, transform: isH ? "translateY(-4px)" : "translateY(0)", transition: "transform 0.3s cubic-bezier(0.16,1,0.3,1)" }} className="shrink-0" onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} onClick={() => navigate("/program/current")}>
                               <div className="relative overflow-hidden rounded-2xl bg-gray-100 aspect-[3/4]" style={{ boxShadow: isH ? "0 8px 24px rgba(0,0,0,0.12)" : "0 1px 4px rgba(0,0,0,0.04)", transition: "box-shadow 0.3s ease" }}>
                                 <img
                                     src={resolveImageUrl(s.image, dogImg(s.id))}
@@ -387,7 +387,7 @@ function SessionLineup() {
                                 />
                                 <div className="absolute inset-x-0 bottom-0 h-2/5" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.55), transparent)" }} />
                                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                                  <p className="text-white font-semibold text-lg leading-snug">{s.title}</p>
+                                  <p className="text-white font-bold text-lg leading-snug">{s.title}</p>
                                   <p className="text-white/60 text-sm mt-0.5">{s.eventName}</p>
                                   <p className="text-white/50 text-xs mt-1">
                                     {s.startAt ? `${fmtEventDate(s.startAt)} ${fmtTime(s.startAt)}` : "일정 미정"}
@@ -396,7 +396,7 @@ function SessionLineup() {
                                 </div>
                               </div>
                               <div className="mt-3">
-                                <span className="inline-block text-[11px] font-semibold text-white px-2.5 py-1 rounded-md" style={{ background: "#90C450" }}>{catLabel(s.category)}</span>
+                                <span className="inline-block text-[11px] font-bold text-white px-2.5 py-1 rounded-md" style={{ background: "#90C450" }}>{catLabel(s.category)}</span>
                                 <span className="inline-block text-[11px] font-medium bg-gray-200 text-gray-600 px-2.5 py-1 rounded-md ml-1.5">{s.eventName}</span>
                               </div>
                             </div>
@@ -406,22 +406,22 @@ function SessionLineup() {
                   </div>
                   <div className="flex items-center justify-between mt-8">
                     <div className="flex items-center gap-5">
-                  <span className="text-sm font-semibold tabular-nums text-gray-900">
+                  <span className="text-sm font-bold tabular-nums text-gray-900">
                     {String(slider.realIndex + 1).padStart(2, "0")}
                     <span className="text-gray-300 mx-1.5">/</span>
                     {String(items.length).padStart(2, "0")}
                   </span>
                       <div className="flex gap-1.5">
                         {items.map((_, i) => (
-                            <button key={i} onClick={() => slider.goTo(i)} className={`h-[3px] rounded-full transition duration-500 ${i === slider.realIndex ? "w-8 bg-gray-900" : "w-3 bg-gray-300 hover:bg-gray-400"}`} />
+                            <button key={i} onClick={() => slider.goTo(i)} className={`h-[3px] rounded-full transition-all duration-500 ${i === slider.realIndex ? "w-8 bg-gray-900" : "w-3 bg-gray-300 hover:bg-gray-400"}`} />
                         ))}
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <button onClick={slider.prev} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition duration-200 hover:border-gray-400 active:scale-95">
+                      <button onClick={slider.prev} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition-all duration-200 hover:border-gray-400 active:scale-95">
                         <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
                       </button>
-                      <button onClick={slider.next} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition duration-200 hover:border-gray-400 active:scale-95">
+                      <button onClick={slider.next} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition-all duration-200 hover:border-gray-400 active:scale-95">
                         <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                       </button>
                     </div>
@@ -481,11 +481,11 @@ function RecommendCarousel() {
               {extended.map((ev, i) => (
                   <div key={i} style={{ width: CARD_W }} className="shrink-0 group">
                     <div className="relative overflow-hidden rounded-2xl">
-                      <img src={resolveImageUrl(ev.image, dogImg(ev.id))} alt={ev.title} draggable={false} className="h-[260px] w-full object-cover transition-transform duration-700" onError={createImageFallbackHandler(dogImg(ev.id))} />
+                      <img src={resolveImageUrl(ev.image, dogImg(ev.id))} alt={ev.title} draggable={false} className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-105" onError={createImageFallbackHandler(dogImg(ev.id))} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                     <div className="mt-4">
-                      <div className="text-[17px] font-semibold text-gray-900">{ev.title}</div>
+                      <div className="text-[17px] font-bold text-gray-900">{ev.title}</div>
                       <div className="text-sm text-gray-500 mt-1.5">
                         {ev.description ? (ev.description.length > 40 ? ev.description.slice(0, 40) + "..." : ev.description) : ev.startAt ? fmtEventDate(ev.startAt) : "상세 정보 보기"}
                       </div>
@@ -497,22 +497,22 @@ function RecommendCarousel() {
           </div>
           <div className="flex items-center justify-between mt-8">
             <div className="flex items-center gap-5">
-            <span className="text-sm font-semibold tabular-nums text-gray-900">
+            <span className="text-sm font-bold tabular-nums text-gray-900">
               {String(slider.realIndex + 1).padStart(2, "0")}
               <span className="text-gray-300 mx-1.5">/</span>
               {String(items.length).padStart(2, "0")}
             </span>
               <div className="flex gap-1.5">
                 {items.map((_, i) => (
-                    <button key={i} onClick={() => slider.goTo(i)} className={`h-[3px] rounded-full transition duration-500 ${i === slider.realIndex ? "w-8 bg-gray-900" : "w-3 bg-gray-300 hover:bg-gray-400"}`} />
+                    <button key={i} onClick={() => slider.goTo(i)} className={`h-[3px] rounded-full transition-all duration-500 ${i === slider.realIndex ? "w-8 bg-gray-900" : "w-3 bg-gray-300 hover:bg-gray-400"}`} />
                 ))}
               </div>
             </div>
             <div className="flex gap-2">
-              <button onClick={slider.prev} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition hover:border-gray-400 active:scale-95">
+              <button onClick={slider.prev} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition-all hover:border-gray-400 active:scale-95">
                 <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
               </button>
-              <button onClick={slider.next} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition hover:border-gray-400 active:scale-95">
+              <button onClick={slider.next} className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center transition-all hover:border-gray-400 active:scale-95">
                 <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
               </button>
             </div>
@@ -564,7 +564,7 @@ function NoticeSection() {
               <RevealSection key={idx} delay={idx * 0.12}>
                 <div>
                   <div className="flex justify-between items-center mb-10">
-                    <h3 className="text-3xl font-semibold">{section.title}</h3>
+                    <h3 className="text-3xl font-extrabold">{section.title}</h3>
                     <button type="button" className="text-sm text-white/70 hover:text-white transition" onClick={() => section.morePath && navigate(section.morePath)}>more +</button>
                   </div>
                   <div className="space-y-10">
@@ -695,26 +695,26 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
           <div className="relative h-full flex items-center justify-center">
             <div className="max-w-[1400px] w-full px-[25px] text-white">
-              <h1 className="text-4xl md:text-6xl lg:text-7xl leading-[1.08]">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
                 반려견 행사,
                 <br />
                 여기 다 있어요
               </h1>
-              <p className="mt-5 max-w-xl text-lg md:text-xl text-white/90">
+              <p className="mt-5 text-lg md:text-xl font-semibold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                 진행 중인 행사부터 예정된 행사까지 한곳에서 확인하세요
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => navigate("/event/current")}
-                  className="rounded-full bg-white px-6 py-3 text-sm md:text-base font-semibold text-gray-900 shadow-lg transition hover:bg-white/90"
+                  className="rounded-full bg-white px-6 py-3 text-sm md:text-base font-bold text-gray-900 shadow-lg transition hover:bg-white/90"
                 >
                   진행 중인 행사 보기
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate("/event/upcoming")}
-                  className="rounded-full border-2 border-white px-6 py-3 text-sm md:text-base font-semibold text-white transition hover:bg-white/15"
+                  className="rounded-full border-2 border-white px-6 py-3 text-sm md:text-base font-bold text-white transition hover:bg-white/15"
                 >
                   예정된 행사 보기
                 </button>
@@ -744,8 +744,8 @@ export default function Home() {
         <section className="bg-[#f4f5f7] py-24 overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-[25px]">
             <RevealSection>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-8">
-                <span className="text-[#4A7A1E]">당신이</span> 좋아할 만한 추천 행사
+              <h2 className="text-2xl md:text-3xl font-extrabold mb-8">
+                <span className="text-[#90C450]">당신이</span> 좋아할 만한 추천 행사
               </h2>
             </RevealSection>
             <RevealSection delay={0.08}>

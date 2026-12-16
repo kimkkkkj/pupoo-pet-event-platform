@@ -11,7 +11,7 @@ import { eventApi } from "../../../app/http/eventApi";
 import { toPublicAssetUrl } from "../../../shared/utils/publicAssetUrl";
 import { withBase } from "../../../shared/config/basePath";
 
-const FONT = "var(--font-sans)";
+const FONT = "'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
 
 /* 사이트 헤더의 최상위 메가 메뉴 데이터 */
 const megaMenuData = {
@@ -136,7 +136,7 @@ const MegaLink = ({ item, onNavigate }) => {
         fontSize: 15,
         fontFamily: FONT,
         fontWeight: 500,
-        color: hovered ? "#000" : "#3A342C",
+        color: hovered ? "#000" : "#333",
         textDecoration: hovered ? "underline" : "none",
         textUnderlineOffset: "4px",
         transition: "color 0.15s",
@@ -150,7 +150,7 @@ const MegaLink = ({ item, onNavigate }) => {
 
 /* 메뉴 섹션별 프로모 카드 아이콘 메타데이터 */
 const PROMO_ICONS = {
-  event: { Icon: CalendarHeart, bg: "#eff4ff", color: "#4A7A1E" },
+  event: { Icon: CalendarHeart, bg: "#eff4ff", color: "#90C450" },
   community: { Icon: MessageCircleHeart, bg: "#fef3f2", color: "#e04545" },
   registration: { Icon: TicketCheck, bg: "#ecfdf5", color: "#059669" },
   realtime: { Icon: Activity, bg: "#fef9ee", color: "#ea580c" },
@@ -192,7 +192,7 @@ const PromoCard = ({ promo }) => {
           onError={(e) => {
             e.target.style.display = "none";
             e.target.parentElement.style.background =
-              "#dce3ed";
+              "linear-gradient(135deg, #dce3ed 0%, #c5d0e0 100%)";
           }}
         />
       </div>
@@ -208,7 +208,7 @@ const PromoCard = ({ promo }) => {
             style={{
               fontSize: 14,
               fontFamily: FONT,
-              fontWeight: 600,
+              fontWeight: 700,
               color: "rgb(127, 127, 127)",
             }}
           >
@@ -262,7 +262,7 @@ const DropdownCard = ({ menuData, onNavigate, topOffset = 92 }) => {
                 fontSize: 14,
                 fontFamily: FONT,
                 fontWeight: 400,
-                color: "#A39A8E",
+                color: "#999",
                 marginBottom: 14,
                 lineHeight: 1,
               }}
@@ -348,7 +348,7 @@ const SearchPanel = ({
     e.preventDefault();
     if (query.trim()) onSearch(query.trim());
   };
-                          <span style={{ color: "#D3CABB" }}>?</span>
+                          <span style={{ color: "#cbd5e1" }}>?</span>
   const formatDate = (start, end) => {
     if (!start) return "";
     const fmt = (d) => {
@@ -399,10 +399,10 @@ const SearchPanel = ({
       <form onSubmit={handleSubmit} style={{ width: "100%", maxWidth: formMaxWidth }}>
         <div style={{
           display: "flex", alignItems: "center", gap: searchGap,
-          background: "#2F2A23", borderRadius: 999,
+          background: "#222", borderRadius: 999,
           padding: searchPadding, height: searchHeight,
         }}>
-          <Search size={mobile ? 16 : compact ? 18 : 22} color="#A39A8E" />
+          <Search size={mobile ? 16 : compact ? 18 : 22} color="#999" />
           <input
             ref={inputRef}
             value={query}
@@ -420,7 +420,7 @@ const SearchPanel = ({
               onClick={() => { setQuery(""); inputRef.current?.focus(); }}
               style={{ border: "none", background: "none", cursor: "pointer", display: "flex", padding: 0 }}
             >
-              <X size={16} color="#A39A8E" />
+              <X size={16} color="#999" />
             </button>
           )}
         </div>
@@ -430,12 +430,12 @@ const SearchPanel = ({
       {searched && query.trim() ? (
         <div style={{ width: "100%", maxWidth: resultMaxWidth }}>
           {loading ? (
-            <div style={{ textAlign: "center", padding: "20px 0", color: "#A39A8E", fontSize: 14, fontFamily: FONT }}>
+            <div style={{ textAlign: "center", padding: "20px 0", color: "#999", fontSize: 14, fontFamily: FONT }}>
               검색 중...
             </div>
           ) : results.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: "#ADA498", marginBottom: 8, fontFamily: FONT }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: "#aaa", marginBottom: 8, fontFamily: FONT }}>
                 검색 결과 {results.length}건
               </div>
                 {results.map((evt) => (
@@ -455,7 +455,7 @@ const SearchPanel = ({
                   {/* 썸네일 */}
                   <div style={{
                     width: compact ? 48 : 56, height: compact ? 48 : 56, borderRadius: 12, flexShrink: 0, overflow: "hidden",
-                    background: "#EFE9DF",
+                    background: "#f0f0f0",
                   }}>
                     {evt.imageUrl ? (
                       <img
@@ -468,21 +468,21 @@ const SearchPanel = ({
                         width: "100%", height: "100%", display: "flex",
                         alignItems: "center", justifyContent: "center",
                       }}>
-                        <CalendarHeart size={22} color="#D3CABB" />
+                        <CalendarHeart size={22} color="#ccc" />
                       </div>
                     )}
                   </div>
                   {/* 행사 정보 */}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{
-                      fontSize: mobile ? 14 : 15, fontWeight: 600, color: "#2F2A23",
+                      fontSize: mobile ? 14 : 15, fontWeight: 700, color: "#222",
                       overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
                     }}>
                       {evt.eventName}
                     </div>
                     <div style={{
                       display: "flex", alignItems: "center", gap: compact ? 8 : 12,
-                      marginTop: 4, fontSize: compact ? 12 : 13, color: "#A39A8E",
+                      marginTop: 4, fontSize: compact ? 12 : 13, color: "#999",
                       flexWrap: compact ? "wrap" : "nowrap",
                     }}>
                       {evt.location && (
@@ -500,7 +500,7 @@ const SearchPanel = ({
                   {/* 상태 배지 */}
                   {evt.status && (
                     <div style={{
-                      fontSize: 12, fontWeight: 600, color: statusColor(evt.status),
+                      fontSize: 12, fontWeight: 700, color: statusColor(evt.status),
                       background: `${statusColor(evt.status)}18`,
                       padding: mobile ? "3px 8px" : "4px 10px", borderRadius: 20, flexShrink: 0,
                     }}>
@@ -517,15 +517,15 @@ const SearchPanel = ({
               display: "flex", flexDirection: "column", alignItems: "center", gap: 12,
             }}>
               <div style={{
-                width: mobile ? 46 : 52, height: mobile ? 46 : 52, borderRadius: "50%", background: "#F2EDE4",
+                width: mobile ? 46 : 52, height: mobile ? 46 : 52, borderRadius: "50%", background: "#f5f5f5",
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                <SearchX size={mobile ? 20 : 24} color="#D3CABB" />
+                <SearchX size={mobile ? 20 : 24} color="#ccc" />
               </div>
-              <div style={{ fontSize: mobile ? 14 : 15, fontWeight: 600, color: "#4A4239", fontFamily: FONT }}>
+              <div style={{ fontSize: mobile ? 14 : 15, fontWeight: 700, color: "#444", fontFamily: FONT }}>
                 '{query.trim()}'에 대한 검색 결과가 없어요
               </div>
-              <div style={{ fontSize: mobile ? 12 : 13, color: "#ADA498", fontFamily: FONT, lineHeight: 1.5 }}>
+              <div style={{ fontSize: mobile ? 12 : 13, color: "#aaa", fontFamily: FONT, lineHeight: 1.5 }}>
                 다른 키워드로 검색하거나, 아래 태그를 눌러보세요
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
@@ -536,11 +536,11 @@ const SearchPanel = ({
                     onClick={() => { onClose(); onNavigate(tag.to); }}
                     style={{
                       padding: mobile ? "6px 13px" : "7px 16px", borderRadius: 999,
-                      border: "1px solid #E4DDD0", background: "#fff",
+                      border: "1px solid #e5e7eb", background: "#fff",
                       fontSize: mobile ? 13 : 14, fontWeight: 600, color: "rgb(161,161,161)",
-                      fontFamily: FONT, cursor: "pointer", transition: "color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s",
+                      fontFamily: FONT, cursor: "pointer", transition: "all 0.15s",
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "#EFE9DF"; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.background = "#f3f4f6"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.background = "#fff"; }}
                   >
                     {tag.label}
@@ -560,13 +560,13 @@ const SearchPanel = ({
               onClick={() => { onClose(); onNavigate(tag.to); }}
               style={{
                 padding: mobile ? "6px 13px" : "7px 16px", borderRadius: 999,
-                border: "1px solid #E4DDD0", background: "#fff",
+                border: "1px solid #e5e7eb", background: "#fff",
                 fontSize: mobile ? 13 : 14, fontWeight: 600, color: "rgb(161,161,161)",
                 letterSpacing: "0px",
                 fontFamily: FONT, cursor: "pointer",
-                transition: "color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s",
+                transition: "all 0.15s",
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "#EFE9DF"; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "#f3f4f6"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "#fff"; }}
             >
               {tag.label}
@@ -832,8 +832,8 @@ export default function PupooHeader() {
   const useSolidMobileHeader = isMobile;
   const isWhiteMode = useSolidMobileHeader || !isHome || scrolled || activeMenu !== null || mobileMenuOpen;
   const isLight = !useSolidMobileHeader && isHome && !scrolled && !activeMenu;
-  const textColor = isWhiteMode ? "#2F2A23" : "#fff";
-  const iconColor = isWhiteMode ? "#2F2A23" : "#fff";
+  const textColor = isWhiteMode ? "#222" : "#fff";
+  const iconColor = isWhiteMode ? "#222" : "#fff";
   const mobileActionIconStyle = {
     width: 36,
     height: 36,
@@ -876,10 +876,11 @@ export default function PupooHeader() {
           border-radius: 999px;
           font-size: 17px;
           font-family: ${FONT};
-          font-weight: 600;
+          font-weight: 700;
           white-space: nowrap;
+          letter-spacing: -0.02em;
           cursor: pointer;
-          transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+          transition: all 0.2s ease;
           outline: none;
           line-height: 1;
           margin: 0;
@@ -893,17 +894,17 @@ export default function PupooHeader() {
           border-color: #fff;
         }
         .kakao-nav-btn.dark {
-          color: #5E554A;
+          color: #555;
         }
         .kakao-nav-btn.dark:hover {
-          color: #3A342C;
-          background: #EFE9DF;
-          border-color: #EFE9DF;
+          color: #333;
+          background: #f0f0f0;
+          border-color: #f0f0f0;
         }
         .kakao-nav-btn.dark.active {
           color: #fff;
-          background: #2F2A23;
-          border-color: #2F2A23;
+          background: #222;
+          border-color: #222;
         }
         .kakao-icon-btn {
           display: inline-flex;
@@ -937,11 +938,12 @@ export default function PupooHeader() {
           transform: translateX(-50%) translateY(4px);
           padding: 5px 12px;
           border-radius: 8px;
-          background: #2F2A23;
+          background: #222;
           color: #fff;
-          font-family: var(--font-sans);
+          font-family: 'JeonjuCraftGothic', Pretendard, sans-serif;
           font-size: 11px;
           font-weight: 600;
+          letter-spacing: -0.02em;
           white-space: nowrap;
           pointer-events: none;
           opacity: 0;
@@ -950,7 +952,7 @@ export default function PupooHeader() {
         }
         .kakao-icon-btn.light .ktt {
           background: rgba(255,255,255,0.92);
-          color: #2F2A23;
+          color: #222;
           box-shadow: 0 2px 12px rgba(0,0,0,0.12);
         }
         .kakao-icon-btn .ktt::before {
@@ -961,7 +963,7 @@ export default function PupooHeader() {
           transform: translateX(-50%);
           border-left: 5px solid transparent;
           border-right: 5px solid transparent;
-          border-bottom: 5px solid #2F2A23;
+          border-bottom: 5px solid #222;
         }
         .kakao-icon-btn.light .ktt::before {
           border-bottom-color: rgba(255,255,255,0.92);
@@ -978,32 +980,33 @@ export default function PupooHeader() {
           padding: 8px 18px;
           border-radius: 999px;
           background: #90C450;
-          color: #1F1B16;
-          font-family: var(--font-sans);
+          color: #fff;
+          font-family: 'JeonjuCraftGothic', Pretendard, sans-serif;
           font-size: 13px;
-          font-weight: 600;
+          font-weight: 700;
+          letter-spacing: -0.02em;
           text-decoration: none;
           white-space: nowrap;
           transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+          box-shadow: 0 2px 12px rgba(37,99,235,0.3);
           flex-shrink: 0;
           margin-right: 8px;
         }
         .kakao-cta:hover {
           background: #7ab33e;
           transform: scale(1.04);
-          box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+          box-shadow: 0 4px 20px rgba(37,99,235,0.4);
         }
         .kakao-cta:active {
           transform: scale(0.97);
         }
         .kakao-cta.light {
           background: #fff;
-          color: #4A7A1E;
+          color: #90C450;
           box-shadow: 0 2px 12px rgba(0,0,0,0.1);
         }
         .kakao-cta.light:hover {
-          background: #EFE9DF;
+          background: #f0f4ff;
           box-shadow: 0 4px 20px rgba(0,0,0,0.15);
         }
         .pupoo-mobile-only {
@@ -1048,7 +1051,7 @@ export default function PupooHeader() {
           background: #ef4444;
           color: #fff;
           font-size: 10px;
-          font-weight: 600;
+          font-weight: 700;
           line-height: 16px;
           text-align: center;
           pointer-events: none;
@@ -1075,16 +1078,17 @@ export default function PupooHeader() {
           padding: 16px 20px 12px;
           font-family: ${FONT};
           font-size: 15px;
-          font-weight: 600;
-          color: #2F2A23;
-          border-bottom: 1px solid #EFE9DF;
+          font-weight: 700;
+          color: #222;
+          border-bottom: 1px solid #f0f0f0;
+          letter-spacing: -0.02em;
         }
         .notif-empty {
           padding: 32px 20px;
           text-align: center;
           font-family: ${FONT};
           font-size: 13px;
-          color: #A39A8E;
+          color: #999;
         }
         .notif-item {
           display: flex;
@@ -1094,13 +1098,13 @@ export default function PupooHeader() {
           padding: 14px 20px;
           background: #fff;
           border: none;
-          border-bottom: 1px solid #F2EDE4;
+          border-bottom: 1px solid #f5f5f5;
           text-align: left;
           transition: background 0.15s;
           font-family: ${FONT};
         }
         .notif-item:hover {
-          background: #F7F4EE;
+          background: #fafafa;
         }
         .notif-item:last-of-type {
           border-bottom: none;
@@ -1118,17 +1122,17 @@ export default function PupooHeader() {
         .notif-item-title {
           font-size: 13px;
           font-weight: 600;
-          color: #3A342C;
+          color: #333;
           line-height: 1.4;
         }
         .notif-item-content {
           font-size: 12px;
-          color: #7B7266;
+          color: #777;
           line-height: 1.4;
         }
         .notif-item-date {
           font-size: 11px;
-          color: #ADA498;
+          color: #aaa;
           margin-top: 2px;
         }
         .notif-item-actions {
@@ -1142,20 +1146,20 @@ export default function PupooHeader() {
           border-radius: 8px;
           padding: 6px 10px;
           font-size: 11px;
-          font-weight: 600;
+          font-weight: 700;
           cursor: pointer;
           transition: background 0.15s ease, color 0.15s ease;
         }
         .notif-action-btn.move {
           background: #f0f9e4;
-          color: #4A7A1E;
+          color: #7ab33e;
         }
         .notif-action-btn.move:hover:not(:disabled) {
           background: #e3f3cf;
         }
         .notif-action-btn.delete {
           background: #f8f9fc;
-          color: #A39A8E;
+          color: #9ca3af;
         }
         .notif-action-btn.delete:hover:not(:disabled) {
           background: #fee2e2;
@@ -1169,8 +1173,8 @@ export default function PupooHeader() {
           padding: 10px 20px;
           text-align: center;
           font-size: 11px;
-          color: #C2B9AC;
-          border-top: 1px solid #EFE9DF;
+          color: #bbb;
+          border-top: 1px solid #f0f0f0;
         }
 
         /* 모바일 알림 패널 */
@@ -1530,14 +1534,14 @@ export default function PupooHeader() {
                           border: "none",
                           fontSize: 20,
                           fontWeight: 500,
-                          color: "#1F1B16",
+                          color: "#111",
                           fontFamily: FONT,
                           cursor: "pointer",
                           textAlign: "left",
                         }}
                       >
                         {item.label}
-                        <ChevronRight size={18} color="#C2B9AC" strokeWidth={1.5} />
+                        <ChevronRight size={18} color="#bbb" strokeWidth={1.5} />
                       </button>
                     </div>
                   );
@@ -1560,7 +1564,7 @@ export default function PupooHeader() {
                         border: "none",
                         fontSize: 20,
                         fontWeight: 500,
-                        color: "#1F1B16",
+                        color: "#111",
                         fontFamily: FONT,
                         cursor: "pointer",
                         textAlign: "left",
@@ -1569,7 +1573,7 @@ export default function PupooHeader() {
                       {item.label}
                       <ChevronDown
                         size={18}
-                        color="#C2B9AC"
+                        color="#bbb"
                         strokeWidth={1.5}
                         style={{
                           transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
@@ -1584,8 +1588,10 @@ export default function PupooHeader() {
                           <div key={ci} style={{ marginBottom: 12 }}>
                             {col.title && (
                               <div style={{
-                                fontSize: 11, fontWeight: 600, color: "#C2B9AC",
-                                fontFamily: FONT, marginBottom: 6, }}>
+                                fontSize: 11, fontWeight: 600, color: "#bbb",
+                                fontFamily: FONT, marginBottom: 6, letterSpacing: "0.06em",
+                                textTransform: "uppercase",
+                              }}>
                                 {col.title}
                               </div>
                             )}
@@ -1599,7 +1605,7 @@ export default function PupooHeader() {
                                     border: "none", background: "none",
                                     padding: "9px 0", textAlign: "left",
                                     fontSize: 15, fontWeight: 400,
-                                    color: "#4A4239", fontFamily: FONT, cursor: "pointer",
+                                    color: "#444", fontFamily: FONT, cursor: "pointer",
                                   }}
                                 >
                                   {menuItem.label}
@@ -1616,7 +1622,7 @@ export default function PupooHeader() {
             </div>
 
             {/* 하단 로그인/마이페이지 */}
-            <div style={{ borderTop: "1px solid #EFE9DF", padding: "8px 0" }}>
+            <div style={{ borderTop: "1px solid #f0f0f0", padding: "8px 0" }}>
               {!isAuthed ? (
                 <>
                   <Link
@@ -1625,11 +1631,11 @@ export default function PupooHeader() {
                     style={{
                       display: "flex", alignItems: "center", justifyContent: "space-between",
                       padding: "18px 24px", textDecoration: "none",
-                      color: "#1F1B16", fontSize: 16, fontWeight: 500, fontFamily: FONT,
+                      color: "#111", fontSize: 16, fontWeight: 500, fontFamily: FONT,
                     }}
                   >
                     로그인
-                    <ChevronRight size={16} color="#D3CABB" strokeWidth={1.5} />
+                    <ChevronRight size={16} color="#ccc" strokeWidth={1.5} />
                   </Link>
                   <Link
                     to="/auth/join/joinselect"
@@ -1637,7 +1643,7 @@ export default function PupooHeader() {
                     style={{
                       display: "flex", alignItems: "center", justifyContent: "space-between",
                       padding: "18px 24px", textDecoration: "none",
-                      color: "#4A7A1E", fontSize: 16, fontWeight: 500, fontFamily: FONT,
+                      color: "#90C450", fontSize: 16, fontWeight: 500, fontFamily: FONT,
                     }}
                   >
                     회원가입
@@ -1652,11 +1658,11 @@ export default function PupooHeader() {
                     style={{
                       display: "flex", alignItems: "center", justifyContent: "space-between",
                       padding: "18px 24px", textDecoration: "none",
-                      color: "#1F1B16", fontSize: 16, fontWeight: 500, fontFamily: FONT,
+                      color: "#111", fontSize: 16, fontWeight: 500, fontFamily: FONT,
                     }}
                   >
                     마이페이지
-                    <ChevronRight size={16} color="#D3CABB" strokeWidth={1.5} />
+                    <ChevronRight size={16} color="#ccc" strokeWidth={1.5} />
                   </Link>
                   <button
                     type="button"
@@ -1665,11 +1671,11 @@ export default function PupooHeader() {
                       display: "flex", alignItems: "center", justifyContent: "space-between",
                       width: "100%", padding: "18px 24px",
                       border: "none", background: "none", textAlign: "left",
-                      color: "#8C8378", fontSize: 16, fontWeight: 500, fontFamily: FONT, cursor: "pointer",
+                      color: "#888", fontSize: 16, fontWeight: 500, fontFamily: FONT, cursor: "pointer",
                     }}
                   >
                     로그아웃
-                    <ChevronRight size={16} color="#D3CABB" strokeWidth={1.5} />
+                    <ChevronRight size={16} color="#ccc" strokeWidth={1.5} />
                   </button>
                 </>
               )}

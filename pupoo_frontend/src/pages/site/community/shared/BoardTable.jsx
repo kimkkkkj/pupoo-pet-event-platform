@@ -10,11 +10,11 @@ import { Pin } from "lucide-react";
  */
 
 const styles = `
-  .bt { border-top: 2px solid #1F1B16; }
+  .bt { border-top: 2px solid #111827; }
   .bt-head {
     display: flex; align-items: center; padding: 12px 16px;
-    background: #fafbfc; border-bottom: 1px solid #E4DDD0;
-    font-size: 13px; font-weight: 600; color: #7B7266;
+    background: #fafbfc; border-bottom: 1px solid #e5e7eb;
+    font-size: 13px; font-weight: 700; color: #6b7280;
   }
   .bt-row {
     display: flex; align-items: center; padding: 16px;
@@ -23,36 +23,36 @@ const styles = `
   .bt-row:hover { background: #f7fbf2; }
   .bt-row.pinned { background: #f4f8ee; }
   .bt-row.pinned:hover { background: #edf5e2; }
-  .bt-no { width: 72px; flex-shrink: 0; text-align: center; font-size: 13px; color: #A39A8E; }
+  .bt-no { width: 72px; flex-shrink: 0; text-align: center; font-size: 13.5px; color: #9ca3af; }
   .bt-pin {
     display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 9px; border-radius: 999px;
-    background: #e3f0d2; color: #4d7a1f; font-size: 12px; font-weight: 600; white-space: nowrap;
+    background: #e3f0d2; color: #4d7a1f; font-size: 12px; font-weight: 800; white-space: nowrap;
   }
   .bt-title-col { flex: 1; min-width: 0; padding: 0 14px; text-align: left; }
   .bt-head .bt-title-col { padding-left: 14px; }
   .bt-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .bt-title-prefix { flex-shrink: 0; font-size: 13px; font-weight: 600; color: #7B7266; }
-  .bt-title-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; color: #1F1B16; }
-  .bt-row:hover .bt-title-text { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #D3CABB; }
-  .bt-row.pinned .bt-title-text { font-weight: 600; }
-  .bt-cmt { flex-shrink: 0; font-size: 13px; font-weight: 600; color: #4A7A1E; }
+  .bt-title-prefix { flex-shrink: 0; font-size: 13px; font-weight: 700; color: #6b7280; }
+  .bt-title-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; color: #111827; }
+  .bt-row:hover .bt-title-text { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #cbd5e1; }
+  .bt-row.pinned .bt-title-text { font-weight: 700; }
+  .bt-cmt { flex-shrink: 0; font-size: 13px; font-weight: 800; color: #5E8F2A; }
   .bt-new {
     flex-shrink: 0; width: 17px; height: 17px; border-radius: 5px; background: #f97316; color: #fff;
-    font-size: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
   }
-  .bt-cell { flex-shrink: 0; text-align: center; font-size: 13px; color: #7B7266; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bt-cell.muted { color: #A39A8E; }
+  .bt-cell { flex-shrink: 0; text-align: center; font-size: 13.5px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bt-cell.muted { color: #9ca3af; }
   .bt-meta { display: none; }
-  .bt-empty { text-align: center; padding: 64px 0; color: #A39A8E; font-size: 14px; }
+  .bt-empty { text-align: center; padding: 64px 0; color: #9ca3af; font-size: 14px; }
 
   @media (max-width: 767px) {
     .bt-head { display: none; }
     .bt-row { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px 12px; }
     .bt-no, .bt-cell { display: none; }
     .bt-title-col { padding: 0; }
-    .bt-title-text { white-space: normal; word-break: keep-all; font-size: 14px; }
-    .bt-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #A39A8E; }
-    .bt-meta > * + *::before { content: "·"; margin-right: 6px; color: #D3CABB; }
+    .bt-title-text { white-space: normal; word-break: keep-all; font-size: 14.5px; }
+    .bt-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: #9ca3af; }
+    .bt-meta > * + *::before { content: "·"; margin-right: 6px; color: #d1d5db; }
   }
 `;
 

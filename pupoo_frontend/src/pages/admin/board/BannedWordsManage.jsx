@@ -69,7 +69,7 @@ function FormModal({ item, onSave, onClose, saving }) {
     padding: "10px 14px",
     borderRadius: 9,
     border: `1.5px solid ${ds.line}`,
-    fontSize: 13,
+    fontSize: 13.5,
     fontFamily: ds.ff,
     color: ds.ink,
     outline: "none",
@@ -111,7 +111,7 @@ function FormModal({ item, onSave, onClose, saving }) {
               background: ds.brand,
               color: "#fff",
               fontSize: 13,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: "pointer",
               fontFamily: ds.ff,
               opacity: saving ? 0.5 : 1,
@@ -131,7 +131,7 @@ function FormModal({ item, onSave, onClose, saving }) {
               border: `1px solid ${ds.red}33`,
               borderRadius: 9,
               padding: "10px 14px",
-              fontSize: 12,
+              fontSize: 12.5,
               color: ds.red,
               marginBottom: 18,
               fontWeight: 600,
@@ -145,7 +145,7 @@ function FormModal({ item, onSave, onClose, saving }) {
         )}
 
         <div style={{ marginBottom: 18 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: ds.ink3, marginBottom: 6, display: "block" }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: ds.ink3, marginBottom: 6, display: "block" }}>
             금지어 <span style={{ color: ds.red }}>*</span>
           </label>
           <input
@@ -158,7 +158,7 @@ function FormModal({ item, onSave, onClose, saving }) {
         </div>
 
         <div style={{ marginBottom: 18 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: ds.ink3, marginBottom: 6, display: "block" }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: ds.ink3, marginBottom: 6, display: "block" }}>
             카테고리 <span style={{ color: ds.red }}>*</span>
           </label>
           <select
@@ -175,7 +175,7 @@ function FormModal({ item, onSave, onClose, saving }) {
         </div>
 
         <div style={{ marginBottom: 24 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: ds.ink3, marginBottom: 6, display: "block" }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: ds.ink3, marginBottom: 6, display: "block" }}>
             대체어 (선택)
           </label>
           <input
@@ -312,12 +312,12 @@ function ModerationLogSection({ boards }) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           <ScrollText size={17} color={ds.brand} />
-          <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>
+          <span style={{ fontSize: 13.5, fontWeight: 700, color: ds.ink }}>
             AI 모더레이션 BLOCK 로그
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: ds.ink4, display: "flex", alignItems: "center", gap: 6 }}>
+          <label style={{ fontSize: 12.5, fontWeight: 600, color: ds.ink4, display: "flex", alignItems: "center", gap: 6 }}>
             게시판
             <select
               value={logBoardFilter ?? ""}
@@ -331,7 +331,7 @@ function ModerationLogSection({ boards }) {
                 borderRadius: 8,
                 border: `1px solid ${ds.line}`,
                 background: ds.bg,
-                fontSize: 12,
+                fontSize: 12.5,
                 fontFamily: ds.ff,
                 color: ds.ink,
                 cursor: "pointer",
@@ -346,7 +346,7 @@ function ModerationLogSection({ boards }) {
               ))}
             </select>
           </label>
-          <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: ds.ink4 }}>
             총 {logTotalElements}건
           </span>
         </div>
@@ -375,7 +375,7 @@ function ModerationLogSection({ boards }) {
                 padding: "6px 14px",
                 borderBottom: `1px solid ${ds.line}`,
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink4,
                 letterSpacing: "0.02em",
                 minWidth: 920,
@@ -403,7 +403,7 @@ function ModerationLogSection({ boards }) {
                   alignItems: "center",
                   padding: "5px 14px",
                   borderBottom: `1px solid ${ds.lineSoft}`,
-                  fontSize: 12,
+                  fontSize: 12.5,
                   color: ds.ink3,
                   minWidth: 920,
                 }}
@@ -428,10 +428,10 @@ function ModerationLogSection({ boards }) {
                 >
                   {truncate(row.detectedWord, 12)}
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 600, color: "#B45309" }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "#B45309" }}>
                   {row.filterActionTaken ?? "-"}
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink3 }} title={row.contentPostStatus ?? ""}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: ds.ink3 }} title={row.contentPostStatus ?? ""}>
                   {logPostStatusLabel(row.contentPostStatus)}
                 </span>
                 <span style={{ fontSize: 12, color: ds.ink4 }}>
@@ -623,8 +623,8 @@ function PolicySection({ showToast }) {
 
   const infoRow = (label, value) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: `1px solid ${ds.lineSoft}` }}>
-      <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>{label}</span>
-      <span style={{ fontSize: 12, color: ds.ink, fontWeight: 600, textAlign: "right", maxWidth: "65%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+      <span style={{ fontSize: 12.5, color: ds.ink4, fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: 12.5, color: ds.ink, fontWeight: 600, textAlign: "right", maxWidth: "65%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
         {value || "-"}
       </span>
     </div>
@@ -650,17 +650,17 @@ function PolicySection({ showToast }) {
         }}
       >
         <FileText size={18} color={ds.brand} />
-        <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>AI 정책 파일 관리</span>
+        <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>AI 정책 파일 관리</span>
       </div>
 
       <div style={{ padding: 20, display: "flex", gap: 20, flexWrap: "wrap" }}>
         {/* 현재 적용 정책 */}
         <div style={{ flex: "1 1 280px", minWidth: 260 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: ds.ink3, marginBottom: 10 }}>현재 적용 정책</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: ds.ink3, marginBottom: 10 }}>현재 적용 정책</div>
           {policyLoading ? (
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 0" }}>
               <Loader2 size={16} color={ds.ink4} style={{ animation: "spin 1s linear infinite" }} />
-              <span style={{ fontSize: 12, color: ds.ink4 }}>조회 중...</span>
+              <span style={{ fontSize: 12.5, color: ds.ink4 }}>조회 중...</span>
             </div>
           ) : activePolicy?.activeFilename ? (
             <div style={{ background: ds.card, borderRadius: 10, padding: "12px 16px" }}>
@@ -675,7 +675,7 @@ function PolicySection({ showToast }) {
 
         {/* 업로드 영역 */}
         <div style={{ flex: "1 1 280px", minWidth: 260 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: ds.ink3, marginBottom: 10 }}>정책 파일 업로드</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: ds.ink3, marginBottom: 10 }}>정책 파일 업로드</div>
           <div
             style={{
               background: ds.card,
@@ -705,7 +705,7 @@ function PolicySection({ showToast }) {
                   border: `1px solid ${ds.line}`,
                   background: ds.bg,
                   color: ds.ink3,
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: 600,
                   cursor: uploading ? "default" : "pointer",
                   fontFamily: ds.ff,
@@ -729,7 +729,7 @@ function PolicySection({ showToast }) {
                 background: selectedFile && !uploading ? ds.brand : ds.ink4,
                 color: "#fff",
                 fontSize: 13,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: selectedFile && !uploading ? "pointer" : "default",
                 fontFamily: ds.ff,
                 display: "flex",
@@ -781,7 +781,7 @@ function PolicySection({ showToast }) {
                   <>
                     Orchestrate 전달 완료 — {uploadResult.activeFilename || uploadResult.originalFilename || "정책 파일"}
                     <br />
-                    <span style={{ fontWeight: 400, color: ds.ink3, fontSize: 12 }}>
+                    <span style={{ fontWeight: 400, color: ds.ink3, fontSize: 12.5 }}>
                       이력 ID: {uploadResult.policyUploadId ?? "—"} · Milvus 반영은 스킬 파이프라인 완료 후 확인하세요.
                     </span>
                   </>
@@ -789,7 +789,7 @@ function PolicySection({ showToast }) {
                   <>
                     반영 완료 — {uploadResult.activeFilename}
                     <br />
-                    <span style={{ fontWeight: 400, color: ds.ink3, fontSize: 12 }}>
+                    <span style={{ fontWeight: 400, color: ds.ink3, fontSize: 12.5 }}>
                       이력 ID: {uploadResult.policyUploadId ?? "—"} | 컬렉션: {uploadResult.activeCollection} | 청크:{" "}
                       {uploadResult.chunkCount}개
                     </span>
@@ -806,9 +806,9 @@ function PolicySection({ showToast }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <History size={17} color={ds.brand} />
-            <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>정책 업로드 이력</span>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: ds.ink }}>정책 업로드 이력</span>
           </div>
-          <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>총 {histTotalElements}건</span>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: ds.ink4 }}>총 {histTotalElements}건</span>
         </div>
 
         {histLoading ? (
@@ -821,17 +821,17 @@ function PolicySection({ showToast }) {
         ) : (
           <>
             <div style={{ overflowX: "auto", borderRadius: 8, border: `1px solid ${ds.lineSoft}` }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, fontFamily: ds.ff }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, fontFamily: ds.ff }}>
                 <thead>
                   <tr style={{ background: ds.card, color: ds.ink4, textAlign: "left" }}>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>ID</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>업로드 시각</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>파일명</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>AI</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>저장소</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>URI / 위치</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>Milvus</th>
-                    <th style={{ padding: "8px 10px", fontWeight: 600 }}>비고</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>ID</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>업로드 시각</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>파일명</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>AI</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>저장소</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>URI / 위치</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>Milvus</th>
+                    <th style={{ padding: "8px 10px", fontWeight: 700 }}>비고</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -841,7 +841,7 @@ function PolicySection({ showToast }) {
                     const isHttp = uri && /^https?:\/\//i.test(String(uri));
                     return (
                       <tr key={row.policyUploadId} style={{ borderTop: `1px solid ${ds.lineSoft}`, color: ds.ink }}>
-                        <td style={{ padding: "8px 10px", fontWeight: 600 }}>{row.policyUploadId}</td>
+                        <td style={{ padding: "8px 10px", fontWeight: 700 }}>{row.policyUploadId}</td>
                         <td style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>{fmtDateTime(row.uploadedAt)}</td>
                         <td style={{ padding: "8px 10px", maxWidth: 160 }} title={row.originalFilename}>
                           <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -854,7 +854,7 @@ function PolicySection({ showToast }) {
                               display: "inline-block",
                               padding: "2px 8px",
                               borderRadius: 6,
-                              fontWeight: 600,
+                              fontWeight: 700,
                               fontSize: 12,
                               background: st.bg,
                               color: st.color,
@@ -1124,7 +1124,7 @@ export default function BannedWordsManage() {
           >
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
               <ShieldAlert size={17} color={ds.brand} />
-              <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>금지어 목록</span>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: ds.ink }}>금지어 목록</span>
             </div>
             {/* 게시판 드롭다운 + 검색창을 한 줄에 고정 (줄바꿈 시에도 붙어 있음) */}
             <div
@@ -1151,7 +1151,7 @@ export default function BannedWordsManage() {
                   borderRadius: 8,
                   border: `1px solid ${ds.line}`,
                   background: ds.bg,
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontFamily: ds.ff,
                   color: ds.ink,
                   cursor: "pointer",
@@ -1193,7 +1193,7 @@ export default function BannedWordsManage() {
                       minWidth: 0,
                       border: "none",
                       background: "transparent",
-                      fontSize: 12,
+                      fontSize: 12.5,
                       fontFamily: ds.ff,
                       color: ds.ink,
                       outline: "none",
@@ -1223,7 +1223,7 @@ export default function BannedWordsManage() {
               )}
             </div>
             {selectedBoardId && (
-              <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4, flexShrink: 0 }}>
+              <span style={{ fontSize: 12.5, fontWeight: 600, color: ds.ink4, flexShrink: 0 }}>
                 총 {totalElements}개
               </span>
             )}
@@ -1240,8 +1240,8 @@ export default function BannedWordsManage() {
                 border: "none",
                 background: ds.brand,
                 color: "#fff",
-                fontSize: 12,
-                fontWeight: 600,
+                fontSize: 12.5,
+                fontWeight: 700,
                 cursor: "pointer",
                 fontFamily: ds.ff,
               }}
@@ -1259,7 +1259,7 @@ export default function BannedWordsManage() {
         )}
 
         {!boardsLoading && !selectedBoardId && (
-          <div style={{ padding: 60, textAlign: "center", color: ds.ink4, fontSize: 13 }}>
+          <div style={{ padding: 60, textAlign: "center", color: ds.ink4, fontSize: 13.5 }}>
             위에서 게시판을 선택하면 해당 게시판의 금지어 목록을 관리할 수 있습니다.
           </div>
         )}
@@ -1285,7 +1285,7 @@ export default function BannedWordsManage() {
                 padding: "6px 14px",
                 borderBottom: `1px solid ${ds.line}`,
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink4,
                 letterSpacing: "0.03em",
               }}
@@ -1311,7 +1311,7 @@ export default function BannedWordsManage() {
                 }}
               >
                 <span style={{ fontWeight: 600, color: ds.ink, lineHeight: 1.3 }}>{row.bannedWord}</span>
-                <span style={{ fontSize: 12, lineHeight: 1.3 }}>{getCategoryLabel(row.category)}</span>
+                <span style={{ fontSize: 12.5, lineHeight: 1.3 }}>{getCategoryLabel(row.category)}</span>
                 <span
                   style={{
                     fontSize: 12,

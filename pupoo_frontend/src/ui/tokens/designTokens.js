@@ -3,15 +3,13 @@
    면은 밝기 단계로만 구분하고, 색은 의미(주요 동작·상태)에만 쓴다.
    ═══════════════════════════════════════════════ */
 const ds = {
-  /* Graphite 램프: 면은 밝기 단계로만 나눈다. 호버·선택은 반투명이 아닌 불투명 면 */
-  bg: "#141415",
-  bgSoft: "#171718",
-  card: "#19191B",
-  cardHover: "#1F1F21",
-  raised: "#232325",
-  sidebar: "#0F0F10",
-  sideHover: "#19191B",
-  sideActive: "#232325",
+  bg: "#181C20",
+  bgSoft: "#1D2227",
+  card: "#1F242A",
+  cardHover: "#252B32",
+  sidebar: "#13161A",
+  sideHover: "rgba(255,255,255,0.05)",
+  sideActive: "rgba(4,89,247,0.16)",
 
   brand: "#0459F7",
   brandSoft: "rgba(4,89,247,0.16)",
@@ -28,10 +26,10 @@ const ds = {
   sky: "#38BDF8",
   skySoft: "rgba(56,189,248,0.14)",
 
-  ink: "#EDEDED",
-  ink2: "#C7C7CC",
-  ink3: "#A1A1A6",
-  ink4: "#85858B",
+  ink: "#EEF1F4",
+  ink2: "#C3C9D0",
+  ink3: "#98A1AB",
+  ink4: "#6E7781",
   inkW: "#FFFFFF",
   inkWD: "rgba(255,255,255,0.72)",
   inkWG: "rgba(255,255,255,0.42)",
@@ -48,7 +46,6 @@ const ds = {
   rs: 8,
   rx: 16,
   ff: "'Pretendard Variable', 'Pretendard', -apple-system, 'Noto Sans KR', sans-serif",
-  ease: "cubic-bezier(0.22, 1, 0.36, 1)",
 };
 
 export default ds;

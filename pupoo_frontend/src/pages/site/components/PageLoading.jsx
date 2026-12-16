@@ -11,7 +11,7 @@ const styles = `
   .pl-spinner {
     width: 36px;
     height: 36px;
-    border: 3px solid #E4DDD0;
+    border: 3px solid #e5e7eb;
     border-top-color: #90C450;
     border-radius: 50%;
     animation: pl-spin 0.75s linear infinite;
@@ -20,7 +20,8 @@ const styles = `
     margin-top: 20px;
     font-size: 14px;
     font-weight: 600;
-    color: #A39A8E;
+    color: #9ca3af;
+    letter-spacing: -0.02em;
     font-family: inherit;
   }
   @keyframes pl-spin {

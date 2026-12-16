@@ -148,7 +148,7 @@ export default function EventList({
               key={ev.eventId}
               onClick={() => goDetail(ev.eventId)}
               style={{
-                border: "1px solid #E4DDD0",
+                border: "1px solid #ddd",
                 borderRadius: 10,
                 cursor: "pointer",
                 display: "flex",
@@ -160,7 +160,7 @@ export default function EventList({
             >
               {/* 왼쪽: 행사 정보 */}
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 600 }}>{ev.eventName}</div>
+                <div style={{ fontWeight: 700 }}>{ev.eventName}</div>
                 <div style={{ opacity: 0.7 }}>status: {ev.status}</div>
                 <div style={{ opacity: 0.7 }}>
                   {String(ev.startAt ?? "")} ~ {String(ev.endAt ?? "")}

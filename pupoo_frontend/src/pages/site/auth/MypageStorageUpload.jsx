@@ -131,7 +131,7 @@ export default function MypageStorageUpload() {
       <div style={{ ...mypageCardStyle, maxWidth: 920, margin: "120px auto 80px" }}>
         <h2 style={mypageTitleStyle}>파일 업로드</h2>
 
-        <div style={{ marginBottom: 12, fontSize: 13, color: "#7B7266" }}>
+        <div style={{ marginBottom: 12, fontSize: 13, color: "#64748b" }}>
           스토리지 API 연동 테스트용 화면입니다. 샘플 생성 버튼으로 실사형 테스트 이미지를
           만들고 바로 업로드할 수 있습니다.
         </div>
@@ -198,7 +198,7 @@ export default function MypageStorageUpload() {
 
         {uploaded.length ? (
           <div style={{ marginTop: 16 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>
               업로드 결과
             </div>
             <ul style={{ margin: 0, paddingLeft: 18 }}>

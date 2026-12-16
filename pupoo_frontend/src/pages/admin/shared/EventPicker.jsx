@@ -96,8 +96,8 @@ export default function EventPicker({
     <div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: ds.ink }}>행사 선택</h2>
-          <p style={{ margin: "4px 0 0", fontSize: 13, color: ds.ink3 }}>관리할 행사를 선택하세요. 종료된 행사는 조회만 가능합니다.</p>
+          <h2 style={{ margin: 0, fontSize: 17, fontWeight: 700, color: ds.ink }}>행사 선택</h2>
+          <p style={{ margin: "4px 0 0", fontSize: 13.5, color: ds.ink3 }}>관리할 행사를 선택하세요. 종료된 행사는 조회만 가능합니다.</p>
         </div>
         {showFilter ? (
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -185,7 +185,7 @@ export default function EventPicker({
                   <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                     <span
                       style={{
-                        fontSize: 15,
+                        fontSize: 15.5,
                         fontWeight: 600,
                         color: ds.ink,
                         whiteSpace: "nowrap",
@@ -209,7 +209,7 @@ export default function EventPicker({
                   ) : null}
                 </div>
                 {isEnded ? (
-                  <span style={{ fontSize: 12, color: ds.ink4, flexShrink: 0 }}>기간 만료</span>
+                  <span style={{ fontSize: 12.5, color: ds.ink4, flexShrink: 0 }}>기간 만료</span>
                 ) : (
                   <span
                     style={{

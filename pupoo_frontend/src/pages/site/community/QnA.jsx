@@ -75,9 +75,9 @@ function Toast({ msg, type = "success", onDone }) {
         color: "#fff",
         padding: "12px 22px",
         borderRadius: 10,
-        fontSize: 13,
+        fontSize: 13.5,
         fontWeight: 600,
-        fontFamily: "var(--font-sans)",
+        fontFamily: "'Noto Sans KR', sans-serif",
         boxShadow: "0 8px 30px rgba(0,0,0,0.18)",
         display: "flex",
         alignItems: "center",
@@ -113,7 +113,7 @@ function Overlay({ children, onClose }) {
           width: 520,
           maxHeight: "85vh",
           overflow: "auto",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+          boxShadow: "0 24px 60px rgba(0,0,0,0.18)",
         }}
       >
         {children}
@@ -149,7 +149,7 @@ function ConfirmModal({ title, msg, onConfirm, onCancel, loading }) {
             <AlertTriangle size={18} color="#EF4444" />
           </div>
           <h3
-            style={{ fontSize: 16, fontWeight: 600, color: "#2F2A23", margin: 0 }}
+            style={{ fontSize: 16, fontWeight: 700, color: "#222", margin: 0 }}
           >
             {title}
           </h3>
@@ -157,7 +157,7 @@ function ConfirmModal({ title, msg, onConfirm, onCancel, loading }) {
         <p
           style={{
             fontSize: 14,
-            color: "#7B7266",
+            color: "#64748B",
             lineHeight: 1.6,
             whiteSpace: "pre-line",
             margin: "0 0 24px",
@@ -172,12 +172,12 @@ function ConfirmModal({ title, msg, onConfirm, onCancel, loading }) {
             style={{
               padding: "9px 20px",
               borderRadius: 8,
-              border: "1px solid #E4DDD0",
+              border: "1px solid #ddd",
               background: "#fff",
               fontSize: 13,
               fontWeight: 600,
               cursor: "pointer",
-              color: "#6B6257",
+              color: "#666",
             }}
           >
             취소
@@ -192,7 +192,7 @@ function ConfirmModal({ title, msg, onConfirm, onCancel, loading }) {
               background: "#EF4444",
               color: "#fff",
               fontSize: 13,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: "pointer",
               opacity: loading ? 0.5 : 1,
             }}
@@ -238,7 +238,7 @@ function WriteModal({ item, onSave, onClose, saving }) {
           }}
         >
           <h3
-            style={{ fontSize: 18, fontWeight: 600, color: "#2F2A23", margin: 0 }}
+            style={{ fontSize: 18, fontWeight: 700, color: "#222", margin: 0 }}
           >
             {isEdit ? "질문 수정" : "질문 등록"}
           </h3>
@@ -248,7 +248,7 @@ function WriteModal({ item, onSave, onClose, saving }) {
               width: 30,
               height: 30,
               borderRadius: 8,
-              border: "1px solid #EFE9DF",
+              border: "1px solid #eee",
               background: "#fff",
               cursor: "pointer",
               display: "flex",
@@ -256,7 +256,7 @@ function WriteModal({ item, onSave, onClose, saving }) {
               justifyContent: "center",
             }}
           >
-            <X size={14} color="#A39A8E" />
+            <X size={14} color="#999" />
           </button>
         </div>
 
@@ -285,7 +285,7 @@ function WriteModal({ item, onSave, onClose, saving }) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "#5E554A",
+              color: "#555",
               marginBottom: 6,
               display: "block",
             }}
@@ -300,15 +300,15 @@ function WriteModal({ item, onSave, onClose, saving }) {
               width: "100%",
               padding: "10px 14px",
               borderRadius: 8,
-              border: "1px solid #E4DDD0",
+              border: "1px solid #ddd",
               fontSize: 14,
-              color: "#2F2A23",
+              color: "#222",
               outline: "none",
               boxSizing: "border-box",
-              fontFamily: "var(--font-sans)",
+              fontFamily: "'Noto Sans KR', sans-serif",
             }}
             onFocus={(e) => (e.target.style.borderColor = "#2EB893")}
-            onBlur={(e) => (e.target.style.borderColor = "#E4DDD0")}
+            onBlur={(e) => (e.target.style.borderColor = "#ddd")}
           />
         </div>
 
@@ -317,7 +317,7 @@ function WriteModal({ item, onSave, onClose, saving }) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "#5E554A",
+              color: "#555",
               marginBottom: 6,
               display: "block",
             }}
@@ -340,13 +340,13 @@ function WriteModal({ item, onSave, onClose, saving }) {
               flex: 1,
               padding: "11px 0",
               borderRadius: 8,
-              border: "1px solid #E4DDD0",
+              border: "1px solid #ddd",
               background: "#fff",
               fontSize: 14,
               fontWeight: 600,
               cursor: "pointer",
-              color: "#6B6257",
-              fontFamily: "var(--font-sans)",
+              color: "#666",
+              fontFamily: "'Noto Sans KR', sans-serif",
             }}
           >
             취소
@@ -359,12 +359,12 @@ function WriteModal({ item, onSave, onClose, saving }) {
               padding: "11px 0",
               borderRadius: 8,
               border: "none",
-              background: "#1F1B16",
+              background: "#111827",
               color: "#fff",
               fontSize: 14,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: "pointer",
-              fontFamily: "var(--font-sans)",
+              fontFamily: "'Noto Sans KR', sans-serif",
               opacity: saving ? 0.5 : 1,
             }}
           >
@@ -541,7 +541,7 @@ export default function ServicePage() {
         title="질문/답변"
         subtitle={"서비스 이용과 관련한 문의사항을 등록하고 답변을 확인할 수 있습니다."}
         icon={<CircleHelp size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={COMMUNITY_CATEGORIES}
         currentPath={currentPath}
@@ -556,7 +556,7 @@ export default function ServicePage() {
               : "min(1400px, calc(100% - 40px))",
           margin: "0 auto",
           padding: isMobile ? "20px 0 40px" : isTablet ? "28px 0 52px" : "40px 0 64px",
-          fontFamily: "var(--font-sans)",
+          fontFamily: "'Noto Sans KR', sans-serif",
         }}
       >
         {/* top filter and search bar */}
@@ -571,7 +571,7 @@ export default function ServicePage() {
             gap: isMobile ? 12 : 8,
           }}
         >
-          <span style={{ fontSize: "15px", fontWeight: "600", color: "#2F2A23" }}>
+          <span style={{ fontSize: "15px", fontWeight: "600", color: "#222" }}>
             총 {totalElements}건
           </span>
 
@@ -582,12 +582,12 @@ export default function ServicePage() {
                 <button
                   type="button"
                   onClick={() => setFilterDdOpen((v) => !v)}
-                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 120, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <ListFilter size={14} style={{ color: "#A39A8E" }} />
+                  <ListFilter size={14} style={{ color: "#9ca3af" }} />
                   {filter}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: filterDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: filterDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {filterDdOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {FILTER_OPTIONS.map((opt) => (
@@ -595,11 +595,11 @@ export default function ServicePage() {
                         key={opt}
                         type="button"
                         onClick={() => { setFilter(opt); setFilterDdOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: filter === opt ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: filter === opt ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: filter === opt ? "#111827" : "#6b7280", fontSize: 13, fontWeight: filter === opt ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <ListFilter size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <ListFilter size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {opt}
                       </button>
                     ))}
@@ -614,12 +614,12 @@ export default function ServicePage() {
                 <button
                   type="button"
                   onClick={() => setSortMenuOpen((prev) => !prev)}
-                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#EFE9DF" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 40 : 48, width: isMobile ? "100%" : "auto", padding: "0 36px 0 14px", border: isMobile ? "none" : "none", background: isMobile ? "#f3f4f6" : "transparent", borderRadius: isMobile ? 8 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />
+                  <SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />
                   {currentSortLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -627,11 +627,11 @@ export default function ServicePage() {
                         key={option.key}
                         type="button"
                         onClick={() => { setSortKey(option.key); setSortMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -651,7 +651,7 @@ export default function ServicePage() {
                     left: 14,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#A39A8E",
+                    color: "#9ca3af",
                     pointerEvents: "none",
                   }}
                 />
@@ -669,7 +669,7 @@ export default function ServicePage() {
                     height: isMobile ? 48 : 48,
                     fontSize: 13,
                     fontWeight: 500,
-                    color: "#1F1B16",
+                    color: "#111827",
                     outline: "none",
                     width: isMobile ? "100%" : 280,
                   }}
@@ -686,12 +686,12 @@ export default function ServicePage() {
                 padding: "0 24px",
                 borderRadius: 12,
                 border: "none",
-                background: "#1F1B16",
+                background: "#111827",
                 color: "#fff",
                 fontSize: 13,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: "pointer",
-                fontFamily: "var(--font-sans)",
+                fontFamily: "'Noto Sans KR', sans-serif",
                 transition: "background .15s",
                 width: isMobile ? "100%" : "auto", height: isMobile ? 40 : 48,
                 justifyContent: "center",
@@ -733,7 +733,7 @@ export default function ServicePage() {
                 q?.writerNickname || q?.author || q?.nickname || q?.userName ||
                 (q?.userId ? `회원 #${q.userId}` : "익명");
               const status = (
-                <span style={{ display: "inline-flex", alignItems: "center", height: 24, padding: "0 10px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: done ? "#ecfdf3" : "#EFE9DF", color: done ? "#15803d" : "#7B7266" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", height: 24, padding: "0 10px", borderRadius: 999, fontSize: 12, fontWeight: 800, background: done ? "#ecfdf3" : "#f3f4f6", color: done ? "#15803d" : "#6b7280" }}>
                   {done ? "답변 완료" : "답변 대기"}
                 </span>
               );

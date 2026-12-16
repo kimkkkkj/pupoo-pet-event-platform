@@ -177,7 +177,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -226,7 +226,7 @@ function StatusPill({ status }) {
         alignItems: "center",
         gap: 5,
         fontSize: 12,
-        fontWeight: 600,
+        fontWeight: 700,
         padding: "3px 10px",
         borderRadius: 99,
         background: s.bg,
@@ -292,7 +292,7 @@ function DetailModal({
       {hasReply && !isReplying && (
         <div style={{ marginTop: 16, padding: "14px 16px", borderRadius: 10, background: ds.bg, border: `1px solid ${ds.line}` }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: ds.brandText }}>
+            <span style={{ fontSize: 13.5, fontWeight: 600, color: ds.brandText }}>
               운영자 답변
               {item.answerDate ? <span style={{ marginLeft: 8, fontWeight: 400, color: ds.ink4 }}>{item.answerDate}</span> : null}
             </span>
@@ -313,7 +313,7 @@ function DetailModal({
 
       {showEditor && (
         <div style={{ marginTop: 16 }}>
-          <div style={{ fontSize: 13, color: ds.ink3, marginBottom: 8 }}>{hasReply ? "답변 수정" : "운영자 답변 작성"}</div>
+          <div style={{ fontSize: 13.5, color: ds.ink3, marginBottom: 8 }}>{hasReply ? "답변 수정" : "운영자 답변 작성"}</div>
           <textarea
             rows={4}
             value={replyText}
@@ -563,7 +563,7 @@ function SlidePanel({
       )}
 
       {!isFaq && (
-        <p className="adm-full" style={{ margin: "0 0 8px", fontSize: 12, color: ds.ink4 }}>
+        <p className="adm-full" style={{ margin: "0 0 8px", fontSize: 12.5, color: ds.ink4 }}>
           작성자는 로그인한 관리자 계정으로 표시돼요.
         </p>
       )}
@@ -627,14 +627,14 @@ function BoardRow({
               )}
               {isQna && <StatusPill status={item.status} />}
               {isReview && item.event && (
-                <span style={{ display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 999, background: ds.lineSoft, fontSize: 12, fontWeight: 600, color: ds.ink3 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 999, background: ds.lineSoft, fontSize: 12.5, fontWeight: 700, color: ds.ink3 }}>
                   {item.event}
                 </span>
               )}
               {isReview && item.rating != null && (
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
                   <Star size={11} color={ds.amber} fill={ds.amber} />
-                  <span style={{ fontSize: 12, color: ds.amber, fontWeight: 600 }}>
+                  <span style={{ fontSize: 12, color: ds.amber, fontWeight: 700 }}>
                     {item.rating}
                   </span>
                 </span>
@@ -644,7 +644,7 @@ function BoardRow({
               style={{
                 ...mobileTextStyle,
                 fontSize: 14,
-                fontWeight: 600,
+                fontWeight: 700,
                 color: ds.ink2,
                 lineHeight: 1.45,
                 marginTop: 8,
@@ -680,8 +680,8 @@ function BoardRow({
                     borderRadius: 999,
                     background: `${ds.brand}08`,
                     color: ds.brand,
-                    fontSize: 12,
-                    fontWeight: 600,
+                    fontSize: 12.5,
+                    fontWeight: 700,
                   }}
                 >
                   <MessageCircle size={10} /> 답변 있음
@@ -711,7 +711,7 @@ function BoardRow({
               border: `1px solid ${ds.brand}25`,
               background: `${ds.brand}06`,
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.brand,
               cursor: "pointer",
               fontFamily: ds.ff,
@@ -731,7 +731,7 @@ function BoardRow({
               border: `1px solid ${ds.line}`,
               background: "transparent",
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ds.red,
               cursor: "pointer",
               fontFamily: ds.ff,
@@ -775,7 +775,7 @@ function BoardRow({
       <span
         style={{
           fontSize: 13,
-          fontWeight: 600,
+          fontWeight: 700,
           color: ds.ink,
           minWidth: 72,
           flexShrink: 0,
@@ -801,7 +801,7 @@ function BoardRow({
       <span
         style={{
           flex: 1,
-          fontSize: 13,
+          fontSize: 13.5,
           color: ds.ink3,
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -820,7 +820,7 @@ function BoardRow({
               gap: 3,
               fontSize: 12,
               color: ds.brand,
-              fontWeight: 600,
+              fontWeight: 700,
               background: `${ds.brand}08`,
               padding: "1px 7px",
               borderRadius: 4,
@@ -863,7 +863,7 @@ function BoardRow({
           }}
         >
           <Star size={11} color={ds.amber} fill={ds.amber} />
-          <span style={{ fontSize: 12, color: ds.amber, fontWeight: 600 }}>
+          <span style={{ fontSize: 12, color: ds.amber, fontWeight: 700 }}>
             {item.rating}
           </span>
         </span>
@@ -924,7 +924,7 @@ function BoardRow({
             cursor: "pointer",
             fontFamily: ds.ff,
             lineHeight: 1.2,
-            transition: `background-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
+            transition: "all .12s",
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = ds.cardHover;
@@ -951,15 +951,18 @@ function BoardRow({
             cursor: "pointer",
             fontFamily: ds.ff,
             lineHeight: 1.2,
-            transition: `background-color 150ms ${ds.ease}, color 150ms ${ds.ease}`,
+            opacity: 0.7,
+            transition: "all .12s",
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = ds.red;
             e.currentTarget.style.color = "#fff";
+            e.currentTarget.style.opacity = "1";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.background = "transparent";
             e.currentTarget.style.color = ds.red;
+            e.currentTarget.style.opacity = "0.7";
           }}
         >
           삭제
@@ -1009,7 +1012,7 @@ function MobilePagination({ page, totalPages, onChange }) {
     background: ds.bg,
     color: ds.ink3,
     fontSize: 13,
-    fontWeight: 600,
+    fontWeight: 700,
     fontFamily: ds.ff,
     cursor: "pointer",
   };
@@ -1047,7 +1050,7 @@ function MobilePagination({ page, totalPages, onChange }) {
           alignItems: "center",
           justifyContent: "center",
           fontSize: 13,
-          fontWeight: 600,
+          fontWeight: 700,
           color: ds.ink2,
           background: `${ds.brand}0A`,
         }}
@@ -1781,7 +1784,7 @@ export default function BoardManage({ subTab = "free" }) {
               checked={isAllSelected && rows.length > 0}
               onChange={toggleAll}
             />
-            <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
+            <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
               {config.title}
             </span>
             <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
@@ -1790,8 +1793,8 @@ export default function BoardManage({ subTab = "free" }) {
             {hasSelected && (
               <span
                 style={{
-                  fontSize: 12,
-                  fontWeight: 600,
+                  fontSize: 12.5,
+                  fontWeight: 700,
                   color: ds.brand,
                   background: `${ds.brand}0C`,
                   padding: "4px 10px",
@@ -1874,8 +1877,8 @@ export default function BoardManage({ subTab = "free" }) {
                 border: "none",
                 background: ds.brand,
                 color: "#fff",
-                fontSize: 12,
-                fontWeight: 600,
+                fontSize: 12.5,
+                fontWeight: 700,
                 cursor: "pointer",
                 fontFamily: ds.ff,
                 transition: "transform .1s",

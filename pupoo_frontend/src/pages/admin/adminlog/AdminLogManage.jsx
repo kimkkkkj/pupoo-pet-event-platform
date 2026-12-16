@@ -66,7 +66,7 @@ const inputStyle = {
   background: ds.bg,
   color: ds.ink,
   padding: "0 14px",
-  fontSize: 13,
+  fontSize: 13.5,
   fontFamily: ds.ff,
   outline: "none",
 };
@@ -85,7 +85,7 @@ const buttonStyle = {
   background: ds.bg,
   color: ds.ink2,
   fontSize: 13,
-  fontWeight: 600,
+  fontWeight: 700,
   fontFamily: ds.ff,
   padding: "0 14px",
   cursor: "pointer",
@@ -140,9 +140,9 @@ function SummaryCard({ label, value, hint }) {
         justifyContent: "space-between",
       }}
     >
-      <div style={{ fontSize: 12, color: ds.ink3, fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: 28, color: ds.inkW, fontWeight: 600 }}>{value}</div>
-      <div style={{ fontSize: 12, color: ds.ink4 }}>{hint}</div>
+      <div style={{ fontSize: 12, color: ds.ink3, fontWeight: 700 }}>{label}</div>
+      <div style={{ fontSize: 28, color: ds.inkW, fontWeight: 700 }}>{value}</div>
+      <div style={{ fontSize: 12.5, color: ds.ink4 }}>{hint}</div>
     </div>
   );
 }
@@ -364,7 +364,7 @@ export default function AdminLogManage() {
         >
           <div style={{ fontSize: 15, color: ds.ink2 }}>
             작업 기록 <b style={{ color: ds.ink }}>{logsPage.totalElements.toLocaleString()}</b>건
-            {failedCount > 0 ? <span style={{ marginLeft: 8, color: ds.red, fontSize: 13 }}>실패 {failedCount}건</span> : null}
+            {failedCount > 0 ? <span style={{ marginLeft: 8, color: ds.red, fontSize: 13.5 }}>실패 {failedCount}건</span> : null}
           </div>
           <div style={{ fontSize: 12, color: ds.ink4 }}>
             최근 동기화: {lastLoadedAt ? formatDateTime(lastLoadedAt) : "-"}
@@ -379,7 +379,7 @@ export default function AdminLogManage() {
                   padding: "56px 18px",
                   textAlign: "center",
                   color: ds.ink3,
-                  fontSize: 13,
+                  fontSize: 13.5,
                 }}
               >
                 관리자 로그를 불러오는 중입니다.
@@ -390,8 +390,8 @@ export default function AdminLogManage() {
                   padding: "40px 18px",
                   textAlign: "center",
                   color: ds.red,
-                  fontSize: 13,
-                  fontWeight: 600,
+                  fontSize: 13.5,
+                  fontWeight: 700,
                 }}
               >
                 {error}
@@ -418,7 +418,7 @@ export default function AdminLogManage() {
                         <div style={{ color: ds.inkW, fontSize: 14, fontWeight: 600, wordBreak: "break-word" }}>
                           {describeAction(log)}
                         </div>
-                        <div style={{ color: ds.ink4, fontSize: 12 }}>
+                        <div style={{ color: ds.ink4, fontSize: 12.5 }}>
                           {formatDateTime(log.createdAt)}
                         </div>
                       </div>
@@ -429,8 +429,8 @@ export default function AdminLogManage() {
                           gap: 6,
                           padding: "5px 10px",
                           borderRadius: 999,
-                          fontSize: 12,
-                          fontWeight: 600,
+                          fontSize: 12.5,
+                          fontWeight: 700,
                           color: log.failed ? ds.red : ds.green,
                           background: log.failed ? ds.redSoft : ds.greenSoft,
                           flexShrink: 0,
@@ -448,29 +448,29 @@ export default function AdminLogManage() {
                           alignItems: "center",
                           padding: "5px 10px",
                           borderRadius: 999,
-                          fontSize: 12,
-                          fontWeight: 600,
+                          fontSize: 12.5,
+                          fontWeight: 700,
                           color: targetMeta.color,
                           background: targetMeta.background,
                         }}
                       >
                         {targetMeta.label}
                       </span>
-                      <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 600 }}>
+                      <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 700 }}>
                         대상 ID {log.targetId ?? "-"}
                       </span>
                     </div>
 
                     <div style={{ display: "grid", gap: 4 }}>
-                      <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 600 }}>
+                      <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 700 }}>
                         {log.adminName || `관리자 #${log.adminId}`}
                       </div>
-                      <div style={{ color: ds.ink4, fontSize: 12, wordBreak: "break-word" }}>
+                      <div style={{ color: ds.ink4, fontSize: 12.5, wordBreak: "break-word" }}>
                         ID {log.adminId}
                         {log.adminEmail ? ` · ${log.adminEmail}` : ""}
                       </div>
                       {log.errorCode ? (
-                        <div style={{ color: ds.red, fontSize: 12 }}>
+                        <div style={{ color: ds.red, fontSize: 12.5 }}>
                           오류 코드: {log.errorCode}
                         </div>
                       ) : null}
@@ -499,7 +499,7 @@ export default function AdminLogManage() {
                       textAlign: "left",
                       fontSize: 12,
                       color: ds.ink3,
-                      fontWeight: 600,
+                      fontWeight: 700,
                       borderBottom: `1px solid ${ds.line}`,
                       whiteSpace: "nowrap",
                     }}
@@ -519,7 +519,7 @@ export default function AdminLogManage() {
                       padding: "56px 18px",
                       textAlign: "center",
                       color: ds.ink3,
-                      fontSize: 13,
+                      fontSize: 13.5,
                     }}
                   >
                     관리자 로그를 불러오는 중입니다.
@@ -533,8 +533,8 @@ export default function AdminLogManage() {
                       padding: "40px 18px",
                       textAlign: "center",
                       color: ds.red,
-                      fontSize: 13,
-                      fontWeight: 600,
+                      fontSize: 13.5,
+                      fontWeight: 700,
                     }}
                   >
                     {error}
@@ -548,7 +548,7 @@ export default function AdminLogManage() {
                       padding: 0,
                       textAlign: "center",
                       color: ds.ink3,
-                      fontSize: 13,
+                      fontSize: 13.5,
                     }}
                   >
                     <EmptyState icon={History} title="조회된 관리자 로그가 없습니다" description="검색어나 대상 필터를 바꿔 보세요." />
@@ -564,7 +564,7 @@ export default function AdminLogManage() {
                           padding: "16px 18px",
                           borderBottom: `1px solid ${ds.line}`,
                           color: ds.ink2,
-                          fontSize: 12,
+                          fontSize: 12.5,
                           whiteSpace: "nowrap",
                           verticalAlign: "top",
                         }}
@@ -579,10 +579,10 @@ export default function AdminLogManage() {
                         }}
                       >
                         <div style={{ display: "grid", gap: 4 }}>
-                          <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 600 }}>
+                          <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 700 }}>
                             {log.adminName || `관리자 #${log.adminId}`}
                           </div>
-                          <div style={{ color: ds.ink4, fontSize: 12 }}>
+                          <div style={{ color: ds.ink4, fontSize: 12.5 }}>
                             ID {log.adminId}
                             {log.adminEmail ? ` · ${log.adminEmail}` : ""}
                           </div>
@@ -596,12 +596,12 @@ export default function AdminLogManage() {
                         }}
                       >
                         <div style={{ display: "grid", gap: 6 }}>
-                          <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 600 }}>
+                          <div style={{ color: ds.inkW, fontSize: 13, fontWeight: 700 }}>
                             {describeAction(log)}
                             <div style={{ marginTop: 3, fontSize: 12, color: ds.ink4, fontWeight: 400 }}>{log.actionLabel || log.action}</div>
                           </div>
                           {log.errorCode && (
-                            <div style={{ color: ds.red, fontSize: 12 }}>
+                            <div style={{ color: ds.red, fontSize: 12.5 }}>
                               오류 코드: {log.errorCode}
                             </div>
                           )}
@@ -620,8 +620,8 @@ export default function AdminLogManage() {
                             alignItems: "center",
                             padding: "5px 10px",
                             borderRadius: 999,
-                            fontSize: 12,
-                            fontWeight: 600,
+                            fontSize: 12.5,
+                            fontWeight: 700,
                             color: targetMeta.color,
                             background: targetMeta.background,
                           }}
@@ -634,7 +634,7 @@ export default function AdminLogManage() {
                           padding: "16px 18px",
                           borderBottom: `1px solid ${ds.line}`,
                           color: ds.ink2,
-                          fontSize: 12,
+                          fontSize: 12.5,
                           verticalAlign: "top",
                         }}
                       >
@@ -654,8 +654,8 @@ export default function AdminLogManage() {
                             gap: 6,
                             padding: "5px 10px",
                             borderRadius: 999,
-                            fontSize: 12,
-                            fontWeight: 600,
+                            fontSize: 12.5,
+                            fontWeight: 700,
                             color: log.failed ? ds.red : ds.green,
                             background: log.failed ? ds.redSoft : ds.greenSoft,
                           }}
@@ -688,7 +688,7 @@ export default function AdminLogManage() {
             flexDirection: isMobile ? "column" : "row",
           }}
         >
-          <div style={{ fontSize: 12, color: ds.ink3 }}>
+          <div style={{ fontSize: 12.5, color: ds.ink3 }}>
             총 {logsPage.totalElements.toLocaleString()}건 중 {(logsPage.page + 1).toLocaleString()} /{" "}
             {Math.max(logsPage.totalPages, 1).toLocaleString()} 페이지
           </div>

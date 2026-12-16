@@ -33,10 +33,10 @@ export default function MyProgramList({
               style={{
                 border: "1px solid #dbe2ea",
                 background: "#fff",
-                color: "#4A4239",
+                color: "#374151",
                 borderRadius: 8,
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 700,
                 padding: "6px 10px",
                 cursor: "pointer",
               }}
@@ -57,19 +57,19 @@ export default function MyProgramList({
             minWidth: 280,
             maxWidth: 380,
             background: "#fff",
-            border: "1px solid #E4DDD0",
+            border: "1px solid #e5e7eb",
             borderRadius: 10,
-            boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+            boxShadow: "0 10px 30px rgba(17,24,39,0.12)",
             padding: "10px 12px",
             zIndex: 30,
           }}
         >
-          <div style={{ fontSize: 12, fontWeight: 600, color: "#1F1B16", marginBottom: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 8 }}>
             참여한 행사 목록
           </div>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
             {participatedEvents.map((event) => (
-              <li key={event.eventId} style={{ fontSize: 12, color: "#4A4239", lineHeight: 1.4 }}>
+              <li key={event.eventId} style={{ fontSize: 12, color: "#374151", lineHeight: 1.4 }}>
                 {event.eventName}
               </li>
             ))}

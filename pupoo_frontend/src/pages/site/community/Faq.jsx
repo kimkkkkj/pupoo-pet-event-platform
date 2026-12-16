@@ -123,30 +123,30 @@ export default function CommunityFaq() {
         title="자주 묻는 질문"
         subtitle="자주 문의하는 내용을 빠르게 확인할 수 있는 안내 게시판입니다."
         icon={<HelpCircle size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={COMMUNITY_CATEGORIES}
         currentPath="/community/faq"
         onNavigate={(path) => navigate(path)}
       />
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#A39A8E;font-size:13px;font-weight:500;}
-        .faq-list { border-top: 2px solid #1F1B16; }
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}} .board-search-input::placeholder{color:#9ca3af;font-size:13px;font-weight:500;}
+        .faq-list { border-top: 2px solid #111827; }
         .faq-item { border-bottom: 1px solid #f1f3f5; }
         .faq-q { width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: none; background: transparent; cursor: pointer; text-align: left; font-family: inherit; transition: background 0.15s; }
         .faq-q:hover { background: #f7fbf2; }
         .faq-item.open .faq-q { background: #f4f8ee; }
-        .faq-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+        .faq-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
         .faq-mark.q { background: #e3f0d2; color: #4d7a1f; }
-        .faq-mark.a { background: #f1f3f5; color: #7B7266; }
-        .faq-q-text { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; color: #1F1B16; word-break: keep-all; }
-        .faq-chev { flex-shrink: 0; color: #A39A8E; transition: transform 0.2s; }
+        .faq-mark.a { background: #f1f3f5; color: #6b7280; }
+        .faq-q-text { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 600; color: #111827; word-break: keep-all; }
+        .faq-chev { flex-shrink: 0; color: #9ca3af; transition: transform 0.2s; }
         .faq-item.open .faq-chev { transform: rotate(180deg); color: #4d7a1f; }
         .faq-a { display: flex; gap: 14px; padding: 4px 16px 22px; background: #f4f8ee; }
-        .faq-a-body { flex: 1; min-width: 0; font-size: 14px; line-height: 1.8; color: #4A4239; padding-top: 3px; }
+        .faq-a-body { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.8; color: #374151; padding-top: 3px; }
         .faq-a-body p { margin: 0 0 6px; }
-        .faq-a-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; border: none; background: none; padding: 0; font-size: 12px; font-weight: 600; color: #7B7266; cursor: pointer; font-family: inherit; }
-        .faq-a-more:hover { color: #1F1B16; }
-        .faq-empty { text-align: center; padding: 64px 0; color: #A39A8E; font-size: 14px; }
+        .faq-a-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; border: none; background: none; padding: 0; font-size: 12.5px; font-weight: 700; color: #6b7280; cursor: pointer; font-family: inherit; }
+        .faq-a-more:hover { color: #111827; }
+        .faq-empty { text-align: center; padding: 64px 0; color: #9ca3af; font-size: 14px; }
       `}</style>
       <main
         style={{
@@ -157,7 +157,7 @@ export default function CommunityFaq() {
               : "min(1400px, calc(100% - 40px))",
           margin: "0 auto",
           padding: isMobile ? "20px 0 40px" : isTablet ? "28px 0 52px" : "40px 0 64px",
-          fontFamily: "var(--font-sans)",
+          fontFamily: "'Noto Sans KR', sans-serif",
         }}
       >
         <div
@@ -171,7 +171,7 @@ export default function CommunityFaq() {
             flexWrap: "wrap",
           }}
         >
-          <span style={{ fontSize: "15px", fontWeight: "600", color: "#2F2A23" }}>
+          <span style={{ fontSize: "15px", fontWeight: "600", color: "#222" }}>
             총 {totalElements}건
           </span>
 
@@ -182,12 +182,12 @@ export default function CommunityFaq() {
                 <button
                   type="button"
                   onClick={() => setSortMenuOpen((prev) => !prev)}
-                  style={{ height: isMobile ? 48 : 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : 0, color: "#A39A8E", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: isMobile ? 48 : 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : 0, color: "#9ca3af", fontSize: 13, fontWeight: 500, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />
+                  <SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />
                   {currentSortLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -195,11 +195,11 @@ export default function CommunityFaq() {
                         key={option.key}
                         type="button"
                         onClick={() => { setSortKey(option.key); setSortMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortKey === option.key ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortKey === option.key ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -219,7 +219,7 @@ export default function CommunityFaq() {
                     left: 14,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#A39A8E",
+                    color: "#9ca3af",
                     pointerEvents: "none",
                   }}
                 />
@@ -237,7 +237,7 @@ export default function CommunityFaq() {
                     height: isMobile ? 48 : 48,
                     fontSize: 13,
                     fontWeight: 500,
-                    color: "#1F1B16",
+                    color: "#111827",
                     outline: "none",
                     width: isMobile ? "100%" : 280,
                   }}
@@ -270,7 +270,7 @@ export default function CommunityFaq() {
                         <span className="faq-mark a">A</span>
                         <div className="faq-a-body">
                           {answer?.loading ? (
-                            <span style={{ color: "#A39A8E" }}>답변을 불러오는 중입니다…</span>
+                            <span style={{ color: "#9ca3af" }}>답변을 불러오는 중입니다…</span>
                           ) : answer?.error ? (
                             <span style={{ color: "#b91c1c" }}>{answer.error}</span>
                           ) : (

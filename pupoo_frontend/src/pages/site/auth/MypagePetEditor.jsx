@@ -21,26 +21,26 @@ const WEIGHT_OPTIONS = [
 
 const styles = `
   .pe { --ink: #1c1917; --sub: #57534e; --mute: #a8a29e; --line: #e7e5e0; --soft: #f5f5f3; --accent: #5E8F2A; --accent-soft: #f1f6ea;
-        background: #f7f7f5; min-height: 100vh; color: var(--ink); font-family: var(--font-sans); }
+        background: #f7f7f5; min-height: 100vh; color: var(--ink); font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif; }
   .pe * { box-sizing: border-box; }
   .pe-wrap { width: min(640px, calc(100% - 32px)); margin: 0 auto; padding: calc(var(--pupoo-site-header-offset, 92px) + 32px) 0 96px; }
-  .pe-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; margin-bottom: 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .pe-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; margin-bottom: 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); cursor: pointer; }
   .pe-back:hover { border-color: var(--ink); }
   .pe-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
   .pe-head { display: flex; align-items: center; gap: 18px; padding: 28px 30px; border-bottom: 1px solid var(--line); background: #fafaf8; }
-  .pe-title { margin: 0; font-size: 26px; font-weight: 600; }
+  .pe-title { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
   .pe-sub { margin: 4px 0 0; font-size: 15px; color: var(--sub); }
   .pe-body { padding: 28px 30px 30px; }
-  .pe-error { margin-bottom: 18px; padding: 13px 16px; border-radius: 12px; border: 1px solid #efd9c7; background: #fdf6f0; color: #8a4a1c; font-size: 14px; font-weight: 600; }
+  .pe-error { margin-bottom: 18px; padding: 13px 16px; border-radius: 12px; border: 1px solid #efd9c7; background: #fdf6f0; color: #8a4a1c; font-size: 14.5px; font-weight: 600; }
   .pe-field { margin-bottom: 24px; }
-  .pe-label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .pe-label small { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--mute); }
+  .pe-label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .pe-label small { margin-left: 6px; font-size: 13.5px; font-weight: 600; color: var(--mute); }
   .pe-input { width: 100%; height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 16px; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s; }
   .pe-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(94, 143, 42, .12); }
   .pe-input::placeholder { color: var(--mute); }
   .pe-choices { display: grid; gap: 8px; }
-  .pe-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--sub); cursor: pointer; transition: border-color .15s, background .15s; }
-  .pe-choice small { font-size: 12px; font-weight: 600; color: var(--mute); }
+  .pe-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--sub); cursor: pointer; transition: border-color .15s, background .15s; }
+  .pe-choice small { font-size: 12.5px; font-weight: 600; color: var(--mute); }
   .pe-choice:hover { border-color: #c9c5bd; }
   .pe-choice.on { border-color: var(--ink); background: var(--ink); color: #fff; }
   .pe-choice.on small { color: rgba(255,255,255,.7); }
@@ -49,16 +49,16 @@ const styles = `
   .pe-step:hover { border-color: var(--ink); }
   .pe-step:disabled { opacity: .4; cursor: default; }
   .pe-age { position: relative; flex: 0 0 140px; }
-  .pe-age .pe-input { text-align: center; padding-right: 40px; font-size: 20px; font-weight: 600; }
-  .pe-age span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 600; color: var(--sub); }
-  .pe-field-error { margin-top: 8px; font-size: 13px; font-weight: 600; color: #b91c1c; }
+  .pe-age .pe-input { text-align: center; padding-right: 40px; font-size: 20px; font-weight: 800; }
+  .pe-age span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 700; color: var(--sub); }
+  .pe-field-error { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #b91c1c; }
   .pe-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; }
-  .pe-btn { height: 56px; border-radius: 14px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .pe-btn { height: 56px; border-radius: 14px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-family: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .pe-btn:hover { background: #000; }
   .pe-btn:disabled { opacity: .5; cursor: default; }
   .pe-btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
   .pe-btn.ghost:hover { border-color: var(--ink); }
-  .pe-delete { align-self: center; margin-top: 8px; border: none; background: none; font-family: inherit; font-size: 14px; font-weight: 600; color: #b91c1c; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; }
+  .pe-delete { align-self: center; margin-top: 8px; border: none; background: none; font-family: inherit; font-size: 14.5px; font-weight: 700; color: #b91c1c; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; }
   .pe-delete:hover { background: #fdf2f2; }
   @media (max-width: 560px) {
     .pe-head, .pe-body { padding-left: 20px; padding-right: 20px; }

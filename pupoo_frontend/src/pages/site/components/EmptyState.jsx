@@ -23,7 +23,7 @@ const styles = `
     font-weight: 500;
     color: #adb5bd;
     margin-bottom: 6px;
-    font-family: var(--font-sans);
+    font-family: 'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   }
   .empty-state-desc {
     font-size: 14px;
@@ -31,7 +31,7 @@ const styles = `
     font-weight: 500;
     text-align: center;
     line-height: 1.5;
-    font-family: var(--font-sans);
+    font-family: 'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   }
 `;
 
@@ -46,8 +46,8 @@ export default function EmptyState({ type = "empty", message, description }) {
           style={{ background: "none" }}
         >
           {isError
-            ? <AlertCircle size={48} color="#D3CABB" strokeWidth={1.2} />
-            : <SearchX size={48} color="#D3CABB" strokeWidth={1.2} />
+            ? <AlertCircle size={48} color="#d1d5db" strokeWidth={1.2} />
+            : <SearchX size={48} color="#d1d5db" strokeWidth={1.2} />
           }
         </div>
         <div className="empty-state-title">

@@ -18,8 +18,8 @@ const EVENT_CATEGORIES = [
 const WEEKDAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"];
 const STATUS_META = {
   ONGOING: { label: "진행 중", color: "#16a34a", soft: "#ecfdf3" },
-  UPCOMING: { label: "예정", color: "#2f8f78", soft: "#EEF4E3" },
-  ENDED: { label: "종료", color: "#7B7266", soft: "#EFE9DF" },
+  UPCOMING: { label: "예정", color: "#2f8f78", soft: "#e6f7f2" },
+  ENDED: { label: "종료", color: "#6b7280", soft: "#f3f4f6" },
 };
 
 // 행사별 막대 색. eventId 기준으로 고정돼 달을 넘겨도 같은 행사는 같은 색을 유지한다.
@@ -45,7 +45,7 @@ const styles = `
   .es-wrap {
     width: min(1400px, calc(100% - 40px));
     margin: 0 auto; padding: 28px 0 72px;
-    font-family: var(--font-sans);
+    font-family: "Noto Sans KR", -apple-system, sans-serif;
   }
   .es-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 
@@ -56,48 +56,48 @@ const styles = `
     padding: 18px 22px; border-bottom: 1px solid #f0f1f4;
   }
   .es-cal-nav-group { display: flex; align-items: center; gap: 4px; }
-  .es-cal-title { font-size: 20px; font-weight: 600; color: #1F1B16; min-width: 132px; text-align: center; }
+  .es-cal-title { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.4px; min-width: 132px; text-align: center; }
   .es-icon-btn {
-    width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E4DDD0; background: #fff; color: #7B7266;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; color: #6b7280;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
-  .es-icon-btn:hover { background: #F7F4EE; color: #1F1B16; }
+  .es-icon-btn:hover { background: #f9fafb; color: #111827; }
   .es-today-btn {
-    height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #E4DDD0; background: #fff;
-    color: #4A4239; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; margin-left: 6px;
+    height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff;
+    color: #374151; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; margin-left: 6px;
   }
-  .es-today-btn:hover { background: #F7F4EE; }
-  .es-cal-summary { font-size: 13px; color: #A39A8E; font-weight: 600; }
-  .es-cal-summary b { color: #1F1B16; font-weight: 600; }
+  .es-today-btn:hover { background: #f9fafb; }
+  .es-cal-summary { font-size: 13px; color: #9ca3af; font-weight: 600; }
+  .es-cal-summary b { color: #111827; font-weight: 800; }
 
   .es-cal-grid-wrap { overflow-x: auto; }
   .es-cal-grid { min-width: 680px; }
   .es-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fafbfc; border-bottom: 1px solid #f0f1f4; }
-  .es-cal-weekday { padding: 10px 0; font-size: 12px; color: #A39A8E; font-weight: 600; text-align: center; }
+  .es-cal-weekday { padding: 10px 0; font-size: 12px; color: #9ca3af; font-weight: 700; text-align: center; }
   .es-cal-weekday:nth-child(6) { color: #3DBFA0; }
   .es-cal-weekday:nth-child(7) { color: #f87171; }
 
   .es-week {
     --bar-top: 36px; --bar-step: 26px;
     position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-    border-bottom: 1px solid #EFE9DF;
+    border-bottom: 1px solid #f3f4f6;
   }
   .es-week:last-child { border-bottom: none; }
   .es-day {
     min-height: calc(var(--bar-top) + var(--lanes, 0) * var(--bar-step) + var(--more, 0px) + 10px);
     min-height: max(92px, calc(var(--bar-top) + var(--lanes, 0) * var(--bar-step) + var(--more, 0px) + 10px));
-    padding: 6px 8px; border-right: 1px solid #EFE9DF; background: #fff;
+    padding: 6px 8px; border-right: 1px solid #f3f4f6; background: #fff;
   }
   .es-day:nth-child(7) { border-right: none; }
   .es-day.outside { background: #fafbfc; }
   .es-day-num {
     width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 600; color: #5E554A;
+    font-size: 12.5px; font-weight: 600; color: #4b5563;
   }
   .es-day:nth-child(6) .es-day-num { color: #3DBFA0; }
   .es-day:nth-child(7) .es-day-num { color: #f87171; }
-  .es-day.outside .es-day-num { color: #D3CABB !important; }
-  .es-day.today .es-day-num { background: #1F1B16; color: #fff !important; font-weight: 600; }
+  .es-day.outside .es-day-num { color: #d1d5db !important; }
+  .es-day.today .es-day-num { background: #111827; color: #fff !important; font-weight: 800; }
 
   .es-bars { position: absolute; inset: 0; pointer-events: none; }
   .es-bar {
@@ -107,35 +107,35 @@ const styles = `
     cursor: pointer; font-family: inherit; text-align: left; overflow: hidden;
     transition: opacity 0.18s, box-shadow 0.18s, filter 0.18s;
   }
-  .es-bar:hover, .es-bar.focus { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .es-bar:hover, .es-bar.focus { box-shadow: 0 3px 10px rgba(15,23,42,0.12); }
   .es-bar.cont-left { border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
   .es-bar.cont-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .es-bar.ended { filter: grayscale(0.6); opacity: 0.6; }
   .es-bar.dim { opacity: 0.18; }
-  .es-bar-name { font-size: 12px; font-weight: 600; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .es-bar-name { font-size: 12.5px; font-weight: 700; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .es-bar-range { font-size: 11px; font-weight: 600; color: inherit; opacity: 0.6; white-space: nowrap; flex-shrink: 0; }
 
   /* 넘치는 행사는 날짜마다가 아니라 주마다 한 번만 */
   .es-week-more {
     position: absolute; right: 8px; bottom: 6px; z-index: 2;
-    height: 22px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4DDD0; background: #fff;
-    color: #7B7266; font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer;
+    height: 22px; padding: 0 10px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff;
+    color: #6b7280; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
-  .es-week-more:hover { background: #EFE9DF; color: #1F1B16; }
-  .es-week-more.active { background: #1F1B16; border-color: #1F1B16; color: #fff; }
+  .es-week-more:hover { background: #f3f4f6; color: #111827; }
+  .es-week-more.active { background: #111827; border-color: #111827; color: #fff; }
 
   .es-pop {
     position: absolute; right: 8px; z-index: 20; width: 300px;
-    background: #fff; border: 1px solid #E4DDD0; border-radius: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06); padding: 14px;
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(15,23,42,0.16); padding: 14px;
     animation: es-pop-in 0.14s ease-out;
   }
   @keyframes es-pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .es-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .es-pop-title { font-size: 14px; font-weight: 600; color: #1F1B16; }
-  .es-pop-title span { margin-left: 6px; font-size: 12px; font-weight: 600; color: #A39A8E; }
-  .es-pop-close { width: 26px; height: 26px; border-radius: 8px; border: none; background: transparent; color: #A39A8E; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .es-pop-close:hover { background: #EFE9DF; color: #4A4239; }
+  .es-pop-title { font-size: 14px; font-weight: 800; color: #111827; }
+  .es-pop-title span { margin-left: 6px; font-size: 12px; font-weight: 600; color: #9ca3af; }
+  .es-pop-close { width: 26px; height: 26px; border-radius: 8px; border: none; background: transparent; color: #9ca3af; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .es-pop-close:hover { background: #f3f4f6; color: #374151; }
   .es-pop-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
 
   /* ── Sidebar ── */
@@ -145,18 +145,18 @@ const styles = `
     background: #fff; border: 1px solid #e8eaee; border-radius: 14px; transition: box-shadow 0.2s, border-color 0.2s;
   }
   .es-search:focus-within { border-color: #3DBFA0; box-shadow: 0 0 0 3px rgba(61,191,160,0.15); }
-  .es-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 15px; color: #1F1B16; font-family: inherit; }
+  .es-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 15px; color: #111827; font-family: inherit; }
   .es-search input::placeholder { color: #b0b5bd; }
-  .es-search-clear { width: 20px; height: 20px; border-radius: 50%; border: none; background: #D3CABB; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .es-search-clear { width: 20px; height: 20px; border-radius: 50%; border: none; background: #d1d5db; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
   .es-list-card { background: #fff; border: 1px solid #e8eaee; border-radius: 18px; overflow: hidden; }
   .es-list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 18px 12px; }
-  .es-list-title { font-size: 16px; font-weight: 600; color: #1F1B16; }
-  .es-list-count { font-size: 13px; font-weight: 600; color: #A39A8E; }
-  .es-list-hint { padding: 0 18px 10px; font-size: 12px; color: #A39A8E; }
+  .es-list-title { font-size: 16px; font-weight: 800; color: #111827; }
+  .es-list-count { font-size: 13px; font-weight: 700; color: #9ca3af; }
+  .es-list-hint { padding: 0 18px 10px; font-size: 12px; color: #9ca3af; }
   .es-list { display: flex; flex-direction: column; max-height: calc(100vh - 290px); overflow-y: auto; padding: 0 8px 8px; }
   .es-list::-webkit-scrollbar { width: 4px; }
-  .es-list::-webkit-scrollbar-thumb { background: #E4DDD0; border-radius: 2px; }
+  .es-list::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 2px; }
   .es-item {
     display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border-radius: 12px;
     border: none; background: transparent; cursor: pointer; font-family: inherit; text-align: left; transition: background 0.15s;
@@ -164,18 +164,18 @@ const styles = `
   .es-item:hover, .es-item.focus { background: #f6f7f9; }
   .es-item-thumb {
     position: relative; width: 48px; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; flex-shrink: 0;
-    background: #f1f3f5; display: flex; align-items: center; justify-content: center; color: #D3CABB;
+    background: #f1f3f5; display: flex; align-items: center; justify-content: center; color: #cbd5e1;
   }
   .es-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .es-item-thumb.ended img { filter: grayscale(0.85); }
   .es-item-thumb i { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
   .es-item-body { flex: 1; min-width: 0; }
   .es-item-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-  .es-item-name { font-size: 14px; font-weight: 600; color: #1F1B16; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .es-chip { flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
-  .es-item-meta { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #7B7266; }
+  .es-item-name { font-size: 14.5px; font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .es-chip { flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .es-item-meta { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: #6b7280; }
   .es-item-meta span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .es-list-empty { padding: 28px 0; text-align: center; font-size: 14px; color: #A39A8E; }
+  .es-list-empty { padding: 28px 0; text-align: center; font-size: 14px; color: #9ca3af; }
 
   /* ── Responsive ── */
   @media (max-width: 1100px) {
@@ -389,7 +389,7 @@ export default function EventSchedule() {
         title="행사 일정 안내"
         subtitle="월별 행사 일정을 한눈에 확인하세요."
         icon={<CalendarDays size={42} color="#90C450" strokeWidth={1.6} />}
-        titleStyle={{ fontSize: 46, lineHeight: "66px" }}
+        titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }}
         subtitleStyle={{ fontSize: 20 }}
         categories={EVENT_CATEGORIES}
       />
@@ -503,7 +503,7 @@ export default function EventSchedule() {
           {/* ── 검색 + 이달의 행사 ── */}
           <aside className="es-side">
             <label className="es-search">
-              <Search size={16} color="#A39A8E" />
+              <Search size={16} color="#9ca3af" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="행사명, 장소 검색" />
               {query && <button type="button" className="es-search-clear" onClick={() => setQuery("")} aria-label="검색어 지우기"><X size={11} /></button>}
             </label>

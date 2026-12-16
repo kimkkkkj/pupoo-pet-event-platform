@@ -27,7 +27,7 @@ function ErrorBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#B91C1C",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -44,13 +44,13 @@ function InProgressBox() {
     <div
       style={{
         marginBottom: 18,
-        background: "#EEF4E3",
-        border: "1px solid #DDEBC8",
+        background: "#E6F7F2",
+        border: "1px solid #CCF0E4",
         borderRadius: 10,
         padding: "12px 14px",
         fontSize: 13,
         color: "#1E40AF",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -76,7 +76,7 @@ function SuccessBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#166534",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -277,11 +277,11 @@ export default function CommunityBoardWritePage({
               height: 44,
               padding: "0 18px",
               borderRadius: 10,
-              border: "1px solid #D3CABB",
+              border: "1px solid #cbd5e1",
               background: "#fff",
               fontSize: 14,
-              fontWeight: 600,
-              color: "#5E554A",
+              fontWeight: 700,
+              color: "#475569",
               cursor: "pointer",
               width: isMobile ? "100%" : "auto",
             }}
@@ -299,8 +299,8 @@ export default function CommunityBoardWritePage({
               border: "none",
               background: "#7ab33e",
               fontSize: 14,
-              fontWeight: 600,
-              color: "#1F1B16",
+              fontWeight: 800,
+              color: "#fff",
               cursor: isFormLocked || loading ? "not-allowed" : "pointer",
               opacity: isFormLocked || loading ? 0.6 : 1,
               width: isMobile ? "100%" : "auto",
@@ -319,7 +319,7 @@ export default function CommunityBoardWritePage({
         <ModerationNoticeBox moderation={moderation} />
 
         {loading ? (
-          <div style={{ fontSize: 14, color: "#7B7266" }}>게시판 정보를 확인하는 중입니다.</div>
+          <div style={{ fontSize: 14, color: "#64748b" }}>게시판 정보를 확인하는 중입니다.</div>
         ) : (
           <div
             style={{
@@ -331,7 +331,7 @@ export default function CommunityBoardWritePage({
             }}
           >
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>제목</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>제목</span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -341,17 +341,17 @@ export default function CommunityBoardWritePage({
                 style={{
                   height: 46,
                   borderRadius: 10,
-                  border: "1px solid #D3CABB",
+                  border: "1px solid #cbd5e1",
                   padding: isMobile ? "0 12px" : "0 14px",
                   fontSize: 14,
-                  color: "#1F1B16",
-                  background: isFormLocked ? "#EFE9DF" : "#fff",
+                  color: "#0f172a",
+                  background: isFormLocked ? "#f1f5f9" : "#fff",
                 }}
               />
             </label>
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>내용</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>내용</span>
               <CommunityContentTextarea
                 value={content}
                 onChange={setContent}
@@ -364,10 +364,10 @@ export default function CommunityBoardWritePage({
               style={{
                 display: "block",
                 cursor: isFormLocked ? "not-allowed" : "pointer",
-                border: "1px solid #E4DDD0",
+                border: "1px solid #e2e8f0",
                 borderRadius: 14,
                 padding: isMobile ? "16px" : isTablet ? "18px" : "18px 20px",
-                background: isFormLocked ? "#EFE9DF" : "#F7F4EE",
+                background: isFormLocked ? "#f1f5f9" : "#f8fafc",
               }}
             >
               <input
@@ -376,11 +376,11 @@ export default function CommunityBoardWritePage({
                 onChange={(event) => setFile(event.target.files?.[0] ?? null)}
                 style={{ position: "absolute", width: 0, height: 0, opacity: 0, overflow: "hidden" }}
               />
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 15, fontWeight: 600, color: "#1F1B16" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 15, fontWeight: 800, color: "#0f172a" }}>
                 <Paperclip size={16} />
                 첨부파일
               </div>
-              <div style={{ fontSize: 13, color: "#A39A8E" }}>
+              <div style={{ fontSize: 13, color: "#94a3b8" }}>
                 {file ? `선택한 파일: ${file.name}` : "클릭하여 파일을 선택하세요. (선택 사항)"}
               </div>
             </label>

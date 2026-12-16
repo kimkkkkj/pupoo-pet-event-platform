@@ -11,7 +11,7 @@ const styles = {
     width: "min(1400px, calc(100% - 40px))",
     margin: "0 auto",
     padding: "48px 0 80px",
-    fontFamily: "var(--font-sans)",
+    fontFamily: "'Noto Sans KR', sans-serif",
   },
   bottomButtons: {
     display: "flex",
@@ -19,23 +19,23 @@ const styles = {
     gap: 10,
     marginTop: 40,
     paddingTop: 32,
-    borderTop: "1px solid #E4DDD0",
+    borderTop: "1px solid #e5e7eb",
   },
   listButton: {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    border: "1px solid #D3CABB",
+    border: "1px solid #d1d5db",
     background: "#fff",
     padding: "12px 28px",
     borderRadius: 8,
     fontSize: 15,
-    fontWeight: 600,
-    color: "#4A4239",
+    fontWeight: 700,
+    color: "#374151",
     cursor: "pointer",
-    transition: "color .15s, background-color .15s, border-color .15s, opacity .15s, transform .15s",
-    fontFamily: "var(--font-sans)",
+    transition: "all .15s",
+    fontFamily: "'Noto Sans KR', sans-serif",
   },
   card: {
     background: "#fff",
@@ -44,7 +44,7 @@ const styles = {
   },
   head: {
     paddingBottom: 28,
-    borderBottom: "2px solid #1F1B16",
+    borderBottom: "2px solid #111827",
   },
   badgeRow: {
     display: "flex",
@@ -55,37 +55,38 @@ const styles = {
   title: {
     fontSize: 26,
     lineHeight: 1.4,
-    fontWeight: 600,
-    color: "#1F1B16",
+    fontWeight: 700,
+    color: "#111827",
     margin: 0,
-    },
+    letterSpacing: -0.3,
+  },
   metaRow: {
     display: "flex",
     flexWrap: "wrap",
     gap: 20,
     marginTop: 16,
     fontSize: 13,
-    color: "#A39A8E",
+    color: "#9ca3af",
   },
   metaLabel: {
-    color: "#A39A8E",
+    color: "#9ca3af",
     fontWeight: 400,
   },
   metaValue: {
-    color: "#7B7266",
+    color: "#6b7280",
     fontWeight: 500,
   },
   metaDivider: {
     width: 1,
     height: 12,
-    background: "#E4DDD0",
+    background: "#e5e7eb",
   },
   body: {
     padding: "36px 0",
   },
   content: {
-    color: "#4A4239",
-    fontSize: 17,
+    color: "#374151",
+    fontSize: 17.5,
     lineHeight: 2,
     wordBreak: "keep-all",
   },
@@ -234,12 +235,12 @@ export default function CommunityDetailLayout({
             style={listButtonStyle}
             onClick={() => navigate(currentPath)}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "#EFE9DF";
-              e.currentTarget.style.borderColor = "#A39A8E";
+              e.currentTarget.style.background = "#f3f4f6";
+              e.currentTarget.style.borderColor = "#9ca3af";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "#fff";
-              e.currentTarget.style.borderColor = "#D3CABB";
+              e.currentTarget.style.borderColor = "#d1d5db";
             }}
           >
             <List size={18} />
@@ -249,9 +250,9 @@ export default function CommunityDetailLayout({
             type="button"
             style={{
               ...listButtonStyle,
-              background: "#1F1B16",
+              background: "#111827",
               color: "#fff",
-              borderColor: "#1F1B16",
+              borderColor: "#111827",
             }}
             onClick={() => navigate(-1)}
             onMouseEnter={(e) => {

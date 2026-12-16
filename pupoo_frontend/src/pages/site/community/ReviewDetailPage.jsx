@@ -40,7 +40,7 @@ function Stars({ value }) {
           key={index}
           size={14}
           fill={index < value ? "#f59e0b" : "none"}
-          color={index < value ? "#f59e0b" : "#D3CABB"}
+          color={index < value ? "#f59e0b" : "#cbd5e1"}
         />
       ))}
     </div>
@@ -298,7 +298,7 @@ export default function ReviewDetailPage() {
                     border: "1px solid #bbf7d0",
                     color: "#166534",
                     fontSize: 12,
-                    fontWeight: 600,
+                    fontWeight: 800,
                   }}
                 >
                   {reportNotice}
@@ -314,14 +314,14 @@ export default function ReviewDetailPage() {
                     height: 38,
                     padding: "0 14px",
                     borderRadius: 999,
-                    border: "1px solid #D3CABB",
+                    border: "1px solid #cbd5e1",
                     background: "#fff",
-                    color: "#4A4239",
+                    color: "#374151",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 8,
                     fontSize: 12,
-                    fontWeight: 600,
+                    fontWeight: 800,
                     cursor: "pointer",
                   }}
                 >
@@ -343,7 +343,7 @@ export default function ReviewDetailPage() {
                   alignItems: "center",
                   gap: 8,
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 800,
                   cursor: "pointer",
                 }}
               >
@@ -356,8 +356,8 @@ export default function ReviewDetailPage() {
       }
     >
       <section style={{ padding: 0, paddingBottom: 32 }}>
-        <div style={{ borderTop: "1px solid #E4DDD0", padding: "28px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, fontSize: 15, fontWeight: 600, color: "#1F1B16" }}>
+        <div style={{ borderTop: "1px solid #e5e7eb", padding: "28px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, fontSize: 15, fontWeight: 700, color: "#111827" }}>
             <MessageCircle size={16} />
             댓글 {replies.length}
           </div>
@@ -370,12 +370,12 @@ export default function ReviewDetailPage() {
               style={{
                 width: "100%",
                 borderRadius: 8,
-                border: "1px solid #D3CABB",
+                border: "1px solid #d1d5db",
                 padding: "12px 14px",
                 resize: "vertical",
                 fontSize: 14,
                 lineHeight: 1.6,
-                fontFamily: "var(--font-sans)",
+                fontFamily: "'Noto Sans KR', sans-serif",
                 outline: "none",
                 transition: "border-color .15s",
               }}
@@ -386,9 +386,9 @@ export default function ReviewDetailPage() {
                 onClick={submitReply}
                 disabled={replySubmitting}
                 style={{
-                  border: "1px solid #1F1B16",
+                  border: "1px solid #111827",
                   borderRadius: 6,
-                  background: "#1F1B16",
+                  background: "#111827",
                   color: "#fff",
                   padding: "10px 20px",
                   fontSize: 13,
@@ -413,9 +413,9 @@ export default function ReviewDetailPage() {
                 const isReplyOwner = meUserId != null && reply.userId === meUserId;
                 const isEditing = editingReplyId === reply.replyId;
                 return (
-                  <div id={`reply-${reply.replyId}`} key={reply.replyId} style={{ borderBottom: "1px solid #EFE9DF", padding: "16px 0", scrollMarginTop: 120 }}>
+                  <div id={`reply-${reply.replyId}`} key={reply.replyId} style={{ borderBottom: "1px solid #f3f4f6", padding: "16px 0", scrollMarginTop: 120 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
-                      <div style={{ fontSize: 12, color: "#7B7266" }}>
+                      <div style={{ fontSize: 12, color: "#64748b" }}>
                         {reply.writerEmail || `user#${reply.userId || "-"}`} · {fmtDate(reply.createdAt)}
                       </div>
                       <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
@@ -423,9 +423,9 @@ export default function ReviewDetailPage() {
                           <button
                             type="button"
                             onClick={() => startEditReply(reply)}
-                            style={{ border: "none", background: "none", color: "#D3CABB", cursor: "pointer", padding: 4, borderRadius: 4, display: "flex", alignItems: "center", transition: "color .15s" }}
+                            style={{ border: "none", background: "none", color: "#d1d5db", cursor: "pointer", padding: 4, borderRadius: 4, display: "flex", alignItems: "center", transition: "color .15s" }}
                             onMouseEnter={(e) => { e.currentTarget.style.color = "#1d4ed8"; }}
-                            onMouseLeave={(e) => { e.currentTarget.style.color = "#D3CABB"; }}
+                            onMouseLeave={(e) => { e.currentTarget.style.color = "#d1d5db"; }}
                             title="수정하기"
                           >
                             <Edit3 size={14} />
@@ -434,9 +434,9 @@ export default function ReviewDetailPage() {
                         <button
                           type="button"
                           onClick={() => openReplyReport(reply)}
-                          style={{ border: "none", background: "none", color: "#D3CABB", cursor: "pointer", padding: 4, borderRadius: 4, display: "flex", alignItems: "center", transition: "color .15s" }}
+                          style={{ border: "none", background: "none", color: "#d1d5db", cursor: "pointer", padding: 4, borderRadius: 4, display: "flex", alignItems: "center", transition: "color .15s" }}
                           onMouseEnter={(e) => { e.currentTarget.style.color = "#dc2626"; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.color = "#D3CABB"; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.color = "#d1d5db"; }}
                           title="신고하기"
                         >
                           <Flag size={14} />
@@ -449,16 +449,16 @@ export default function ReviewDetailPage() {
                           value={editReplyText}
                           onChange={(e) => setEditReplyText(e.target.value)}
                           rows={3}
-                          style={{ width: "100%", borderRadius: 8, border: "1px solid #D3CABB", padding: "10px 12px", resize: "vertical", fontSize: 14, lineHeight: 1.6, fontFamily: "var(--font-sans)", outline: "none" }}
+                          style={{ width: "100%", borderRadius: 8, border: "1px solid #d1d5db", padding: "10px 12px", resize: "vertical", fontSize: 14, lineHeight: 1.6, fontFamily: "'Noto Sans KR', sans-serif", outline: "none" }}
                         />
                         {editReplyError && <div style={{ marginTop: 6, fontSize: 12, color: "#dc2626" }}>{editReplyError}</div>}
                         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 8 }}>
-                          <button type="button" onClick={cancelEditReply} disabled={editReplySubmitting} style={{ border: "1px solid #D3CABB", borderRadius: 6, background: "#fff", color: "#5E554A", padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>취소</button>
-                          <button type="button" onClick={submitEditReply} disabled={editReplySubmitting} style={{ border: "1px solid #1F1B16", borderRadius: 6, background: "#1F1B16", color: "#fff", padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: editReplySubmitting ? "not-allowed" : "pointer", opacity: editReplySubmitting ? 0.6 : 1 }}>{editReplySubmitting ? "수정 중..." : "수정"}</button>
+                          <button type="button" onClick={cancelEditReply} disabled={editReplySubmitting} style={{ border: "1px solid #cbd5e1", borderRadius: 6, background: "#fff", color: "#475569", padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>취소</button>
+                          <button type="button" onClick={submitEditReply} disabled={editReplySubmitting} style={{ border: "1px solid #111827", borderRadius: 6, background: "#111827", color: "#fff", padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: editReplySubmitting ? "not-allowed" : "pointer", opacity: editReplySubmitting ? 0.6 : 1 }}>{editReplySubmitting ? "수정 중..." : "수정"}</button>
                         </div>
                       </div>
                     ) : (
-                      <div style={{ fontSize: 14, color: "#4A4239", whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
+                      <div style={{ fontSize: 14, color: "#334155", whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
                         {reply.content}
                       </div>
                     )}

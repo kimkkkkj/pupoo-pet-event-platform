@@ -97,7 +97,7 @@ function modalShellStyle(width) {
     background: "#fff",
     borderRadius: 22,
     border: "1px solid #dbe2ea",
-    boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+    boxShadow: "0 28px 70px rgba(15,23,42,0.18)",
   };
 }
 
@@ -110,8 +110,8 @@ function buttonStyle(kind = "neutral") {
       border: "none",
       background: "#7ab33e",
       fontSize: 14,
-      fontWeight: 600,
-      color: "#1F1B16",
+      fontWeight: 800,
+      color: "#fff",
       cursor: "pointer",
     };
   }
@@ -119,11 +119,11 @@ function buttonStyle(kind = "neutral") {
     height: 44,
     padding: "0 18px",
     borderRadius: 10,
-    border: "1px solid #D3CABB",
+    border: "1px solid #cbd5e1",
     background: "#fff",
     fontSize: 14,
-    fontWeight: 600,
-    color: "#5E554A",
+    fontWeight: 700,
+    color: "#475569",
     cursor: "pointer",
   };
 }
@@ -218,39 +218,39 @@ function GalleryWriteModal({
       <div style={backdropStyle()} onClick={onClose} />
       <div style={overlayStyle()}>
         <div onClick={(event) => event.stopPropagation()} style={modalShellStyle("min(760px, 100%)")}>
-          <div style={{ padding: "24px 28px 18px", borderBottom: "1px solid #E4DDD0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ padding: "24px 28px 18px", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <div style={{ fontSize: 22, fontWeight: 600, color: "#1F1B16" }}>갤러리 글쓰기</div>
-              <div style={{ marginTop: 6, fontSize: 13, color: "#7B7266" }}>행사 현장 사진과 설명을 함께 등록할 수 있습니다.</div>
+              <div style={{ fontSize: 22, fontWeight: 900, color: "#0f172a" }}>갤러리 글쓰기</div>
+              <div style={{ marginTop: 6, fontSize: 13, color: "#64748b" }}>행사 현장 사진과 설명을 함께 등록할 수 있습니다.</div>
             </div>
             <button type="button" onClick={onClose} style={{ width: 38, height: 38, borderRadius: 10, border: "1px solid #dbe2ea", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-              <X size={16} color="#7B7266" />
+              <X size={16} color="#64748b" />
             </button>
           </div>
 
           <div style={{ padding: 28, display: "grid", gap: 18 }}>
-            {error ? <div style={{ padding: "12px 14px", borderRadius: 10, background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: 13, fontWeight: 600 }}>{error}</div> : null}
+            {error ? <div style={{ padding: "12px 14px", borderRadius: 10, background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: 13, fontWeight: 700 }}>{error}</div> : null}
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>행사 선택</span>
-              <select value={form.eventId} onChange={(event) => onChange("eventId", event.target.value)} style={{ height: 46, borderRadius: 10, border: "1px solid #D3CABB", padding: "0 14px", fontSize: 14 }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>행사 선택</span>
+              <select value={form.eventId} onChange={(event) => onChange("eventId", event.target.value)} style={{ height: 46, borderRadius: 10, border: "1px solid #cbd5e1", padding: "0 14px", fontSize: 14 }}>
                 <option value="">행사를 선택해 주세요</option>
                 {events.map((item) => <option key={item.eventId} value={item.eventId}>{item.eventName}</option>)}
               </select>
             </label>
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>제목</span>
-              <input value={form.title} onChange={(event) => onChange("title", event.target.value)} placeholder="사진 제목을 입력해 주세요" style={{ height: 46, borderRadius: 10, border: "1px solid #D3CABB", padding: "0 14px", fontSize: 14 }} />
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>제목</span>
+              <input value={form.title} onChange={(event) => onChange("title", event.target.value)} placeholder="사진 제목을 입력해 주세요" style={{ height: 46, borderRadius: 10, border: "1px solid #cbd5e1", padding: "0 14px", fontSize: 14 }} />
             </label>
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>설명</span>
-              <textarea value={form.description} onChange={(event) => onChange("description", event.target.value)} rows={5} placeholder="현장 분위기와 설명을 입력해 주세요" style={{ borderRadius: 12, border: "1px solid #D3CABB", padding: 14, fontSize: 14, lineHeight: 1.7, resize: "vertical" }} />
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>설명</span>
+              <textarea value={form.description} onChange={(event) => onChange("description", event.target.value)} rows={5} placeholder="현장 분위기와 설명을 입력해 주세요" style={{ borderRadius: 12, border: "1px solid #cbd5e1", padding: 14, fontSize: 14, lineHeight: 1.7, resize: "vertical" }} />
             </label>
 
             <div style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>이미지 업로드</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>이미지 업로드</span>
               <div
                 role="button"
                 tabIndex={0}
@@ -261,8 +261,8 @@ function GalleryWriteModal({
                 style={{
                   minHeight: 100,
                   borderRadius: 14,
-                  border: `2px dashed ${dragOver ? "#7ab33e" : "#90C450"}`,
-                  background: dragOver ? "#EEF4E3" : "#F7F4EE",
+                  border: `2px dashed ${dragOver ? "#7ab33e" : "#5CCDB2"}`,
+                  background: dragOver ? "#E6F7F2" : "#f8fafc",
                   padding: 20,
                   cursor: "pointer",
                   display: "flex",
@@ -274,7 +274,7 @@ function GalleryWriteModal({
                 }}
               >
                 <Upload size={24} color="#7ab33e" />
-                <span style={{ fontSize: 14, fontWeight: 600, color: "#7ab33e" }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: "#7ab33e" }}>
                   {dragOver ? "여기에 놓으세요" : "클릭하여 파일 선택 또는 이미지를 여기에 드래그"}
                 </span>
                 <input
@@ -293,7 +293,7 @@ function GalleryWriteModal({
 
             {files.length > 0 ? (
               <div style={{ display: "grid", gap: 12 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>미리보기 (첫 번째 사진이 대표 이미지)</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>미리보기 (첫 번째 사진이 대표 이미지)</span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
                   {files.map((file, index) => (
                     <div
@@ -319,18 +319,18 @@ function GalleryWriteModal({
                         flexShrink: 0,
                         borderRadius: 12,
                         overflow: "hidden",
-                        border: dragIndex === index ? "2px solid #7ab33e" : dropIndex === index ? "2px solid #90C450" : "1px solid #E4DDD0",
+                        border: dragIndex === index ? "2px solid #7ab33e" : dropIndex === index ? "2px solid #5CCDB2" : "1px solid #e2e8f0",
                         background: "#fff",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+                        boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
                         position: "relative",
                         cursor: "grab",
                         opacity: dragIndex === index ? 0.85 : 1,
                       }}
                     >
-                      <div style={{ aspectRatio: "1", position: "relative", background: "#EFE9DF" }}>
+                      <div style={{ aspectRatio: "1", position: "relative", background: "#f1f5f9" }}>
                         <img src={previewUrls[index]} alt={file.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                         {index === 0 ? (
-                          <span style={{ position: "absolute", top: 6, left: 6, padding: "4px 8px", borderRadius: 6, background: "#7ab33e", color: "#1F1B16", fontSize: 11, fontWeight: 600 }}>
+                          <span style={{ position: "absolute", top: 6, left: 6, padding: "4px 8px", borderRadius: 6, background: "#7ab33e", color: "#fff", fontSize: 11, fontWeight: 800 }}>
                             대표
                           </span>
                         ) : null}
@@ -383,26 +383,26 @@ function GalleryEditModal({ open, item, onClose, onSubmit, loading, error }) {
         <div onClick={(e) => e.stopPropagation()} style={modalShellStyle("min(520px, 100%)")}>
           <div style={{ padding: "28px 28px 0" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-              <div style={{ fontSize: 20, fontWeight: 600, color: "#1F1B16" }}>갤러리 수정</div>
-              <button type="button" onClick={onClose} style={{ width: 34, height: 34, borderRadius: 999, border: "none", background: "#EFE9DF", color: "#7B7266", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+              <div style={{ fontSize: 20, fontWeight: 800, color: "#111827" }}>갤러리 수정</div>
+              <button type="button" onClick={onClose} style={{ width: 34, height: 34, borderRadius: 999, border: "none", background: "#f3f4f6", color: "#6b7280", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                 <X size={16} />
               </button>
             </div>
           </div>
           <div style={{ padding: "0 28px 28px", display: "grid", gap: 16 }}>
             {error && (
-              <div style={{ padding: "10px 14px", borderRadius: 10, background: "#FEF2F2", border: "1px solid #FECACA", fontSize: 13, color: "#B91C1C", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ padding: "10px 14px", borderRadius: 10, background: "#FEF2F2", border: "1px solid #FECACA", fontSize: 13, color: "#B91C1C", fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
                 <AlertTriangle size={14} />
                 {error}
               </div>
             )}
             <label style={{ display: "grid", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>제목</span>
-              <input value={title} onChange={(e) => setTitle(e.target.value)} disabled={loading} style={{ height: 44, borderRadius: 10, border: "1px solid #D3CABB", padding: "0 14px", fontSize: 14, color: "#1F1B16", background: loading ? "#EFE9DF" : "#fff" }} />
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>제목</span>
+              <input value={title} onChange={(e) => setTitle(e.target.value)} disabled={loading} style={{ height: 44, borderRadius: 10, border: "1px solid #cbd5e1", padding: "0 14px", fontSize: 14, color: "#0f172a", background: loading ? "#f1f5f9" : "#fff" }} />
             </label>
             <label style={{ display: "grid", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>설명</span>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} disabled={loading} rows={4} style={{ borderRadius: 10, border: "1px solid #D3CABB", padding: "12px 14px", fontSize: 14, color: "#1F1B16", resize: "vertical", fontFamily: "inherit", background: loading ? "#EFE9DF" : "#fff" }} />
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>설명</span>
+              <textarea value={description} onChange={(e) => setDescription(e.target.value)} disabled={loading} rows={4} style={{ borderRadius: 10, border: "1px solid #cbd5e1", padding: "12px 14px", fontSize: 14, color: "#0f172a", resize: "vertical", fontFamily: "inherit", background: loading ? "#f1f5f9" : "#fff" }} />
             </label>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button type="button" onClick={onClose} disabled={loading} style={buttonStyle()}>취소</button>
@@ -518,68 +518,68 @@ function GalleryViewer({ item, eventName, onClose, onToggleLike, onReport, onEdi
 
 const galleryStyles = `
   .eg-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
-  .eg-total { font-size: 18px; font-weight: 600; color: #1F1B16; }
-  .eg-total em { font-style: normal; margin-left: 6px; font-size: 15px; font-weight: 600; color: #A39A8E; }
+  .eg-total { font-size: 18px; font-weight: 900; color: #111827; }
+  .eg-total em { font-style: normal; margin-left: 6px; font-size: 15px; font-weight: 700; color: #9ca3af; }
   .eg-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .eg-bar { display: flex; align-items: center; height: 50px; background: #fff; border: 1.5px solid #E4DDD0; border-radius: 14px; }
+  .eg-bar { display: flex; align-items: center; height: 50px; background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; }
   .eg-bar:focus-within { border-color: #90C450; box-shadow: 0 0 0 4px rgba(144,196,80,.14); }
-  .eg-divider { width: 1px; height: 22px; background: #E4DDD0; flex-shrink: 0; }
-  .board-search-input::placeholder { color: #A39A8E; font-size: 14px; font-weight: 500; }
+  .eg-divider { width: 1px; height: 22px; background: #e5e7eb; flex-shrink: 0; }
+  .board-search-input::placeholder { color: #9ca3af; font-size: 14px; font-weight: 500; }
 
   .eg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
   .eg-card { background: #fff; border-radius: 20px; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px rgba(15,23,42,.06), 0 6px 18px rgba(15,23,42,.04); transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
-  .eg-card:hover { box-shadow: 0 0 0 1px rgba(15,23,42,.08), 0 16px 32px rgba(15,23,42,.1); }
+  .eg-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(15,23,42,.08), 0 16px 32px rgba(15,23,42,.1); }
   .eg-thumb { position: relative; aspect-ratio: 4 / 3; background: #eef1f4; overflow: hidden; }
   .eg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
   .eg-card:hover .eg-thumb img { transform: scale(1.05); }
-  .eg-thumb-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #D3CABB; }
-  .eg-multi { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 999px; background: rgba(17,24,39,.62); color: #fff; font-size: 12px; font-weight: 600; backdrop-filter: blur(4px); }
+  .eg-thumb-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #cbd5e1; }
+  .eg-multi { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 999px; background: rgba(17,24,39,.62); color: #fff; font-size: 12px; font-weight: 800; backdrop-filter: blur(4px); }
   .eg-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .eg-event { align-self: flex-start; max-width: 100%; height: 24px; padding: 0 10px; border-radius: 999px; background: #f4f8ee; color: #4d7a1f; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .eg-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: #1F1B16; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .eg-desc { margin: 0; font-size: 14px; line-height: 1.6; color: #7B7266; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eg-event { align-self: flex-start; max-width: 100%; height: 24px; padding: 0 10px; border-radius: 999px; background: #f4f8ee; color: #4d7a1f; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eg-title { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.4; color: #111827; letter-spacing: -0.2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eg-desc { margin: 0; font-size: 14px; line-height: 1.6; color: #6b7280; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .eg-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f3f5; }
-  .eg-foot-meta { display: flex; gap: 12px; font-size: 13px; color: #A39A8E; }
+  .eg-foot-meta { display: flex; gap: 12px; font-size: 13px; color: #9ca3af; }
   .eg-foot-meta span { display: inline-flex; align-items: center; gap: 4px; }
-  .eg-like { border: none; background: none; padding: 4px 6px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #7B7266; cursor: pointer; }
+  .eg-like { border: none; background: none; padding: 4px 6px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: #6b7280; cursor: pointer; }
   .eg-like:hover { background: #fff1f2; color: #e11d48; }
   .eg-like.on { color: #e11d48; }
 
   /* 후기 팝업 */
-  .gv { width: min(1080px, 100%); height: min(640px, 88vh); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-  .gv-media { position: relative; background: #1F1B16; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; }
+  .gv { width: min(1080px, 100%); height: min(640px, 88vh); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(15,23,42,.3); }
+  .gv-media { position: relative; background: #0f172a; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; }
   .gv-media-bg { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(26px) brightness(.5); z-index: -1; }
   .gv-media-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-  .gv-media-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #A39A8E; font-size: 14px; }
-  .gv-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,.88); color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .gv-media-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #94a3b8; font-size: 14px; }
+  .gv-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,.88); color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
   .gv-nav:hover { background: #fff; }
   .gv-nav.left { left: 16px; }
   .gv-nav.right { right: 16px; }
-  .gv-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 12px; font-weight: 600; }
+  .gv-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 12.5px; font-weight: 700; }
 
   .gv-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 22px 26px 22px; }
   .gv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .gv-event { height: 28px; padding: 0 12px; border-radius: 999px; background: #f4f8ee; color: #4d7a1f; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; max-width: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gv-close { width: 38px; height: 38px; border-radius: 50%; border: none; background: #EFE9DF; color: #5E554A; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-  .gv-close:hover { background: #E4DDD0; color: #1F1B16; }
-  .gv-title { margin: 16px 0 10px; font-size: 24px; font-weight: 600; line-height: 1.35; color: #1F1B16; word-break: keep-all; }
-  .gv-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 16px; border-bottom: 1px solid #f1f3f5; font-size: 13px; color: #A39A8E; }
+  .gv-event { height: 28px; padding: 0 12px; border-radius: 999px; background: #f4f8ee; color: #4d7a1f; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; max-width: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gv-close { width: 38px; height: 38px; border-radius: 50%; border: none; background: #f3f4f6; color: #4b5563; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .gv-close:hover { background: #e5e7eb; color: #111827; }
+  .gv-title { margin: 16px 0 10px; font-size: 24px; font-weight: 900; line-height: 1.35; letter-spacing: -0.4px; color: #0f172a; word-break: keep-all; }
+  .gv-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 16px; border-bottom: 1px solid #f1f3f5; font-size: 13.5px; color: #9ca3af; }
   .gv-meta span { display: inline-flex; align-items: center; gap: 5px; }
   .gv-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 0; }
-  .gv-desc { margin: 0; font-size: 15px; line-height: 1.85; color: #4A4239; white-space: pre-wrap; word-break: keep-all; }
-  .gv-desc.muted { color: #A39A8E; }
+  .gv-desc { margin: 0; font-size: 15.5px; line-height: 1.85; color: #374151; white-space: pre-wrap; word-break: keep-all; }
+  .gv-desc.muted { color: #9ca3af; }
   .gv-thumbs { display: flex; gap: 8px; margin-top: 18px; overflow-x: auto; }
   .gv-thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: .55; flex-shrink: 0; transition: opacity .15s; }
   .gv-thumb.active { border-color: #6FA436; opacity: 1; }
   .gv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gv-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid #f1f3f5; }
-  .gv-like { height: 48px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #fecdd3; background: #fff; color: #e11d48; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .gv-like b { font-weight: 600; }
+  .gv-like { height: 48px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #fecdd3; background: #fff; color: #e11d48; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .gv-like b { font-weight: 900; }
   .gv-like:hover { background: #fff1f2; }
   .gv-like.on { background: #e11d48; border-color: #e11d48; color: #fff; }
   .gv-sub-actions { display: flex; gap: 4px; }
-  .gv-text-btn { border: none; background: none; padding: 8px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #7B7266; cursor: pointer; }
-  .gv-text-btn:hover { background: #EFE9DF; color: #1F1B16; }
+  .gv-text-btn { border: none; background: none; padding: 8px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 700; color: #6b7280; cursor: pointer; }
+  .gv-text-btn:hover { background: #f3f4f6; color: #111827; }
 
   .gv.mobile { grid-template-columns: 1fr; grid-template-rows: 300px minmax(0, 1fr); height: calc(100vh - 48px); border-radius: 22px 22px 0 0; }
   .gv.mobile .gv-panel { padding: 18px 20px 20px; }
@@ -890,9 +890,9 @@ export default function EventGallery() {
   );
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8f9fc", fontFamily: "var(--font-sans)" }}>
+    <div style={{ minHeight: "100vh", background: "#f8f9fc", fontFamily: "'Noto Sans KR', sans-serif" }}>
       <style>{galleryStyles}</style>
-      <PageHeader title="행사 갤러리" subtitle={"행사에 다녀온 보호자들이 남긴 사진 후기를 모아봤어요"} icon={<Images size={42} color="#90C450" strokeWidth={1.6} />} titleStyle={{ fontSize: 46, lineHeight: "66px" }} subtitleStyle={{ fontSize: 20 }} categories={SERVICE_CATEGORIES} currentPath="/gallery/eventgallery" onNavigate={(path) => navigate(path)} />
+      <PageHeader title="행사 갤러리" subtitle={"행사에 다녀온 보호자들이 남긴 사진 후기를 모아봤어요"} icon={<Images size={42} color="#90C450" strokeWidth={1.6} />} titleStyle={{ fontSize: 46, lineHeight: "66px", letterSpacing: "-1px" }} subtitleStyle={{ fontSize: 20 }} categories={SERVICE_CATEGORIES} currentPath="/gallery/eventgallery" onNavigate={(path) => navigate(path)} />
       <main
         style={{
           width: isMobile ? "calc(100% - 20px)" : "min(1400px, calc(100% - 40px))",
@@ -910,22 +910,22 @@ export default function EventGallery() {
                 <button
                   type="button"
                   onClick={() => setEventDdOpen((v) => !v)}
-                  style={{ height: 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : 0, color: "#4A4239", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: isMobile ? 0 : 280, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}
+                  style={{ height: 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : 0, color: "#374151", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: isMobile ? 0 : 280, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}
                 >
-                  <ListFilter size={14} style={{ color: "#A39A8E" }} />
+                  <ListFilter size={14} style={{ color: "#9ca3af" }} />
                   {currentEventLabel}
                 </button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: eventDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: eventDdOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {eventDdOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     <button
                       type="button"
                       onClick={() => { setSearchParams({}); setEventDdOpen(false); }}
-                      style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: !selectedEventId ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: !selectedEventId ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                      style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: !selectedEventId ? "#111827" : "#6b7280", fontSize: 13, fontWeight: !selectedEventId ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                       onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                     >
-                      <Search size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                      <Search size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                       전체 행사
                     </button>
                     {events.map((event) => (
@@ -933,11 +933,11 @@ export default function EventGallery() {
                         key={event.eventId}
                         type="button"
                         onClick={() => { setSearchParams({ eventId: String(event.eventId) }); setEventDdOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: selectedEventId === String(event.eventId) ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: selectedEventId === String(event.eventId) ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: selectedEventId === String(event.eventId) ? "#111827" : "#6b7280", fontSize: 13, fontWeight: selectedEventId === String(event.eventId) ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <Search size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <Search size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {event.eventName}
                       </button>
                     ))}
@@ -949,16 +949,16 @@ export default function EventGallery() {
 
               {/* search input */}
               <div style={{ position: "relative", flex: isMobile ? "1 1 100%" : "1 1 auto", minWidth: isMobile ? 0 : 280, width: isMobile ? "100%" : "auto" }}>
-                <Search size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#A39A8E", pointerEvents: "none" }} />
-                <input className="board-search-input" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="갤러리 제목 또는 행사명으로 검색" style={{ width: "100%", height: 48, border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", padding: "0 14px 0 40px", borderRadius: isMobile ? 12 : 0, fontSize: 14, fontWeight: 500, color: "#1F1B16", outline: "none" }} />
+                <Search size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#9ca3af", pointerEvents: "none" }} />
+                <input className="board-search-input" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="갤러리 제목 또는 행사명으로 검색" style={{ width: "100%", height: 48, border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", padding: "0 14px 0 40px", borderRadius: isMobile ? 12 : 0, fontSize: 14, fontWeight: 500, color: "#111827", outline: "none" }} />
               </div>
 
               {!isMobile && <div className="eg-divider" />}
 
               {/* sort button */}
               <div style={{ position: "relative", flex: isMobile ? "1 1 100%" : "0 0 auto" }} ref={sortDdRef}>
-                <button type="button" onClick={() => setSortMenuOpen((prev) => !prev)} style={{ height: 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : "0 999px 999px 0", color: "#4A4239", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}><SlidersHorizontal size={14} style={{ color: "#A39A8E" }} />{currentSortLabel}</button>
-                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#A39A8E", pointerEvents: "none", transition: "transform .15s ease" }} />
+                <button type="button" onClick={() => setSortMenuOpen((prev) => !prev)} style={{ height: 48, padding: "0 36px 0 14px", border: isMobile ? "1px solid #e2e5ea" : "none", background: isMobile ? "#fff" : "transparent", borderRadius: isMobile ? 12 : "0 999px 999px 0", color: "#374151", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", outline: "none", fontFamily: "inherit", whiteSpace: "nowrap", minWidth: isMobile ? 0 : 110, width: isMobile ? "100%" : "auto", display: "inline-flex", alignItems: "center", gap: 7 }}><SlidersHorizontal size={14} style={{ color: "#9ca3af" }} />{currentSortLabel}</button>
+                <ChevronDown size={15} style={{ position: "absolute", right: 12, top: "50%", transform: sortMenuOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)", color: "#9ca3af", pointerEvents: "none", transition: "transform .15s ease" }} />
                 {sortMenuOpen && (
                   <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 200, background: "#fff", borderRadius: 16, padding: "8px 0", boxShadow: "0 4px 24px rgba(0,0,0,.10)", zIndex: 50, maxHeight: 280, overflowY: "auto" }}>
                     {SORT_OPTIONS.map((option) => (
@@ -966,11 +966,11 @@ export default function EventGallery() {
                         key={option.value}
                         type="button"
                         onClick={() => { setSortOption(option.value); setSortMenuOpen(false); }}
-                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortOption === option.value ? "#1F1B16" : "#7B7266", fontSize: 13, fontWeight: sortOption === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "#F7F4EE")}
+                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 16px", border: "none", background: "none", color: sortOption === option.value ? "#111827" : "#6b7280", fontSize: 13, fontWeight: sortOption === option.value ? 600 : 500, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f9fafb")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
                       >
-                        <SlidersHorizontal size={14} style={{ color: "#A39A8E", flexShrink: 0 }} />
+                        <SlidersHorizontal size={14} style={{ color: "#9ca3af", flexShrink: 0 }} />
                         {option.label}
                       </button>
                     ))}
@@ -979,12 +979,12 @@ export default function EventGallery() {
               </div>
             </div>
 
-            {isAuthed ? <button type="button" onClick={() => { setWriteError(""); setWriteForm({ eventId: selectedEventId || "", title: "", description: "", files: [] }); setWriteOpen(true); }} style={{ height: 50, padding: "0 20px", borderRadius: 14, border: "none", background: "#6FA436", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 600, cursor: "pointer", flexShrink: 0, width: isMobile ? "100%" : "auto", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}><Plus size={17} /> 사진 올리기</button> : null}
+            {isAuthed ? <button type="button" onClick={() => { setWriteError(""); setWriteForm({ eventId: selectedEventId || "", title: "", description: "", files: [] }); setWriteOpen(true); }} style={{ height: 50, padding: "0 20px", borderRadius: 14, border: "none", background: "#6FA436", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", flexShrink: 0, width: isMobile ? "100%" : "auto", boxShadow: "0 8px 18px rgba(111,164,54,.24)" }}><Plus size={17} /> 사진 올리기</button> : null}
             </div>
           </div>
           {reportNotice ? (
             <div style={{ padding: "16px 0 0" }}>
-              <div style={{ padding: "12px 14px", borderRadius: 12, background: "#ecfdf5", border: "1px solid #bbf7d0", color: "#166534", fontSize: 13, fontWeight: 600 }}>
+              <div style={{ padding: "12px 14px", borderRadius: 12, background: "#ecfdf5", border: "1px solid #bbf7d0", color: "#166534", fontSize: 13, fontWeight: 800 }}>
                 {reportNotice}
               </div>
             </div>

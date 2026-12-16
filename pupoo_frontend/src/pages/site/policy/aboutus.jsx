@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Ticket, BarChart3, ClipboardList, Smartphone, MessageCircle } from "lucide-react";
 import { withBase } from "../../../shared/config/basePath";
 
-const FONT = "var(--font-sans)";
+const FONT = "'JeonjuCraftGothic', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
 
 /* ── scroll reveal hook ── */
 function useReveal(threshold = 0.15) {
@@ -139,7 +138,7 @@ const css = `
 .au-hero-bg {
   position: absolute;
   inset: 0;
-  background: #14110D;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a1a3e 0%, #000 100%);
 }
 .au-hero-glow {
   position: absolute;
@@ -148,7 +147,7 @@ const css = `
   border-radius: 50%;
   filter: blur(120px);
   opacity: 0.3;
-  animation: none;
+  animation: au-glow-pulse 6s ease-in-out infinite alternate;
 }
 @keyframes au-glow-pulse {
   0% { transform: scale(1); opacity: 0.2; }
@@ -163,14 +162,17 @@ const css = `
   font-size: 15px;
   font-weight: 500;
   color: rgba(255,255,255,0.5);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   margin-bottom: 24px;
 }
 .au-hero-title {
   font-size: clamp(48px, 8vw, 96px);
-  font-weight: 600;
+  font-weight: 900;
+  letter-spacing: -0.04em;
   line-height: 1.05;
   margin: 0 0 28px;
-  background: #fff;
+  background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,0.6) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -195,6 +197,7 @@ const css = `
   gap: 8px;
   color: rgba(255,255,255,0.7);
   font-size: 11px;
+  letter-spacing: 0.1em;
 }
 .au-scroll-mouse {
   width: 22px;
@@ -213,7 +216,7 @@ const css = `
   height: 8px;
   border-radius: 2px;
   background: rgba(255,255,255,0.8);
-  animation: none;
+  animation: au-scroll-wheel 2s ease-in-out infinite;
 }
 @keyframes au-scroll-wheel {
   0% { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -222,8 +225,8 @@ const css = `
 .au-scroll-line {
   width: 1px;
   height: 40px;
-  background: rgba(255,255,255,0.7);
-  animation: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), transparent);
+  animation: au-scroll-anim 2s ease-in-out infinite;
 }
 @keyframes au-scroll-anim {
   0% { transform: scaleY(0); transform-origin: top; }
@@ -242,7 +245,8 @@ const css = `
 }
 .au-mission-text {
   font-size: clamp(28px, 4.5vw, 54px);
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.35;
   max-width: 900px;
   margin: 0 auto;
@@ -250,7 +254,7 @@ const css = `
 }
 .au-mission-text em {
   font-style: normal;
-  background: #90C450;
+  background: linear-gradient(90deg, #2F55FF, #00B894);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -283,8 +287,9 @@ const css = `
 }
 .au-stat-num {
   font-size: clamp(42px, 6vw, 72px);
-  font-weight: 600;
-  background: #90C450;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #2F55FF, #00B894);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -321,13 +326,16 @@ const css = `
 }
 .au-split-kicker {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: rgba(255,255,255,0.35);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   margin-bottom: 20px;
 }
 .au-split-title {
   font-size: clamp(32px, 3.5vw, 48px);
-  font-weight: 600;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   margin: 0 0 24px;
 }
@@ -343,7 +351,7 @@ const css = `
 .au-values {
   padding: 160px 40px;
   background: #fff;
-  color: #1F1B16;
+  color: #111;
 }
 .au-values-header {
   text-align: center;
@@ -351,13 +359,16 @@ const css = `
 }
 .au-values-kicker {
   font-size: 13px;
-  font-weight: 600;
-  color: #ADA498;
+  font-weight: 700;
+  color: #aaa;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   margin-bottom: 16px;
 }
 .au-values-title {
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 .au-values-grid {
@@ -372,10 +383,11 @@ const css = `
   border-radius: 24px;
   padding: 48px 36px;
   text-align: center;
-  transition: box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 .au-value-card:hover {
-  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
 }
 .au-value-emoji {
   font-size: 44px;
@@ -384,13 +396,14 @@ const css = `
 }
 .au-value-name {
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 800;
   margin-bottom: 12px;
+  letter-spacing: -0.02em;
 }
 .au-value-desc {
   font-size: 15px;
   font-weight: 400;
-  color: #8C8378;
+  color: #888;
   line-height: 1.75;
 }
 
@@ -405,12 +418,13 @@ const css = `
 .au-cta-bg {
   position: absolute;
   inset: 0;
-  background: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(47,85,255,0.15) 0%, transparent 70%);
 }
 .au-cta-title {
   position: relative;
   font-size: clamp(36px, 5vw, 64px);
-  font-weight: 600;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   margin: 0 0 28px;
 }
@@ -432,14 +446,14 @@ const css = `
   background: #fff;
   color: #000;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 800;
   font-family: ${FONT};
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .au-cta-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  box-shadow: 0 12px 40px rgba(255,255,255,0.15);
 }
 
 .au-mob-br { display: none; }
@@ -479,7 +493,7 @@ const css = `
 }
 @media (max-width: 480px) {
   .au-hero-content { padding: 24px 20px !important; }
-  .au-hero-title {!important; line-height: 1.2 !important; }
+  .au-hero-title { letter-spacing: -0.02em !important; line-height: 1.2 !important; }
   .au-mission { padding: 60px 20px; }
   .au-feature-grid { grid-template-columns: 1fr !important; }
   .au-stats { padding: 80px 20px; }
@@ -498,6 +512,8 @@ export default function AboutUs() {
       {/* ══════ HERO ══════ */}
       <section className="au-hero">
         <div className="au-hero-bg" />
+        <div className="au-hero-glow" style={{ top: "10%", left: "20%", background: "#2F55FF" }} />
+        <div className="au-hero-glow" style={{ bottom: "10%", right: "20%", background: "#00B894" }} />
         <div className="au-hero-content">
           <Reveal>
             <div className="au-hero-kicker">About Pupoo</div>
@@ -535,7 +551,7 @@ export default function AboutUs() {
         <Reveal>
           <div className="au-feature-grid" style={{
             maxWidth: 1400, margin: "0 auto", borderRadius: 32, overflow: "hidden",
-            background: "#1F1B16",
+            background: "linear-gradient(135deg, #0d1b3e 0%, #1a1a2e 40%, #0f3460 100%)",
             padding: "80px 60px", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20,
           }}>
             {[
@@ -551,19 +567,19 @@ export default function AboutUs() {
                 border: "1px solid rgba(255,255,255,0.08)", transition: "background 0.3s, transform 0.3s",
                 textAlign: "center",
               }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.transform = "none"; }}
+                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.transform = "translateY(0)"; }}
               >
                 <div style={{
                   width: 64, height: 64, borderRadius: 18, margin: "0 auto 24px",
-                  background: "rgba(144,196,80,0.14)", display: "flex", alignItems: "center", justifyContent: "center",
+                  background: "rgba(47,85,255,0.12)", display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#au-grad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <defs><linearGradient id="au-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#90C450" /><stop offset="100%" stopColor="#90C450" /></linearGradient></defs>
+                    <defs><linearGradient id="au-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#2F55FF" /><stop offset="100%" stopColor="#00B894" /></linearGradient></defs>
                     <path d={item.icon} />
                   </svg>
                 </div>
-                <div style={{ fontSize: 20, fontWeight: 600, color: "#fff", marginBottom: 10 }}>{item.label}</div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 10, letterSpacing: "-0.01em" }}>{item.label}</div>
                 <div style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", fontWeight: 400, lineHeight: 1.5 }}>{item.sub}</div>
               </div>
             ))}
@@ -590,7 +606,7 @@ export default function AboutUs() {
       </section>
 
       {/* ══════ SPLIT 1 — 통합 플랫폼 ══════ */}
-      <section className="au-split" style={{ background: "#1F1B16" }}>
+      <section className="au-split" style={{ background: "#111" }}>
         <div className="au-split-text">
           <Reveal>
             <div className="au-split-kicker">Integrated Platform</div>
@@ -608,13 +624,13 @@ export default function AboutUs() {
               {/* 대시보드 목업 */}
               <div className="au-mock-card" style={{ background: "rgba(255,255,255,0.06)", borderRadius: 20, padding: "28px 32px", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                  <div className="au-mock-title" style={{ fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.6)" }}>행사 현황</div>
+                  <div className="au-mock-title" style={{ fontSize: 20, fontWeight: 700, color: "rgba(255,255,255,0.6)" }}>행사 현황</div>
                   <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#3a4520", boxShadow: "0 0 12px #3a4520" }} />
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
                   {[{ n: "128", l: "신청" }, { n: "96", l: "승인" }, { n: "84", l: "체크인" }].map((d, i) => (
                     <div key={i} style={{ textAlign: "center" }}>
-                      <div className="au-mock-num" style={{ fontSize: 42, fontWeight: 600, background: "#90C450", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{d.n}</div>
+                      <div className="au-mock-num" style={{ fontSize: 42, fontWeight: 900, background: "linear-gradient(135deg, #2F55FF, #00B894)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{d.n}</div>
                       <div className="au-mock-label" style={{ fontSize: 16, color: "rgba(255,255,255,0.35)", marginTop: 6 }}>{d.l}</div>
                     </div>
                   ))}
@@ -625,10 +641,10 @@ export default function AboutUs() {
                 {["기획", "신청", "결제", "체크인", "후기"].map((step, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
                     <div className="au-mock-pill" style={{
-                      padding: "10px 20px", borderRadius: 999, fontSize: 16, fontWeight: 600,
-                      background: i === 0 ? "rgba(144,196,80,0.22)" : "rgba(255,255,255,0.06)",
+                      padding: "10px 20px", borderRadius: 999, fontSize: 16, fontWeight: 700,
+                      background: i === 0 ? "rgba(47,85,255,0.25)" : "rgba(255,255,255,0.06)",
                       color: i === 0 ? "#5b8aff" : "rgba(255,255,255,0.4)",
-                      border: `1px solid ${i === 0 ? "rgba(144,196,80,0.4)" : "rgba(255,255,255,0.08)"}`,
+                      border: `1px solid ${i === 0 ? "rgba(47,85,255,0.3)" : "rgba(255,255,255,0.08)"}`,
                     }}>{step}</div>
                     {i < 4 && <span style={{ color: "rgba(255,255,255,0.15)", fontSize: 14 }}>→</span>}
                   </div>
@@ -636,13 +652,13 @@ export default function AboutUs() {
               </div>
               {/* 바 차트 */}
               <div className="au-mock-card" style={{ background: "rgba(255,255,255,0.06)", borderRadius: 20, padding: "28px 32px", border: "1px solid rgba(255,255,255,0.08)" }}>
-                <div className="au-mock-title" style={{ fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.6)", marginBottom: 24 }}>주간 참가율</div>
+                <div className="au-mock-title" style={{ fontSize: 20, fontWeight: 700, color: "rgba(255,255,255,0.6)", marginBottom: 24 }}>주간 참가율</div>
                 <div className="au-mock-bar-wrap" style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 120 }}>
                   {[45, 62, 78, 55, 90, 72, 85].map((h, i) => (
                     <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
                       <div style={{
                         width: "100%", height: h * 1.2, borderRadius: 8,
-                        background: i === 4 ? "#90C450" : "rgba(255,255,255,0.08)",
+                        background: i === 4 ? "linear-gradient(180deg, #2F55FF, #00B894)" : "rgba(255,255,255,0.08)",
                         transition: "height 0.6s ease",
                       }} />
                       <span className="au-mock-bar-label" style={{ fontSize: 13, color: "rgba(255,255,255,0.25)" }}>{["월","화","수","목","금","토","일"][i]}</span>
@@ -664,18 +680,18 @@ export default function AboutUs() {
               <div className="au-mock-card" style={{ background: "rgba(255,255,255,0.06)", borderRadius: 20, padding: "28px 32px", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
                   <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#ef4444", animation: "au-glow-pulse 1.5s ease-in-out infinite" }} />
-                  <span className="au-mock-live-label" style={{ fontSize: 20, fontWeight: 600, color: "#ef4444" }}>LIVE</span>
+                  <span className="au-mock-live-label" style={{ fontSize: 20, fontWeight: 700, color: "#ef4444" }}>LIVE</span>
                   <span className="au-mock-live-update" style={{ fontSize: 16, color: "rgba(255,255,255,0.35)", marginLeft: "auto" }}>업데이트 2초 전</span>
                 </div>
                 {[
-                  { label: "체크인", value: "847 / 1,200", pct: 70, color: "#90C450" },
+                  { label: "체크인", value: "847 / 1,200", pct: 70, color: "#2F55FF" },
                   { label: "대기열", value: "23명 대기중", pct: 19, color: "#f59e0b" },
                   { label: "만족도", value: "4.8 / 5.0", pct: 96, color: "#3a4520" },
                 ].map((row, i) => (
                   <div key={i} style={{ marginBottom: i < 2 ? 20 : 0 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
                       <span className="au-mock-row-label" style={{ fontSize: 17, color: "rgba(255,255,255,0.5)" }}>{row.label}</span>
-                      <span className="au-mock-row-value" style={{ fontSize: 17, fontWeight: 600, color: "rgba(255,255,255,0.8)" }}>{row.value}</span>
+                      <span className="au-mock-row-value" style={{ fontSize: 17, fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{row.value}</span>
                     </div>
                     <div style={{ height: 10, borderRadius: 5, background: "rgba(255,255,255,0.06)" }}>
                       <div style={{ height: "100%", borderRadius: 5, width: `${row.pct}%`, background: row.color, transition: "width 1s ease" }} />
@@ -686,16 +702,16 @@ export default function AboutUs() {
               {/* 실시간 알림 */}
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { Icon: CheckCircle2, text: "김민수님\n체크인 완료", time: "방금 전" },
-                  { Icon: Ticket, text: "신규 참가\n신청 3건", time: "1분 전" },
-                  { Icon: BarChart3, text: "투표 결과\n업데이트", time: "3분 전" },
+                  { emoji: "✅", text: "김민수님\n체크인 완료", time: "방금 전" },
+                  { emoji: "🎟️", text: "신규 참가\n신청 3건", time: "1분 전" },
+                  { emoji: "📊", text: "투표 결과\n업데이트", time: "3분 전" },
                 ].map((noti, i) => (
                   <div key={i} className="au-mock-noti" style={{
                     display: "flex", alignItems: "center", gap: 16,
                     background: "rgba(255,255,255,0.04)", borderRadius: 14, padding: "16px 20px",
                     border: "1px solid rgba(255,255,255,0.06)",
                   }}>
-                    <noti.Icon className="au-mock-noti-emoji" size={22} strokeWidth={1.5} color="rgba(255,255,255,0.6)" style={{ flexShrink: 0 }} />
+                    <span className="au-mock-noti-emoji" style={{ fontSize: 26 }}>{noti.emoji}</span>
                     <span className="au-mock-noti-text" style={{ fontSize: 17, color: "rgba(255,255,255,0.6)", flex: 1 }}>{noti.text}</span>
                     <span className="au-mock-noti-time" style={{ fontSize: 14, color: "rgba(255,255,255,0.25)" }}>{noti.time}</span>
                   </div>
@@ -728,7 +744,7 @@ export default function AboutUs() {
           {[
             {
               icon: "M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1",
-              color: "#4A7A1E", bg: "#EEF4E3",
+              color: "#2F55FF", bg: "#eff2ff",
               name: "연결", desc: "기획자, 참가자, 현장 스태프 모두가 하나의 흐름 안에서 소통합니다. 정보의 단절 없이 모든 과정이 자연스럽게 이어집니다.",
             },
             {
@@ -765,27 +781,29 @@ export default function AboutUs() {
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <Reveal>
             <div style={{ textAlign: "center", marginBottom: 80 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.35)", marginBottom: 16 }}>How It Works</div>
-              <h2 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 600, margin: 0, color: "#fff" }}>처음부터<br className="au-mob-br" /> 끝까지</h2>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 16 }}>How It Works</div>
+              <h2 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 900, letterSpacing: "-0.03em", margin: 0, color: "#fff" }}>처음부터<br className="au-mob-br" /> 끝까지</h2>
             </div>
           </Reveal>
           <div className="au-timeline-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
             {[
-              { step: "01", Icon: ClipboardList, title: "행사 기획", desc: "행사 정보를 등록하고\n프로그램을 구성합니다." },
-              { step: "02", Icon: Ticket, title: "참가 신청", desc: "참가자가 온라인으로 간편하게 신청합니다." },
-              { step: "03", Icon: Smartphone, title: "현장 운영", desc: "QR 체크인과 실시간 현황을 관리합니다." },
-              { step: "04", Icon: MessageCircle, title: "소통 & 후기", desc: "커뮤니티에서 후기를 공유하고 소통합니다." },
+              { step: "01", icon: "📋", title: "행사 기획", desc: "행사 정보를 등록하고\n프로그램을 구성합니다." },
+              { step: "02", icon: "🎫", title: "참가 신청", desc: "참가자가 온라인으로 간편하게 신청합니다." },
+              { step: "03", icon: "📱", title: "현장 운영", desc: "QR 체크인과 실시간 현황을 관리합니다." },
+              { step: "04", icon: "💬", title: "소통 & 후기", desc: "커뮤니티에서 후기를 공유하고 소통합니다." },
             ].map((item, i) => (
               <Reveal key={i} delay={i * 0.1}>
                 <div style={{
                   background: "rgba(255,255,255,0.04)", borderRadius: 24, padding: "40px 28px",
                   border: "1px solid rgba(255,255,255,0.06)", textAlign: "center",
-                  cursor: "default",
+                  transition: "background 0.3s, transform 0.3s", cursor: "default",
                 }}
+                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.transform = "translateY(-6px)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; e.currentTarget.style.transform = "translateY(0)"; }}
                 >
-                  <div style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.45)", fontVariantNumeric: "tabular-nums", marginBottom: 16 }}>{item.step}</div>
-                  <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><item.Icon size={32} strokeWidth={1.5} color="#90C450" /></div>
-                  <div style={{ fontSize: 20, fontWeight: 600, color: "#fff", marginBottom: 10 }}>{item.title}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.2)", letterSpacing: "0.1em", marginBottom: 16 }}>{item.step}</div>
+                  <div style={{ fontSize: 48, marginBottom: 20 }}>{item.icon}</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: "#fff", marginBottom: 10 }}>{item.title}</div>
                   <div style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.65, whiteSpace: "pre-line" }}>{item.desc}</div>
                 </div>
               </Reveal>

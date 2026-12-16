@@ -6,31 +6,23 @@ import ds, { statusMap } from "./designTokens";
 
 const baseStyles = `
 @keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes adm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes adm-rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes adm-toast { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: ${ds.rs}px; font-family: ${ds.ff};
-           font-weight: 500; cursor: pointer; white-space: nowrap;
-           transition: background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}, color 150ms ${ds.ease}, transform 120ms ${ds.ease}; }
-.adm-btn:not(:disabled):active { transform: scale(0.98); }
-.adm-btn:focus-visible, .adm-icon-btn:focus-visible, .adm-chip:focus-visible { outline: 2px solid ${ds.brandText}; outline-offset: 2px; }
-/* 비활성 버튼: 반투명 대신 불투명한 면 + 흐린 글자 */
-.adm-btn:disabled { cursor: default; background: ${ds.raised} !important; border-color: ${ds.line} !important; color: ${ds.ink4} !important; }
-/* 화면마다 opacity로 흐리게 하던 비활성 버튼도 같은 불투명 상태로 맞춘다 */
-#admin-content-frame button:disabled, [role=dialog] button:disabled {
-  opacity: 1 !important; cursor: not-allowed !important; background: ${ds.raised} !important; border-color: ${ds.line} !important; color: ${ds.ink4} !important; }
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: ${ds.rs}px; font-family: ${ds.ff};
+           font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .12s, border-color .12s, color .12s, opacity .12s; }
+.adm-btn:disabled { opacity: .5; cursor: default; }
 .adm-btn--primary { background: ${ds.brand}; color: #fff; border: 1px solid ${ds.brand}; }
 .adm-btn--primary:not(:disabled):hover { background: ${ds.brandDark}; border-color: ${ds.brandDark}; }
-.adm-btn--secondary { background: ${ds.raised}; color: ${ds.ink}; border: 1px solid ${ds.line}; }
-.adm-btn--secondary:not(:disabled):hover { background: #2B2B2E; border-color: rgba(237,237,237,0.16); }
+.adm-btn--secondary { background: transparent; color: ${ds.ink2}; border: 1px solid ${ds.line}; }
+.adm-btn--secondary:not(:disabled):hover { background: ${ds.cardHover}; color: ${ds.ink}; border-color: #3A424C; }
 .adm-btn--ghost { background: transparent; color: ${ds.ink3}; border: 1px solid transparent; }
 .adm-btn--ghost:not(:disabled):hover { background: ${ds.cardHover}; color: ${ds.ink}; }
 .adm-btn--danger { background: ${ds.red}; color: #fff; border: 1px solid ${ds.red}; }
-.adm-btn--danger:not(:disabled):hover { background: #D93F44; border-color: #D93F44; }
+.adm-btn--danger:not(:disabled):hover { filter: brightness(1.08); }
 .adm-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
-.adm-btn--md { height: 36px; padding: 0 16px; font-size: 14px; }
-.adm-icon-btn { width: 32px; height: 32px; border-radius: ${ds.rs}px; border: none; background: transparent; color: ${ds.ink3};
-                display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-                transition: background-color 150ms ${ds.ease}, color 150ms ${ds.ease}; }
+.adm-btn--md { height: 40px; padding: 0 16px; font-size: 14px; }
+.adm-icon-btn { width: 34px; height: 34px; border-radius: ${ds.rs}px; border: none; background: transparent; color: ${ds.ink3};
+                display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .12s, color .12s; }
 .adm-icon-btn:hover { background: ${ds.cardHover}; color: ${ds.ink}; }
 .adm-icon-btn--danger:hover { background: ${ds.red}; color: #fff; }
 /* 등록 페이지 입력 배치: 짧은 항목은 두 칸, 긴 항목(글 입력·파일·안내·체크 묶음)은 한 줄 전체 */
@@ -48,19 +40,19 @@ const baseStyles = `
 /* 비율로 크기를 잡는 이미지 업로드 상자가 넓은 페이지에서 과하게 커지지 않게 한다 */
 .adm-sheet-body [style*="aspect-ratio"] { max-height: 220px; }
 @keyframes adm-sheet-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-/* 뒤로가기(목록으로) 버튼: 보조 버튼과 같은 면 + 얇은 테두리 */
-.adm-back-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 8px; border: 1px solid ${ds.line};
-  border-radius: ${ds.rs}px; background: ${ds.raised}; color: ${ds.ink}; font-size: 13px; font-weight: 500; font-family: ${ds.ff};
-  cursor: pointer; white-space: nowrap; transition: background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}; }
-.adm-back-btn:hover { background: #2B2B2E; border-color: rgba(237,237,237,0.16); }
-.adm-back-btn:focus-visible { outline: 2px solid ${ds.brandText}; outline-offset: 2px; }
+/* 뒤로가기(목록으로) 버튼: 어두운 화면에서 잘 보이도록 흰색으로 둔다 */
+.adm-back-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border: none;
+  border-radius: ${ds.rs}px; background: #FFFFFF; color: #181C20; font-size: 14px; font-weight: 700; font-family: ${ds.ff};
+  cursor: pointer; white-space: nowrap; transition: background .15s, transform .15s; }
+.adm-back-btn:hover { background: #E4E8EE; transform: translateX(-2px); }
+.adm-back-btn:focus-visible { outline: 2px solid ${ds.brand}; outline-offset: 2px; }
 .adm-sheet-body { color: ${ds.ink}; }
 /* 입력 폼 안의 기본 체크박스·날짜 달력·드롭다운을 어두운 테마로, 화살표 모양을 하나로 맞춘다 */
 .adm-sheet-body { color-scheme: dark; }
 .adm-sheet-body input[type=checkbox], .adm-sheet-body input[type=radio] { accent-color: ${ds.brand}; }
 .adm-sheet-body select:not([style*="appearance"]),
 #admin-content-frame select:not([style*="appearance"]) { appearance: none; -webkit-appearance: none; padding-right: 38px !important;
-  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2385858B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") !important; background-repeat: no-repeat !important; background-position: right 14px center !important; }
+  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E7781' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") !important; background-repeat: no-repeat !important; background-position: right 14px center !important; }
 #admin-content-frame select option { background: ${ds.card}; color: ${ds.ink}; }
 .adm-sheet-body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),
 .adm-sheet-body select,
@@ -73,93 +65,93 @@ const baseStyles = `
 .adm-sheet-body textarea { line-height: 1.6 !important; }
 .adm-sheet-body input::placeholder, .adm-sheet-body textarea::placeholder { color: ${ds.ink4} !important; }
 .adm-sheet-body input:focus, .adm-sheet-body select:focus, .adm-sheet-body textarea:focus {
-  border-color: ${ds.brand} !important; box-shadow: 0 0 0 3px #17305F !important;
+  border-color: ${ds.brand} !important; box-shadow: 0 0 0 3px rgba(4,89,247,0.20) !important;
 }
 .adm-sheet-body select option { background: ${ds.card}; color: ${ds.ink}; }
-.adm-sheet-foot button { flex: 0 0 auto !important; width: auto !important; min-width: 96px; height: 40px !important; padding: 0 16px !important;
-  border-radius: ${ds.rs}px !important; font-size: 14px !important; font-weight: 500 !important; display: inline-flex !important;
-  align-items: center; justify-content: center; gap: 8px; }
+.adm-sheet-foot button { flex: 0 0 auto !important; width: auto !important; min-width: 96px; height: 40px !important; padding: 0 18px !important;
+  border-radius: ${ds.rs}px !important; font-size: 14px !important; font-weight: 600 !important; display: inline-flex !important;
+  align-items: center; justify-content: center; gap: 6px; }
 /* ── 문서형(노션식) 등록 화면 ── */
 .adm-poster-layout { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
 .adm-poster-col { flex: 0 0 340px; max-width: 100%; position: sticky; top: 0; display: grid; gap: 12px; }
 .adm-poster-main { flex: 1 1 400px; min-width: 0; }
 .adm-doc-poster { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: ${ds.card};
-  border: 1px dashed rgba(237,237,237,0.16); display: flex; align-items: center; justify-content: center; }
-.adm-doc-poster:has(img) { border-style: solid; border-color: ${ds.line}; background: ${ds.sidebar}; }
-/* 빈 포스터 칸: 색 번짐 없이 카드 면 + 얇은 테두리 */
-.adm-doc-poster.adm-doc-poster--empty { border: 1px solid ${ds.line}; background: ${ds.card}; }
+  border: 1px dashed #3A424C; display: flex; align-items: center; justify-content: center; }
+.adm-doc-poster:has(img) { border-style: solid; border-color: ${ds.line}; background: #0E1114; }
+/* 빈 포스터 칸: 어두운 바탕 위로 파랑·보라 빛이 은은하게 번진다 */
+.adm-doc-poster.adm-doc-poster--empty { border: 1px solid ${ds.line};
+  background: radial-gradient(110% 60% at 50% 0%, #1A2750 0%, transparent 70%), radial-gradient(80% 50% at 50% 100%, #241D45 0%, transparent 70%), ${ds.card}; }
 .adm-doc-poster.is-drag { border: 1px solid ${ds.brand}; box-shadow: 0 0 0 3px #1B3A78; }
-.adm-ai-badge { width: 48px; height: 48px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px;
-  background: ${ds.raised}; border: 1px solid ${ds.line}; color: ${ds.ink2}; }
-.adm-poster-remove { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid ${ds.line};
-  background: ${ds.raised}; color: ${ds.ink2}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.adm-ai-badge { width: 52px; height: 52px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px;
+  background: linear-gradient(135deg, #1F6BFF 0%, #6D5BFF 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px -10px rgba(79,97,255,.8); }
+.adm-poster-remove { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #3A424C;
+  background: #14181C; color: ${ds.ink2}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .adm-poster-remove:hover { color: #fff; background: #D93636; border-color: #D93636; }
 /* 포스터에 들어갈 정보 체크: 빠진 채로 만들기를 누르면 노랗게 흔들리고, 오른쪽 빈 칸도 같이 강조된다 */
 @keyframes adm-need-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 .adm-poster-checks { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 8px; margin-right: 4px; border-bottom: 1px solid ${ds.line}; }
 .adm-poster-checks-label { font-size: 12px; color: ${ds.ink4}; margin-right: 2px; }
 .adm-poster-check { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: none; background: transparent; cursor: pointer;
-  font-size: 12px; font-family: ${ds.ff}; color: ${ds.ink3}; }
+  font-size: 12.5px; font-family: ${ds.ff}; color: ${ds.ink3}; }
 .adm-poster-check.is-ok { color: ${ds.green}; cursor: default; }
 .adm-poster-check-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
 .adm-poster-checks.is-need { animation: adm-need-shake .45s ease; }
-.adm-poster-checks.is-need .adm-poster-check:not(.is-ok) { color: #F5B544; font-weight: 500; }
-.adm-poster-need-msg { display: flex; align-items: center; gap: 8px; padding-left: 4px; font-size: 12px; font-weight: 500; color: #F5B544; }
+.adm-poster-checks.is-need .adm-poster-check:not(.is-ok) { color: #F5B544; font-weight: 700; }
+.adm-poster-need-msg { display: flex; align-items: center; gap: 6px; padding-left: 4px; font-size: 12.5px; font-weight: 600; color: #F5B544; }
 .adm-doc-prop.adm-need { border-radius: 8px; box-shadow: 0 0 0 2px #F5B544; background: #2A2517 !important; animation: adm-need-shake .45s ease; }
 /* 제목 칸은 기본 규칙이 box-shadow·배경을 !important로 막으므로 outline으로 강조한다 */
 .adm-sheet-body input.adm-doc-title.adm-need { outline: 2px solid #F5B544 !important; outline-offset: 6px !important; border-radius: 6px; animation: adm-need-shake .45s ease; }
 .adm-sheet-body input.adm-doc-title.adm-need::placeholder { color: #B58A3A !important; }
-.adm-composer-send.is-waiting { background: ${ds.raised}; color: ${ds.ink3}; }
-.adm-composer-send.is-waiting:hover { background: #2B2B2E; color: ${ds.ink}; }
+.adm-composer-send.is-waiting { background: #2A3038; color: ${ds.ink3}; box-shadow: none; }
+.adm-composer-send.is-waiting:hover { filter: none; transform: none; color: ${ds.ink}; }
 /* 포스터 아래 입력창 */
 .adm-composer { display: grid; gap: 8px; padding: 12px 10px 10px 14px; border-radius: 14px; background: ${ds.card}; border: 1px solid ${ds.line};
-  transition: border-color 150ms ${ds.ease}, box-shadow 150ms ${ds.ease}; }
-.adm-composer:focus-within { border-color: ${ds.brand}; box-shadow: 0 0 0 3px #17305F; }
+  transition: border-color .15s, box-shadow .15s; }
+.adm-composer:focus-within { border-color: #5B6CFF; box-shadow: 0 0 0 3px #1E2550; }
 .adm-sheet-body textarea.adm-composer-input { width: 100%; box-sizing: border-box; padding: 0 !important; min-height: 0; resize: none;
   background: transparent !important; border: none !important; box-shadow: none !important; font-size: 14px !important; line-height: 1.55 !important; }
 .adm-composer-attach { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px; margin-left: -6px; border-radius: 8px;
-  border: none; background: transparent; color: ${ds.ink3}; font-size: 13px; font-family: ${ds.ff}; cursor: pointer; transition: color 150ms ${ds.ease}, background-color 150ms ${ds.ease}; }
+  border: none; background: transparent; color: ${ds.ink3}; font-size: 13px; font-family: ${ds.ff}; cursor: pointer; transition: color .12s, background .12s; }
 .adm-composer-attach:hover { color: ${ds.ink}; background: ${ds.cardHover}; }
-.adm-composer-send { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: ${ds.rs}px; border: none; cursor: pointer;
-  color: #fff; font-size: 14px; font-weight: 500; font-family: ${ds.ff}; background: ${ds.brand};
-  transition: background-color 150ms ${ds.ease}, transform 120ms ${ds.ease}; }
-.adm-composer-send:not(:disabled):hover { background: ${ds.brandDark}; }
-.adm-composer-send:not(:disabled):active { transform: scale(0.98); }
-.adm-composer-send:disabled { cursor: not-allowed; background: ${ds.raised}; color: ${ds.ink4}; }
-/* AI 실행 버튼: 다른 주요 버튼과 같은 단색 브랜드 파랑 (그라데이션·빛 번짐 없음) */
-.adm-ai-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; padding: 0 16px;
-  border: none; border-radius: 10px; cursor: pointer; font-family: ${ds.ff}; font-size: 14px; font-weight: 500; color: #fff;
-  background: ${ds.brand};
-  transition: background-color 150ms ${ds.ease}, transform 120ms ${ds.ease}; }
-.adm-ai-cta:not(:disabled):hover { background: ${ds.brandDark}; }
-.adm-ai-cta:not(:disabled):active { transform: scale(0.98); }
-.adm-ai-cta:focus-visible { outline: 2px solid ${ds.brandText}; outline-offset: 2px; }
-.adm-ai-cta:disabled { cursor: not-allowed; background: ${ds.raised}; color: ${ds.ink4}; }
-.adm-ai-cta--sm { width: auto; height: 36px; padding: 0 12px; font-size: 13px; flex-shrink: 0; }
-.adm-chip { height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid ${ds.line}; background: ${ds.bg}; color: ${ds.ink2};
-  font-size: 12px; font-family: ${ds.ff}; cursor: pointer; transition: border-color 150ms ${ds.ease}, color 150ms ${ds.ease}; }
-.adm-chip:hover { border-color: rgba(237,237,237,0.16); color: ${ds.ink}; }
+.adm-composer-send { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 20px; border-radius: 999px; border: none; cursor: pointer;
+  color: #fff; font-size: 14.5px; font-weight: 700; font-family: ${ds.ff}; background: linear-gradient(135deg, #1F6BFF 0%, #6D5BFF 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px -6px rgba(79,97,255,.8); transition: filter .15s, transform .15s; }
+.adm-composer-send:not(:disabled):hover { filter: brightness(1.1); transform: translateY(-1px); }
+.adm-composer-send:disabled { cursor: not-allowed; background: #2A3038; color: ${ds.ink4}; box-shadow: none; }
+/* AI 실행 버튼: 브랜드 파랑→보라 두 색 그라데이션, 얇은 윗선과 같은 색의 은은한 그림자 (튀지 않게) */
+.adm-ai-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; padding: 0 18px;
+  border: none; border-radius: 10px; cursor: pointer; font-family: ${ds.ff}; font-size: 14.5px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #1F6BFF 0%, #6D5BFF 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(79,97,255,.55);
+  transition: filter .15s, box-shadow .15s, transform .15s; }
+.adm-ai-cta:not(:disabled):hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 10px 24px -8px rgba(79,97,255,.7); }
+.adm-ai-cta:not(:disabled):active { transform: translateY(1px); }
+.adm-ai-cta:disabled { cursor: not-allowed; filter: grayscale(.6) brightness(.7); box-shadow: none; }
+.adm-ai-cta--sm { width: auto; height: 40px; padding: 0 14px; font-size: 13.5px; flex-shrink: 0; }
+.adm-chip { height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid ${ds.line}; background: ${ds.bg}; color: ${ds.ink2};
+  font-size: 12.5px; font-family: ${ds.ff}; cursor: pointer; transition: border-color .12s, color .12s; }
+.adm-chip:hover { border-color: #3A424C; color: ${ds.ink}; }
 /* AI 표시는 절제한다: 버튼은 기본 파랑, 생성 중에는 포스터 칸 위로 빛이 천천히 훑고 지나간다 */
 @keyframes adm-ai-sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.adm-doc-poster.adm-doc-poster--ai { border: 1px solid rgba(237,237,237,0.16); }
+.adm-doc-poster.adm-doc-poster--ai { border: 1px solid #2E3D5C; }
 .adm-doc-poster.adm-doc-poster--ai::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 20%, rgba(237,237,237,0.06) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, rgba(91,149,255,0.10) 50%, transparent 80%);
   animation: adm-ai-sheen 1.8s ease-in-out infinite; }
 @media (max-width: 760px) { .adm-poster-col { flex-basis: 100%; position: static; } }
 .adm-doc-cover { position: relative; height: 200px; border-radius: 14px; overflow: hidden; background: ${ds.card};
-  border: 1px dashed rgba(237,237,237,0.16); display: flex; align-items: center; justify-content: center; }
-.adm-doc-cover:has(img) { height: 300px; border-style: solid; border-color: ${ds.line}; background: ${ds.sidebar}; }
+  border: 1px dashed #3A424C; display: flex; align-items: center; justify-content: center; }
+.adm-doc-cover:has(img) { height: 300px; border-style: solid; border-color: ${ds.line}; background: #0E1114; }
 .adm-doc-cover-blur { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(28px) brightness(.45); }
 .adm-doc-cover-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 16px; }
-.adm-doc-cover-actions { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; opacity: 0; transition: opacity 150ms ${ds.ease}; }
+.adm-doc-cover-actions { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; opacity: 0; transition: opacity .15s; }
 .adm-doc-cover:hover .adm-doc-cover-actions, .adm-doc-cover:focus-within .adm-doc-cover-actions { opacity: 1; }
 .adm-doc-ai { margin-top: 10px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 10px;
   background: ${ds.card}; border: 1px solid ${ds.line}; }
 .adm-sheet-body input.adm-doc-title:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]) {
   display: block; width: 100%; margin: 28px 0 12px; padding: 0 !important; min-height: 0; height: auto;
   background: transparent !important; border: none !important; box-shadow: none !important;
-  font-size: 32px !important; font-weight: 600 !important; letter-spacing: 0; line-height: 1.25; color: ${ds.ink} !important; }
-.adm-sheet-body input.adm-doc-title::placeholder { color: #5A5A5F !important; }
+  font-size: 34px !important; font-weight: 700 !important; letter-spacing: -0.6px; line-height: 1.25; color: ${ds.ink} !important; }
+.adm-sheet-body input.adm-doc-title::placeholder { color: #4A525C !important; }
 .adm-doc-props { display: grid; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid ${ds.line}; }
 .adm-doc-prop { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; min-height: 44px; }
 .adm-doc-prop-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: ${ds.ink3}; }
@@ -167,7 +159,7 @@ const baseStyles = `
 .adm-sheet-body input.adm-doc-inline:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]) {
   width: 100%; min-height: 36px; height: 36px; padding: 0 10px !important; border-radius: 8px !important;
   background: transparent !important; border: 1px solid transparent !important; box-shadow: none !important;
-  font-size: 14px !important; color: ${ds.ink} !important; transition: background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}; }
+  font-size: 14.5px !important; color: ${ds.ink} !important; transition: background .12s, border-color .12s; }
 .adm-sheet-body input.adm-doc-inline:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):hover {
   background: ${ds.cardHover} !important; }
 .adm-sheet-body input.adm-doc-inline:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):focus {
@@ -177,7 +169,7 @@ const baseStyles = `
   background: transparent !important; border: none !important; box-shadow: none !important; font-size: 15px !important; line-height: 1.75 !important; }
 @media (max-width: 640px) { .adm-doc-prop { grid-template-columns: 1fr; gap: 4px; padding: 6px 0; } .adm-doc-cover { height: 220px; } }
 .adm-sheet-body select.adm-doc-inline { width: 100%; min-height: 36px; height: 36px; padding-left: 10px !important; border-radius: 8px !important;
-  background-color: transparent !important; border: 1px solid transparent !important; font-size: 14px !important; cursor: pointer; }
+  background-color: transparent !important; border: 1px solid transparent !important; font-size: 14.5px !important; cursor: pointer; }
 .adm-sheet-body select.adm-doc-inline:hover { background-color: ${ds.cardHover} !important; }
 .adm-sheet-body select.adm-doc-inline:focus { background-color: ${ds.card} !important; border-color: ${ds.brand} !important; }
 `;
@@ -194,7 +186,7 @@ if (typeof document !== "undefined" && !document.getElementById("adm-ui-styles")
 export function Button({ variant = "secondary", size = "md", icon: Icon, children, className = "", style, ...rest }) {
   return (
     <button type="button" className={`adm-btn adm-btn--${variant} adm-btn--${size} ${className}`} style={style} {...rest}>
-      {Icon ? <Icon size={16} strokeWidth={1.5} /> : null}
+      {Icon ? <Icon size={size === "sm" ? 15 : 16} strokeWidth={2} /> : null}
       {children}
     </button>
   );
@@ -211,7 +203,7 @@ export function IconButton({ icon: Icon, label, danger = false, size = 16, style
       style={style}
       {...rest}
     >
-      <Icon size={size} strokeWidth={1.5} />
+      <Icon size={size} />
     </button>
   );
 }
@@ -240,7 +232,7 @@ export function Card({ title, description, actions, children, padding = 20, styl
           }}
         >
           <div style={{ minWidth: 0 }}>
-            {title ? <h2 style={{ margin: 0, fontSize: 16, lineHeight: "24px", fontWeight: 600, color: ds.ink }}>{title}</h2> : null}
+            {title ? <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: ds.ink }}>{title}</h2> : null}
             {description ? <p style={{ margin: "4px 0 0", fontSize: 13, color: ds.ink3 }}>{description}</p> : null}
           </div>
           {actions ? <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>{actions}</div> : null}
@@ -272,14 +264,14 @@ export function Toast({ msg, type = "success", onDone }) {
         maxWidth: "min(420px, calc(100vw - 32px))",
         padding: "12px 16px 12px 12px",
         borderRadius: 12,
-        background: ds.raised,
+        background: "#2A3038",
         border: `1px solid ${ds.line}`,
         color: ds.ink,
         fontSize: 14,
         fontWeight: 500,
         fontFamily: ds.ff,
         boxShadow: ds.sh2,
-        animation: `adm-toast 200ms ${ds.ease}`,
+        animation: "adm-toast .2s ease-out",
       }}
     >
       <span
@@ -295,7 +287,7 @@ export function Toast({ msg, type = "success", onDone }) {
           flexShrink: 0,
         }}
       >
-        <Icon size={14} strokeWidth={2.5} />
+        <Icon size={14} strokeWidth={3} />
       </span>
       {msg}
     </div>
@@ -326,7 +318,7 @@ export function Overlay({ children, onClose, wide = false, width }) {
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
-        animation: `adm-fade 160ms ${ds.ease}`,
+        animation: "adm-fade .15s ease",
       }}
     >
       <div
@@ -341,10 +333,10 @@ export function Overlay({ children, onClose, wide = false, width }) {
           maxWidth: "100%",
           maxHeight: "88vh",
           overflow: "auto",
-          boxShadow: ds.sh2,
+          boxShadow: ds.sh3,
           color: ds.ink,
           fontFamily: ds.ff,
-          animation: `adm-rise 300ms ${ds.ease}`,
+          animation: "adm-rise .2s ease-out",
         }}
       >
         {children}
@@ -366,8 +358,8 @@ export function ModalHeader({ title, description, onClose }) {
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <h3 style={{ margin: 0, fontSize: 18, lineHeight: "28px", fontWeight: 600, color: ds.ink }}>{title}</h3>
-        {description ? <p style={{ margin: "4px 0 0", fontSize: 13, lineHeight: "20px", color: ds.ink3 }}>{description}</p> : null}
+        <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: ds.ink }}>{title}</h3>
+        {description ? <p style={{ margin: "4px 0 0", fontSize: 13.5, color: ds.ink3 }}>{description}</p> : null}
       </div>
       {onClose ? <IconButton icon={X} label="닫기" onClick={onClose} size={18} /> : null}
     </div>
@@ -423,7 +415,7 @@ export function ConfirmModal({
             <AlertTriangle size={20} color={ds.red} />
           </div>
         ) : null}
-        <h3 style={{ margin: "0 0 8px", fontSize: 18, lineHeight: "28px", fontWeight: 600, color: ds.ink }}>{title}</h3>
+        <h3 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: ds.ink }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 14, color: ds.ink3, lineHeight: 1.65, whiteSpace: "pre-line" }}>{msg}</p>
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24 }}>
           <Button variant="secondary" onClick={onCancel} disabled={loading}>
@@ -435,7 +427,7 @@ export function ConfirmModal({
             disabled={loading}
             style={confirmColor ? { background: confirmColor, borderColor: confirmColor } : undefined}
           >
-            {loading ? "처리 중…" : text}
+            {loading ? "처리 중..." : text}
           </Button>
         </div>
       </div>
@@ -470,7 +462,7 @@ export function Checkbox({ checked, onChange, size = 18 }) {
         alignItems: "center",
         justifyContent: "center",
         cursor: "pointer",
-        transition: `background-color 150ms ${ds.ease}, border-color 150ms ${ds.ease}`,
+        transition: "all .12s ease",
         flexShrink: 0,
       }}
     >
@@ -482,7 +474,7 @@ export function Checkbox({ checked, onChange, size = 18 }) {
 export function Field({ label, children, required, full = false, half = false }) {
   return (
     <div className={full ? "adm-full" : half ? "adm-half" : undefined} style={{ marginBottom: 18 }}>
-      <label style={{ display: "block", marginBottom: 8, fontSize: 13, fontWeight: 500, color: ds.ink2 }}>
+      <label style={{ display: "block", marginBottom: 8, fontSize: 13, fontWeight: 600, color: ds.ink2 }}>
         {label}
         {required && <span style={{ color: ds.red, marginLeft: 3 }}>*</span>}
       </label>
@@ -516,26 +508,26 @@ export function StatCard({ label, value, sub, hint, mobile = false }) {
         background: ds.card,
         border: `1px solid ${ds.line}`,
         borderRadius: ds.r,
-        padding: mobile ? 16 : 20,
+        padding: mobile ? "16px" : "18px 20px",
         minWidth: 0,
       }}
     >
-      <div style={{ fontSize: 13, lineHeight: "20px", color: ds.ink3, wordBreak: "keep-all" }}>{label}</div>
+      <div style={{ fontSize: 13.5, fontWeight: 500, color: ds.ink3, wordBreak: "keep-all" }}>{label}</div>
       <div
         style={{
-          marginTop: 8,
-          fontSize: mobile ? 24 : 28,
-          fontWeight: 500,
+          marginTop: 10,
+          fontSize: mobile ? 22 : 26,
+          fontWeight: 700,
           color: ds.ink,
-          lineHeight: 1.1,
-          fontVariantNumeric: "tabular-nums",
+          letterSpacing: -0.5,
+          lineHeight: 1.15,
           wordBreak: "keep-all",
         }}
       >
         {value}
       </div>
       {note != null && note !== "" ? (
-        <div style={{ marginTop: 8, fontSize: 12, lineHeight: "16px", color: ds.ink4, fontVariantNumeric: "tabular-nums", wordBreak: "keep-all" }}>{note}</div>
+        <div style={{ marginTop: 6, fontSize: 12.5, color: ds.ink4, wordBreak: "keep-all" }}>{note}</div>
       ) : null}
     </div>
   );
@@ -549,14 +541,14 @@ export function StatusBadge({ status, tone }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 6,
+        gap: 5,
         height: 24,
-        padding: "0 8px",
+        padding: "0 9px",
         borderRadius: 6,
         background: st.bg,
         color: st.c,
-        fontSize: 12,
-        fontWeight: 500,
+        fontSize: 12.5,
+        fontWeight: 600,
         whiteSpace: "nowrap",
       }}
     >
@@ -576,7 +568,7 @@ export function InfoList({ items }) {
           <dt
             style={{
               padding: "12px 0",
-              fontSize: 13,
+              fontSize: 13.5,
               color: ds.ink3,
               borderTop: i ? `1px solid ${ds.line}` : "none",
             }}
@@ -614,14 +606,14 @@ export function DetailDialog({ kind, title, badges, items = [], content, childre
       <ModalHeader title={kind} onClose={onClose} />
       <div style={{ padding: "20px 24px 8px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-          <h4 style={{ margin: 0, fontSize: 18, lineHeight: "28px", fontWeight: 600, color: ds.ink, wordBreak: "keep-all" }}>{title}</h4>
+          <h4 style={{ margin: 0, fontSize: 19, fontWeight: 700, color: ds.ink, wordBreak: "keep-all" }}>{title}</h4>
           {badges}
         </div>
         {items.length ? <InfoList items={items} /> : null}
         {content ? (
-          <div style={{ marginTop: 12, paddingTop: 16, borderTop: `1px solid ${ds.line}` }}>
-            <div style={{ fontSize: 13, color: ds.ink3, marginBottom: 8 }}>내용</div>
-            <p style={{ margin: 0, fontSize: 14, color: ds.ink, lineHeight: 1.7, whiteSpace: "pre-wrap", wordBreak: "keep-all" }}>{content}</p>
+          <div style={{ marginTop: 12, paddingTop: 14, borderTop: `1px solid ${ds.line}` }}>
+            <div style={{ fontSize: 13.5, color: ds.ink3, marginBottom: 8 }}>내용</div>
+            <p style={{ margin: 0, fontSize: 14.5, color: ds.ink, lineHeight: 1.7, whiteSpace: "pre-wrap", wordBreak: "keep-all" }}>{content}</p>
           </div>
         ) : null}
         {children}
@@ -695,7 +687,7 @@ export function Tag({ children, tone = "brand" }) {
         background: bg,
         color: fg,
         fontSize: 12,
-        fontWeight: 500,
+        fontWeight: 600,
         whiteSpace: "nowrap",
       }}
     >
@@ -735,11 +727,11 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, com
           marginBottom: compact ? 12 : 16,
         }}
       >
-        <Icon size={compact ? 20 : 24} color={ds.ink3} strokeWidth={1.5} />
+        <Icon size={compact ? 20 : 24} color={ds.ink3} strokeWidth={1.8} />
       </div>
-      <div style={{ fontSize: compact ? 14 : 15, fontWeight: 500, color: ds.ink2 }}>{title}</div>
+      <div style={{ fontSize: compact ? 14.5 : 15.5, fontWeight: 600, color: ds.ink2 }}>{title}</div>
       {description ? (
-        <div style={{ marginTop: 8, fontSize: 13, color: ds.ink4, lineHeight: 1.6, wordBreak: "keep-all" }}>{description}</div>
+        <div style={{ marginTop: 6, fontSize: 13.5, color: ds.ink4, lineHeight: 1.6, wordBreak: "keep-all" }}>{description}</div>
       ) : null}
       {action ? (
         <Button variant="secondary" size="sm" style={{ marginTop: 16 }} onClick={action.onClick}>
@@ -802,29 +794,29 @@ export function FormSheet({ title, description, onClose, footer, width = 1040, b
         background: ds.bg,
         color: ds.ink,
         fontFamily: ds.ff,
-        animation: `adm-fade 160ms ${ds.ease}`,
+        animation: "adm-fade .15s ease",
       }}
     >
       <div className="adm-sheet-body" style={{ flex: 1, overflowY: "auto" }}>
         <div style={{ maxWidth: pageWidth, margin: "0 auto", padding: "24px 32px 40px" }}>
           <button type="button" onClick={onClose} className="adm-back-btn">
-            <ChevronLeft size={16} strokeWidth={1.5} />
+            <ChevronLeft size={18} />
             {backLabel}
           </button>
           {bare ? (
             // 문서형 화면: 제목·카드 없이 내용이 곧 페이지가 된다.
             <>
-              <div style={{ marginTop: 20, marginBottom: 12, fontSize: 13, fontWeight: 500, color: ds.ink4 }}>{title}</div>
+              <div style={{ marginTop: 18, marginBottom: 12, fontSize: 13, fontWeight: 600, color: ds.ink4 }}>{title}</div>
               {children}
             </>
           ) : (
             <>
-              <h2 style={{ margin: "20px 0 0", fontSize: 24, lineHeight: "32px", fontWeight: 600, color: ds.ink }}>{title}</h2>
-              {description ? <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: "20px", color: ds.ink3 }}>{description}</p> : null}
+              <h2 style={{ margin: "18px 0 0", fontSize: 24, fontWeight: 700, letterSpacing: -0.4, color: ds.ink }}>{title}</h2>
+              {description ? <p style={{ margin: "6px 0 0", fontSize: 14.5, color: ds.ink3 }}>{description}</p> : null}
               <div
                 style={{
                   marginTop: 24,
-                  padding: "24px 24px 8px",
+                  padding: "28px 28px 8px",
                   background: ds.card,
                   border: `1px solid ${ds.line}`,
                   borderRadius: ds.r,
@@ -873,7 +865,7 @@ export function FormSheet({ title, description, onClose, footer, width = 1040, b
 export function FormSection({ title, description, children }) {
   return (
     <section style={{ paddingBottom: 24, marginBottom: 24, borderBottom: `1px solid ${ds.line}` }}>
-      <h3 style={{ margin: "0 0 4px", fontSize: 15, lineHeight: "22px", fontWeight: 600, color: ds.ink }}>{title}</h3>
+      <h3 style={{ margin: "0 0 4px", fontSize: 15, fontWeight: 700, color: ds.ink }}>{title}</h3>
       {description ? <p style={{ margin: "0 0 16px", fontSize: 13, color: ds.ink4 }}>{description}</p> : <div style={{ height: 12 }} />}
       {children}
     </section>
@@ -885,7 +877,7 @@ export function DocProp({ icon: Icon, label, required, className, children }) {
   return (
     <div className={`adm-doc-prop${className ? ` ${className}` : ""}`}>
       <div className="adm-doc-prop-label">
-        {Icon ? <Icon size={16} strokeWidth={1.5} /> : null}
+        {Icon ? <Icon size={15} /> : null}
         {label}
         {required ? <span style={{ color: ds.red }}>*</span> : null}
       </div>
@@ -900,7 +892,7 @@ export function DocProp({ icon: Icon, label, required, className, children }) {
  */
 export function ChoiceCards({ options, value, onChange, label, minWidth = 200 }) {
   return (
-    <div role="radiogroup" aria-label={label} style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${minWidth}px, 1fr))`, gap: 12 }}>
+    <div role="radiogroup" aria-label={label} style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${minWidth}px, 1fr))`, gap: 10 }}>
       {options.map((choice) => {
         const on = value === choice.id;
         return (
@@ -914,14 +906,14 @@ export function ChoiceCards({ options, value, onChange, label, minWidth = 200 })
               display: "flex",
               alignItems: "flex-start",
               gap: 12,
-              padding: 16,
+              padding: "14px 16px",
               borderRadius: 10,
               border: `1.5px solid ${on ? ds.brand : ds.line}`,
               background: ds.bg,
               cursor: "pointer",
               textAlign: "left",
               fontFamily: ds.ff,
-              transition: `border-color 150ms ${ds.ease}`,
+              transition: "border-color .15s",
             }}
           >
             <span
@@ -941,9 +933,9 @@ export function ChoiceCards({ options, value, onChange, label, minWidth = 200 })
               {on ? <span style={{ width: 8, height: 8, borderRadius: "50%", background: ds.brand }} /> : null}
             </span>
             <span style={{ minWidth: 0 }}>
-              <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: ds.ink }}>{choice.label}</span>
+              <span style={{ display: "block", fontSize: 14.5, fontWeight: 600, color: ds.ink }}>{choice.label}</span>
               {choice.desc ? (
-                <span style={{ display: "block", marginTop: 4, fontSize: 12, color: ds.ink4, lineHeight: 1.5 }}>{choice.desc}</span>
+                <span style={{ display: "block", marginTop: 3, fontSize: 12.5, color: ds.ink4, lineHeight: 1.5 }}>{choice.desc}</span>
               ) : null}
             </span>
           </button>
@@ -989,15 +981,15 @@ export function DocCover({
   const btn = {
     display: "inline-flex",
     alignItems: "center",
-    gap: 8,
+    gap: 6,
     height: 32,
     padding: "0 12px",
     borderRadius: 8,
-    border: `1px solid ${ds.line}`,
-    background: ds.raised,
-    color: ds.ink,
+    border: "none",
+    background: "#FFFFFF",
+    color: "#181C20",
     fontSize: 13,
-    fontWeight: 500,
+    fontWeight: 600,
     fontFamily: ds.ff,
     cursor: "pointer",
   };
@@ -1021,7 +1013,7 @@ export function DocCover({
         {loading ? (
           <div className="adm-doc-cover-empty">
             <div style={{ width: 28, height: 28, borderRadius: "50%", border: `2.5px solid ${ds.line}`, borderTopColor: ds.brand, animation: "spin .9s linear infinite" }} />
-            <div style={{ fontSize: 14, fontWeight: 500, color: ds.ink2 }}>{loadingText}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink2 }}>{loadingText}</div>
           </div>
         ) : preview && !broken ? (
           <>
@@ -1035,23 +1027,23 @@ export function DocCover({
             />
             <div className="adm-doc-cover-actions">
               <button type="button" style={btn} onClick={() => fileRef.current?.click()}>
-                <Upload size={16} strokeWidth={1.5} /> 변경
+                <Upload size={14} /> 변경
               </button>
               {onRemove ? (
                 <button type="button" style={{ ...btn, background: ds.red, color: "#fff" }} onClick={onRemove} aria-label="이미지 삭제">
-                  <Trash2 size={16} strokeWidth={1.5} />
+                  <Trash2 size={14} />
                 </button>
               ) : null}
             </div>
           </>
         ) : (
           <div className="adm-doc-cover-empty">
-            <ImagePlus size={24} strokeWidth={1.5} color={over ? ds.brandText : ds.ink4} />
-            <div style={{ fontSize: 14, fontWeight: 500, color: ds.ink2 }}>{broken ? "저장된 이미지를 불러올 수 없어요" : emptyTitle}</div>
-            <div style={{ fontSize: 12, color: ds.ink4 }}>{broken ? "새 이미지를 올려 바꿀 수 있어요" : emptyHint}</div>
-            <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+            <ImagePlus size={24} color={over ? ds.brandText : ds.ink4} />
+            <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink2 }}>{broken ? "저장된 이미지를 불러올 수 없어요" : emptyTitle}</div>
+            <div style={{ fontSize: 12.5, color: ds.ink4 }}>{broken ? "새 이미지를 올려 바꿀 수 있어요" : emptyHint}</div>
+            <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
               <button type="button" style={btn} onClick={() => fileRef.current?.click()}>
-                <Upload size={16} strokeWidth={1.5} /> 이미지 올리기
+                <Upload size={14} /> 이미지 올리기
               </button>
               {children}
             </div>
@@ -1146,7 +1138,7 @@ export function SelectMenu({ options, value, onChange, placeholder = "선택하�
           display: "flex",
           alignItems: "center",
           gap: 10,
-          padding: "8px 12px",
+          padding: "8px 14px",
           borderRadius: ds.rs,
           border: `1px solid ${open ? ds.brand : "rgba(255,255,255,0.10)"}`,
           background: ds.bg,
@@ -1159,14 +1151,14 @@ export function SelectMenu({ options, value, onChange, placeholder = "선택하�
         <span style={{ flex: 1, minWidth: 0 }}>
           {selected ? (
             <>
-              <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: ds.ink }}>{selected.label}</span>
-              {selected.desc ? <span style={{ display: "block", marginTop: 2, fontSize: 12, color: ds.ink4 }}>{selected.desc}</span> : null}
+              <span style={{ display: "block", fontSize: 14.5, fontWeight: 600, color: ds.ink }}>{selected.label}</span>
+              {selected.desc ? <span style={{ display: "block", marginTop: 2, fontSize: 12.5, color: ds.ink4 }}>{selected.desc}</span> : null}
             </>
           ) : (
             <span style={{ fontSize: 14, color: ds.ink4 }}>{options.length ? placeholder : emptyText}</span>
           )}
         </span>
-        <ChevronDown size={16} strokeWidth={1.5} color={ds.ink4} style={{ flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: `transform 150ms ${ds.ease}` }} />
+        <ChevronDown size={16} color={ds.ink4} style={{ flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform .15s" }} />
       </button>
 
       {open && (
@@ -1185,11 +1177,11 @@ export function SelectMenu({ options, value, onChange, placeholder = "선택하�
             borderRadius: 10,
             background: ds.card,
             border: `1px solid ${ds.line}`,
-            boxShadow: ds.sh2,
+            boxShadow: ds.sh3,
           }}
         >
           {options.length === 0 ? (
-            <div style={{ padding: "12px", fontSize: 13, color: ds.ink4 }}>{emptyText}</div>
+            <div style={{ padding: "12px 10px", fontSize: 13.5, color: ds.ink4 }}>{emptyText}</div>
           ) : (
             options.map((o) => {
               const on = String(o.value) === String(value);
@@ -1221,10 +1213,10 @@ export function SelectMenu({ options, value, onChange, placeholder = "선택하�
                   }}
                 >
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: ds.ink }}>{o.label}</span>
-                    {o.desc ? <span style={{ display: "block", marginTop: 2, fontSize: 12, color: ds.ink4 }}>{o.desc}</span> : null}
+                    <span style={{ display: "block", fontSize: 14, fontWeight: on ? 700 : 500, color: on ? ds.brandText : ds.ink }}>{o.label}</span>
+                    {o.desc ? <span style={{ display: "block", marginTop: 2, fontSize: 12.5, color: ds.ink4 }}>{o.desc}</span> : null}
                   </span>
-                  {on ? <Check size={16} strokeWidth={1.5} color={ds.brandText} style={{ flexShrink: 0 }} /> : null}
+                  {on ? <Check size={16} color={ds.brandText} style={{ flexShrink: 0 }} /> : null}
                 </button>
               );
             })

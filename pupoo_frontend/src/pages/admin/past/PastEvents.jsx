@@ -305,7 +305,7 @@ function SectionTitle({ children, extra }) {
   return (
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "22px 0 10px" }}>
       <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>{children}</span>
-      {extra ? <span style={{ fontSize: 12, color: ds.ink4 }}>{extra}</span> : null}
+      {extra ? <span style={{ fontSize: 12.5, color: ds.ink4 }}>{extra}</span> : null}
     </div>
   );
 }
@@ -321,7 +321,7 @@ function PastEventDetail({ ev, onClose }) {
     <Overlay onClose={onClose} width={960}>
       <div style={{ display: "flex", flexWrap: "wrap", minHeight: 520 }}>
         {/* 왼쪽: 포스터 */}
-        <div style={{ flex: "0 0 300px", maxWidth: "100%", minHeight: 400, position: "relative", background: "#0F0F10", borderRight: `1px solid ${ds.line}` }}>
+        <div style={{ flex: "0 0 300px", maxWidth: "100%", minHeight: 400, position: "relative", background: "#0E1114", borderRight: `1px solid ${ds.line}` }}>
           {hasPoster ? (
             <img
               src={ev.imageUrl}
@@ -342,13 +342,13 @@ function PastEventDetail({ ev, onClose }) {
         <div style={{ flex: "1 1 400px", minWidth: 0, display: "flex", flexDirection: "column", maxHeight: "88vh" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "16px 16px 0 24px" }}>
             <Tag tone="neutral">종료</Tag>
-            <span style={{ fontSize: 12, color: ds.ink4, fontFamily: "monospace" }}>{ev.id}</span>
+            <span style={{ fontSize: 12.5, color: ds.ink4, fontFamily: "monospace" }}>{ev.id}</span>
             <span style={{ flex: 1 }} />
             <IconButton icon={X} label="닫기" onClick={onClose} />
           </div>
 
           <div style={{ flex: 1, overflowY: "auto", padding: "10px 24px 20px" }}>
-            <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 600, color: ds.ink, lineHeight: 1.35, wordBreak: "keep-all" }}>{ev.name}</h3>
+            <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 700, color: ds.ink, lineHeight: 1.35, wordBreak: "keep-all" }}>{ev.name}</h3>
             {ev.description ? <p style={{ margin: "0 0 14px", fontSize: 14, color: ds.ink3, lineHeight: 1.6 }}>{ev.description}</p> : null}
 
             <InfoList
@@ -368,9 +368,9 @@ function PastEventDetail({ ev, onClose }) {
                 { label: "평균 혼잡도", value: pct(ev.avgCongestion) },
               ].map((m) => (
                 <div key={m.label} style={{ padding: "12px 14px", borderRadius: 10, background: ds.bg, border: `1px solid ${ds.line}` }}>
-                  <div style={{ fontSize: 12, color: ds.ink3 }}>{m.label}</div>
-                  <div style={{ marginTop: 6, fontSize: 18, fontWeight: 600, color: ds.ink }}>{m.value}</div>
-                  {m.sub ? <div style={{ marginTop: 2, fontSize: 12, color: ds.ink4 }}>{m.sub}</div> : null}
+                  <div style={{ fontSize: 12.5, color: ds.ink3 }}>{m.label}</div>
+                  <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700, color: ds.ink }}>{m.value}</div>
+                  {m.sub ? <div style={{ marginTop: 2, fontSize: 11.5, color: ds.ink4 }}>{m.sub}</div> : null}
                 </div>
               ))}
             </div>
@@ -405,7 +405,7 @@ function PastEventDetail({ ev, onClose }) {
                           <Star key={n} size={12} color={ds.amber} fill={n <= r.rating ? ds.amber : "none"} />
                         ))}
                       </span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink, ...ellipsis }}>{r.reviewTitle || "후기"}</span>
+                      <span style={{ fontSize: 13.5, fontWeight: 600, color: ds.ink, ...ellipsis }}>{r.reviewTitle || "후기"}</span>
                       <span style={{ marginLeft: "auto", fontSize: 12, color: ds.ink4, whiteSpace: "nowrap" }}>
                         {r.writerNickname} · {dot(r.createdAt)}
                       </span>
@@ -431,7 +431,7 @@ function PastEventDetail({ ev, onClose }) {
                     <YAxis tick={{ fontSize: 12, fill: ds.ink4 }} axisLine={false} tickLine={false} width={36} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
                     <Tooltip
                       cursor={{ stroke: ds.line }}
-                      contentStyle={{ background: "#2B2B2E", border: `1px solid ${ds.line}`, borderRadius: 8, fontSize: 13 }}
+                      contentStyle={{ background: "#2A3038", border: `1px solid ${ds.line}`, borderRadius: 8, fontSize: 13 }}
                       labelStyle={{ color: ds.ink }}
                       formatter={(v) => [`${v}%`, "혼잡도"]}
                     />

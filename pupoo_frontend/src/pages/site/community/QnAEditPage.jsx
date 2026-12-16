@@ -22,7 +22,7 @@ function ErrorBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#B91C1C",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -45,7 +45,7 @@ function InProgressBox() {
         padding: "12px 14px",
         fontSize: 13,
         color: "#1E40AF",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -69,7 +69,7 @@ function SuccessBox({ message }) {
         padding: "12px 14px",
         fontSize: 13,
         color: "#166534",
-        fontWeight: 600,
+        fontWeight: 700,
         display: "flex",
         alignItems: "center",
         gap: 8,
@@ -206,11 +206,11 @@ export default function QnAEditPage() {
               height: 44,
               padding: "0 18px",
               borderRadius: 10,
-              border: "1px solid #D3CABB",
+              border: "1px solid #cbd5e1",
               background: "#fff",
               fontSize: 14,
-              fontWeight: 600,
-              color: "#5E554A",
+              fontWeight: 700,
+              color: "#475569",
               cursor: "pointer",
             }}
           >
@@ -227,7 +227,7 @@ export default function QnAEditPage() {
               border: "none",
               background: "#1d4ed8",
               fontSize: 14,
-              fontWeight: 600,
+              fontWeight: 800,
               color: "#fff",
               cursor: isFormLocked || loading ? "not-allowed" : "pointer",
               opacity: isFormLocked || loading ? 0.6 : 1,
@@ -246,7 +246,7 @@ export default function QnAEditPage() {
         <SuccessBox message={successMessage} />
 
         {loading ? (
-          <div style={{ fontSize: 14, color: "#7B7266" }}>질문 정보를 불러오는 중입니다.</div>
+          <div style={{ fontSize: 14, color: "#64748b" }}>질문 정보를 불러오는 중입니다.</div>
         ) : (
           <div
             style={{
@@ -257,7 +257,7 @@ export default function QnAEditPage() {
             }}
           >
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>제목</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>제목</span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -267,17 +267,17 @@ export default function QnAEditPage() {
                 style={{
                   height: 46,
                   borderRadius: 10,
-                  border: "1px solid #D3CABB",
+                  border: "1px solid #cbd5e1",
                   padding: "0 14px",
                   fontSize: 14,
-                  color: "#1F1B16",
-                  background: isFormLocked ? "#EFE9DF" : "#fff",
+                  color: "#0f172a",
+                  background: isFormLocked ? "#f1f5f9" : "#fff",
                 }}
               />
             </label>
 
             <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#4A4239" }}>내용</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>내용</span>
               <CommunityContentTextarea
                 value={content}
                 onChange={setContent}

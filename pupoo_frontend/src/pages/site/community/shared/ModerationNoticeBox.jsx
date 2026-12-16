@@ -151,14 +151,14 @@ export default function ModerationNoticeBox({ moderation }) {
         <Icon size={18} color={color} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color, lineHeight: 1.45 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color, lineHeight: 1.45 }}>
           {title}
         </div>
         {message ? (
           <div
             style={{
               fontSize: 13,
-              color: "#4A4239",
+              color: "#374151",
               marginTop: 5,
               lineHeight: 1.6,
               wordBreak: "keep-all",
@@ -171,7 +171,7 @@ export default function ModerationNoticeBox({ moderation }) {
           <div
             style={{
               fontSize: 12,
-              color: "#7B7266",
+              color: "#6B7280",
               marginTop: 8,
               lineHeight: 1.6,
               wordBreak: "keep-all",
