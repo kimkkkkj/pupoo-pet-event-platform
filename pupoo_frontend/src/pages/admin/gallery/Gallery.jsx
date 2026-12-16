@@ -146,7 +146,7 @@ const styles = `
 @keyframes spin{to{transform:rotate(360deg)}}
 .gal-card2{transition:transform .18s,box-shadow .18s}
 .gal-card2:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
-.gal-tab{position:relative;padding:10px 20px;font-size:14px;font-weight:700;border:none;background:none;cursor:pointer;color:#94A3B8;transition:color .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.gal-tab{position:relative;padding:10px 20px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;color:#94A3B8;transition:color .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .gal-tab.active{color:${ds.brand}}
 .gal-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2.5px;background:${ds.brand};border-radius:2px 2px 0 0}
 `;
@@ -166,7 +166,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13.5,
+  fontSize: 13,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -288,7 +288,7 @@ function DetailModal({ item, onClose, onEdit, onDelete, eventMap }) {
             minWidth: 0,
             display: "flex",
             flexDirection: "column",
-            background: "#0E1114",
+            background: "#0F0F10",
             borderRight: `1px solid ${ds.line}`,
           }}
         >
@@ -402,7 +402,7 @@ function DetailModal({ item, onClose, onEdit, onDelete, eventMap }) {
               style={{
                 margin: "0 0 16px",
                 fontSize: 20,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: ds.ink,
                 lineHeight: 1.4,
                 wordBreak: "keep-all",
@@ -433,11 +433,11 @@ function DetailModal({ item, onClose, onEdit, onDelete, eventMap }) {
             />
 
             <div style={{ marginTop: 8, paddingTop: 14, borderTop: `1px solid ${ds.line}` }}>
-              <div style={{ fontSize: 13.5, color: ds.ink3, marginBottom: 8 }}>설명</div>
+              <div style={{ fontSize: 13, color: ds.ink3, marginBottom: 8 }}>설명</div>
               <p
                 style={{
                   margin: 0,
-                  fontSize: 14.5,
+                  fontSize: 14,
                   color: desc ? ds.ink : ds.ink4,
                   lineHeight: 1.7,
                   whiteSpace: "pre-wrap",
@@ -461,7 +461,7 @@ function DetailModal({ item, onClose, onEdit, onDelete, eventMap }) {
                       borderRadius: 999,
                       background: ds.lineSoft,
                       border: `1px solid ${ds.line}`,
-                      fontSize: 12.5,
+                      fontSize: 12,
                       color: ds.ink2,
                     }}
                   >
@@ -648,7 +648,7 @@ function FormModal({
     borderRadius: 8,
     border: "none",
     background: "#FFFFFF",
-    color: "#181C20",
+    color: "#141415",
     fontSize: 13,
     fontWeight: 600,
     fontFamily: ds.ff,
@@ -694,7 +694,7 @@ function FormModal({
             <span
               style={{
                 position: "absolute", left: 12, top: 12, padding: "3px 10px", borderRadius: 999,
-                background: "#181C20", color: "#fff", fontSize: 12, fontWeight: 600,
+                background: "#141415", color: "#fff", fontSize: 12, fontWeight: 600,
               }}
             >
               {shownIdx + 1} / {imageUrls.length}
@@ -723,7 +723,7 @@ function FormModal({
           <div className="adm-doc-cover-empty">
             <ImagePlus size={24} color={dragOver ? ds.brandText : ds.ink4} />
             <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink2 }}>사진을 추가하세요</div>
-            <div style={{ fontSize: 12.5, color: ds.ink4 }}>여러 장을 한 번에 끌어다 놓을 수 있어요 · 최대 10장, 장당 10MB 이하</div>
+            <div style={{ fontSize: 12, color: ds.ink4 }}>여러 장을 한 번에 끌어다 놓을 수 있어요 · 최대 10장, 장당 10MB 이하</div>
             <button type="button" style={{ ...coverBtn, marginTop: 6 }} onClick={() => fileRef.current?.click()}>
               <Upload size={14} /> 사진 올리기
             </button>
@@ -759,7 +759,7 @@ function FormModal({
                 <img src={resolveImgUrl(url)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               </button>
               {i === 0 && (
-                <span style={{ position: "absolute", left: 4, bottom: 4, padding: "1px 6px", borderRadius: 4, background: ds.brand, color: "#fff", fontSize: 10.5, fontWeight: 700 }}>
+                <span style={{ position: "absolute", left: 4, bottom: 4, padding: "1px 6px", borderRadius: 4, background: ds.brand, color: "#fff", fontSize: 10.5, fontWeight: 600 }}>
                   대표
                 </span>
               )}
@@ -808,7 +808,7 @@ function FormModal({
         </DocProp>
         <DocProp icon={CalendarDays} label="행사" required={!isEdit}>
           {isEdit ? (
-            <div style={{ minHeight: 36, display: "flex", alignItems: "center", paddingLeft: 10, fontSize: 14.5, color: ds.ink }}>
+            <div style={{ minHeight: 36, display: "flex", alignItems: "center", paddingLeft: 10, fontSize: 14, color: ds.ink }}>
               {eventName || "-"}
             </div>
           ) : (
@@ -835,7 +835,7 @@ function FormModal({
                 key={t}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 4, height: 26, padding: "0 6px 0 10px",
-                  borderRadius: 999, background: "#2A3038", color: ds.ink2, fontSize: 13,
+                  borderRadius: 999, background: "#2B2B2E", color: ds.ink2, fontSize: 13,
                 }}
               >
                 #{t}
@@ -952,7 +952,7 @@ function UserGalleryCard({ item, onClick, eventMap }) {
               background: "rgba(0,0,0,0.55)",
               color: "#fff",
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 600,
               padding: "3px 10px",
               borderRadius: 20,
             }}
@@ -1021,7 +1021,7 @@ function UserGalleryCard({ item, onClick, eventMap }) {
         </div>
         <p
           style={{
-            fontSize: 12.5,
+            fontSize: 12,
             color: ds.ink,
             lineHeight: 1.5,
             margin: "0 0 8px",
@@ -1170,7 +1170,7 @@ function SketchCard({ item, onClick, eventMap }) {
               background: "rgba(0,0,0,0.55)",
               color: "#fff",
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 600,
               padding: "3px 10px",
               borderRadius: 20,
             }}
@@ -1185,8 +1185,8 @@ function SketchCard({ item, onClick, eventMap }) {
         </Pill>
         <h4
           style={{
-            fontSize: 14.5,
-            fontWeight: 700,
+            fontSize: 14,
+            fontWeight: 600,
             color: ds.ink,
             margin: "8px 0 4px",
             overflow: "hidden",
@@ -1199,7 +1199,7 @@ function SketchCard({ item, onClick, eventMap }) {
         </h4>
         <p
           style={{
-            fontSize: 12.5,
+            fontSize: 12,
             color: ds.ink3,
             lineHeight: 1.5,
             margin: "0 0 10px",
@@ -1437,7 +1437,7 @@ export default function Gallery() {
               <h3
                 style={{
                   fontSize: 14,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -1454,8 +1454,8 @@ export default function Gallery() {
               {hasSelected && (
                 <span
                   style={{
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     color: ds.brand,
                     background: `${ds.brand}0C`,
                     padding: "4px 10px",
@@ -1500,7 +1500,7 @@ export default function Gallery() {
                     padding: "0 12px 0 30px",
                     borderRadius: 7,
                     border: `1px solid ${ds.line}`,
-                    fontSize: 12.5,
+                    fontSize: 12,
                     fontFamily: ds.ff,
                     color: ds.ink,
                     outline: "none",
@@ -1549,8 +1549,8 @@ export default function Gallery() {
                   border: "none",
                   background: ds.brand,
                   color: "#fff",
-                  fontSize: 12.5,
-                  fontWeight: 700,
+                  fontSize: 12,
+                  fontWeight: 600,
                   cursor: "pointer",
                   fontFamily: ds.ff,
                   justifyContent: "center",
@@ -1707,8 +1707,8 @@ export default function Gallery() {
                   alignItems: "center",
                   justifyContent: "center",
                   padding: "0 14px",
-                  fontSize: 12.5,
-                  fontWeight: 700,
+                  fontSize: 12,
+                  fontWeight: 600,
                   color: ds.ink,
                 }}
               >
@@ -1726,8 +1726,8 @@ export default function Gallery() {
                     border: page === i + 1 ? "none" : `1px solid ${ds.line}`,
                     background: page === i + 1 ? ds.brand : ds.card,
                     color: page === i + 1 ? "#fff" : ds.ink4,
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     cursor: "pointer",
                     fontFamily: ds.ff,
                   }}

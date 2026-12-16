@@ -7,30 +7,31 @@ import { useChatBot } from "./useChatBot";
 
 // 사용자 사이트 챗봇(SiteChatBot)과 같은 구조로, 관리자 색(차콜 + 블루)만 다르게 입힌다.
 const chatStyles = `
-  .acb { --bg: #1B2025; --soft: #242A31; --line: rgba(255,255,255,.08); --ink: ${ds.ink}; --sub: ${ds.ink3}; --mute: ${ds.ink4};
+  .acb { --bg: ${ds.card}; --soft: ${ds.raised}; --line: rgba(255,255,255,.08); --ink: ${ds.ink}; --sub: ${ds.ink3}; --mute: ${ds.ink4};
          --brand: ${ds.brand}; --brand-text: ${ds.brandText}; --brand-soft: ${ds.brandSoft};
          font-family: ${ds.ff}; }
   .acb * { box-sizing: border-box; }
 
   .acb-fab { position: fixed; z-index: 10000; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 6px;
-             border: 1px solid var(--line); border-radius: 999px; background: #232931; color: var(--ink); cursor: pointer; font-family: inherit;
-             box-shadow: 0 12px 32px rgba(0,0,0,.4); transition: transform .18s, border-color .18s; }
-  .acb-fab:hover { transform: translateY(-2px); border-color: rgba(4,89,247,.6); }
+             border: 1px solid var(--line); border-radius: 999px; background: ${ds.raised}; color: var(--ink); cursor: pointer; font-family: inherit;
+             box-shadow: 0 8px 24px rgba(0,0,0,.32); transition: border-color 150ms ${ds.ease}, background-color 150ms ${ds.ease}; }
+  .acb-fab:hover { background: #2B2B2E; border-color: rgba(237,237,237,.16); }
+  .acb-fab:focus-visible { outline: 2px solid ${ds.brandText}; outline-offset: 2px; }
   body[data-admin-form-open] .acb-fab { display: none; }
   .acb-face { position: relative; border-radius: 50%; background: var(--brand); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .acb-face > div { width: 124%; height: 124%; }
   .acb-fab-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-  .acb-fab-title { font-size: 15px; font-weight: 700; }
+  .acb-fab-title { font-size: 15px; font-weight: 600; }
   .acb-fab-sub { margin-top: 2px; font-size: 12px; color: var(--sub); }
-  .acb-badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-text); font-size: 11.5px; font-weight: 700; }
+  .acb-badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-text); font-size: 12px; font-weight: 600; }
 
   .acb-panel { position: fixed; z-index: 10001; display: flex; flex-direction: column; border-radius: 20px; background: var(--bg); overflow: hidden;
                border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0,0,0,.5); animation: acb-pop .25s ease-out; }
   @keyframes acb-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 
   .acb-head { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; border-bottom: 1px solid var(--line); }
-  .acb-head-title { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; color: var(--ink); }
-  .acb-head-sub { margin-top: 3px; font-size: 12.5px; color: var(--sub); white-space: nowrap; }
+  .acb-head-title { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .acb-head-sub { margin-top: 3px; font-size: 12px; color: var(--sub); white-space: nowrap; }
   .acb-icon { width: 34px; height: 34px; border: none; border-radius: 9px; background: none; color: var(--sub); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .acb-icon:hover, .acb-icon.on { background: var(--soft); color: var(--ink); }
 
@@ -38,15 +39,15 @@ const chatStyles = `
   .acb-body::-webkit-scrollbar { width: 5px; }
   .acb-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 3px; }
 
-  .acb-hello h3 { margin: 4px 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+  .acb-hello h3 { margin: 4px 0 6px; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.35; word-break: keep-all; }
   .acb-hello p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sub); word-break: keep-all; }
   .acb-sec { margin: 22px 2px 10px; font-size: 13px; font-weight: 600; color: var(--mute); }
   .acb-qs { display: flex; flex-direction: column; gap: 8px; }
   .acb-q { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: transparent;
            font-family: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
-  .acb-q:hover { border-color: rgba(4,89,247,.55); background: var(--brand-soft); }
+  .acb-q:hover { border-color: rgba(237,237,237,.16); background: var(--soft); }
   .acb-q b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
-  .acb-q small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+  .acb-q small { display: block; margin-top: 3px; font-size: 12px; color: var(--sub); line-height: 1.5; }
   .acb-q svg { color: var(--mute); flex-shrink: 0; }
 
   .acb-msg { display: flex; margin-bottom: 16px; animation: acb-in .22s ease-out; }
@@ -54,14 +55,14 @@ const chatStyles = `
   .acb-msg.me { justify-content: flex-end; }
   .acb-col { width: 100%; display: flex; flex-direction: column; gap: 8px; }
   .acb-msg.me .acb-col { width: auto; max-width: 82%; align-items: flex-end; }
-  .acb-text { padding: 2px 2px 0; font-size: 14.5px; line-height: 1.7; color: var(--ink); white-space: pre-line; word-break: keep-all; }
+  .acb-text { padding: 2px 2px 0; font-size: 14px; line-height: 1.7; color: var(--ink); white-space: pre-line; word-break: keep-all; }
   .acb-msg.me .acb-text { padding: 10px 14px; border-radius: 18px; background: var(--soft); }
-  .acb-time { font-size: 11.5px; color: var(--mute); }
+  .acb-time { font-size: 12px; color: var(--mute); }
 
   .acb-card { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
-  .acb-card-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-  .acb-card-text { font-size: 13.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
-  .acb-card-note { font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .acb-card-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .acb-card-text { font-size: 13px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+  .acb-card-note { font-size: 12px; line-height: 1.55; color: var(--sub); }
   .acb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .acb-item { padding: 10px; border-radius: 10px; background: var(--bg); }
   .acb-item small { display: block; font-size: 12px; color: var(--sub); margin-bottom: 3px; }
@@ -71,7 +72,7 @@ const chatStyles = `
   .acb-chip { display: inline-flex; align-items: center; gap: 3px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
               font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .acb-chip:hover { border-color: rgba(4,89,247,.55); color: var(--brand-text); }
-  .acb-confirm { width: 100%; height: 40px; margin-top: 10px; border: none; border-radius: 10px; background: var(--brand); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .acb-confirm { width: 100%; height: 40px; margin-top: 10px; border: none; border-radius: 10px; background: var(--brand); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .acb-confirm:disabled { opacity: .55; cursor: default; }
 
   .acb-typing { display: inline-flex; gap: 4px; padding: 10px 2px; }
@@ -83,7 +84,7 @@ const chatStyles = `
   .acb-foot { padding: 8px 14px 10px; }
   .acb-input { display: flex; align-items: flex-end; gap: 8px; padding: 5px 5px 5px 18px; border-radius: 24px; border: 1px solid var(--line); background: var(--soft); transition: border-color .15s; }
   .acb-input:focus-within { border-color: rgba(4,89,247,.6); }
-  .acb-input textarea { flex: 1; min-width: 0; max-height: 110px; padding: 9px 0; border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  .acb-input textarea { flex: 1; min-width: 0; max-height: 110px; padding: 9px 0; border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 14px; line-height: 1.5; color: var(--ink); }
   .acb-input textarea::placeholder { color: var(--mute); }
   .acb-send { width: 38px; height: 38px; border: none; border-radius: 50%; background: var(--brand); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .acb-send:disabled { background: rgba(255,255,255,.08); color: var(--mute); cursor: default; }

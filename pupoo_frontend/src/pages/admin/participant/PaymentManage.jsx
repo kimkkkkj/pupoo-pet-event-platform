@@ -403,7 +403,7 @@ export default function PaymentManage({ subTab = "all" }) {
               <h2
                 style={{
                   fontSize: 17,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -433,7 +433,7 @@ export default function PaymentManage({ subTab = "all" }) {
                   <span
                     style={{
                       fontSize: 12,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: ds.amber,
                       background: ds.amberSoft,
                       padding: "2px 8px",
@@ -587,7 +587,7 @@ export default function PaymentManage({ subTab = "all" }) {
                   background: ds.redSoft,
                   color: ds.red,
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: "pointer",
                   fontFamily: ds.ff,
                   display: "flex",
@@ -648,10 +648,10 @@ export default function PaymentManage({ subTab = "all" }) {
                         <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                           <Checkbox checked={isChecked} onChange={() => toggleOne(p.paymentId)} />
                           <div style={{ minWidth: 0, flex: 1 }}>
-                            <div style={{ fontWeight: 700, fontSize: 13.5, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word", lineHeight: 1.45 }}>
+                            <div style={{ fontWeight: 600, fontSize: 13, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word", lineHeight: 1.45 }}>
                               {p.eventTitle || selectedEvent.title || "행사 결제"}
                             </div>
-                            <div style={{ fontSize: 12.5, color: ds.ink4, marginTop: 4 }}>
+                            <div style={{ fontSize: 12, color: ds.ink4, marginTop: 4 }}>
                               {p.orderNo || `#${p.paymentId}`}
                             </div>
                           </div>
@@ -661,7 +661,7 @@ export default function PaymentManage({ subTab = "all" }) {
                               alignItems: "center",
                               gap: 4,
                               fontSize: 12,
-                              fontWeight: 700,
+                              fontWeight: 600,
                               padding: "3px 10px",
                               borderRadius: 99,
                               background: ps.bg,
@@ -676,29 +676,29 @@ export default function PaymentManage({ subTab = "all" }) {
 
                         <div style={{ display: "grid", gap: 8 }}>
                           <div style={{ display: "grid", gap: 4 }}>
-                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>결제자</span>
-                            <span style={{ fontSize: 12.5, color: ds.ink, fontWeight: 600, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>결제자</span>
+                            <span style={{ fontSize: 12, color: ds.ink, fontWeight: 600, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                               {p.buyerName || p.nickname || "-"}
                             </span>
-                            <span style={{ fontSize: 12.5, color: ds.ink4, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                            <span style={{ fontSize: 12, color: ds.ink4, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                               {p.buyerEmail || p.email || ""}
                             </span>
                           </div>
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
                             <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
-                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>결제 수단</span>
-                              <span style={{ fontSize: 12.5, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>결제 수단</span>
+                              <span style={{ fontSize: 12, color: ds.ink3, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                 {METHOD_LABEL[p.paymentMethod] || p.paymentMethod || "-"}
                               </span>
                             </div>
                             <div style={{ display: "grid", gap: 4, minWidth: 0 }}>
-                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>금액</span>
-                              <span style={{ fontSize: 12.5, color: ds.ink, fontWeight: 700 }}>{fmtAmount(p.amount)}</span>
+                              <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>금액</span>
+                              <span style={{ fontSize: 12, color: ds.ink, fontWeight: 600 }}>{fmtAmount(p.amount)}</span>
                             </div>
                           </div>
                           <div style={{ display: "grid", gap: 4 }}>
-                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>결제일</span>
-                            <span style={{ fontSize: 12.5, color: ds.ink3 }}>{fmtDateTime(p.requestedAt || p.createdAt)}</span>
+                            <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>결제일</span>
+                            <span style={{ fontSize: 12, color: ds.ink3 }}>{fmtDateTime(p.requestedAt || p.createdAt)}</span>
                           </div>
                         </div>
                       </div>
@@ -715,7 +715,7 @@ export default function PaymentManage({ subTab = "all" }) {
                   minWidth: isCompact ? 760 : "100%",
                   padding: "10px 16px",
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink4,
                   borderBottom: `1px solid ${ds.line}`,
                   background: ds.bg,
@@ -788,11 +788,11 @@ export default function PaymentManage({ subTab = "all" }) {
                         {p.buyerEmail || p.email || ""}
                       </div>
                     </div>
-                    <span style={{ fontSize: 12.5 }}>
+                    <span style={{ fontSize: 12 }}>
                       {METHOD_LABEL[p.paymentMethod] || p.paymentMethod || "-"}
                     </span>
                     <span
-                      style={{ fontWeight: 700, fontSize: 13, color: ds.ink }}
+                      style={{ fontWeight: 600, fontSize: 13, color: ds.ink }}
                     >
                       {fmtAmount(p.amount)}
                     </span>
@@ -806,7 +806,7 @@ export default function PaymentManage({ subTab = "all" }) {
                           alignItems: "center",
                           gap: 4,
                           fontSize: 12,
-                          fontWeight: 700,
+                          fontWeight: 600,
                           padding: "3px 10px",
                           borderRadius: 99,
                           background: ps.bg,
@@ -865,7 +865,7 @@ export default function PaymentManage({ subTab = "all" }) {
               <h3
                 style={{
                   fontSize: 17,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -902,7 +902,7 @@ export default function PaymentManage({ subTab = "all" }) {
                     borderRadius: 99,
                     background: ps.bg,
                     color: ps.c,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     fontSize: 13,
                     marginBottom: 20,
                   }}
@@ -1002,7 +1002,7 @@ export default function PaymentManage({ subTab = "all" }) {
                       border: "1px solid #FDE68A",
                       borderRadius: 10,
                       padding: "12px 16px",
-                      fontSize: 12.5,
+                      fontSize: 12,
                       color: ds.amber,
                       display: "flex",
                       alignItems: "center",
@@ -1031,7 +1031,7 @@ export default function PaymentManage({ subTab = "all" }) {
                       background: ds.redSoft,
                       color: ds.red,
                       fontSize: 14,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       cursor: "pointer",
                       fontFamily: ds.ff,
                       display: "flex",
@@ -1078,7 +1078,7 @@ export default function PaymentManage({ subTab = "all" }) {
               <h3
                 style={{
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -1088,7 +1088,7 @@ export default function PaymentManage({ subTab = "all" }) {
             </div>
             <p
               style={{
-                fontSize: 13.5,
+                fontSize: 13,
                 color: ds.ink3,
                 lineHeight: 1.6,
                 margin: "0 0 8px",
@@ -1099,7 +1099,7 @@ export default function PaymentManage({ subTab = "all" }) {
             <p
               style={{
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: ds.ink,
                 margin: "0 0 8px",
               }}
@@ -1143,7 +1143,7 @@ export default function PaymentManage({ subTab = "all" }) {
                   background: ds.red,
                   color: "#fff",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: "pointer",
                   fontFamily: ds.ff,
                   width: isMobile ? "100%" : "auto",
@@ -1185,7 +1185,7 @@ export default function PaymentManage({ subTab = "all" }) {
               <h3
                 style={{
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -1195,7 +1195,7 @@ export default function PaymentManage({ subTab = "all" }) {
             </div>
             <p
               style={{
-                fontSize: 13.5,
+                fontSize: 13,
                 color: ds.ink3,
                 lineHeight: 1.6,
                 margin: "0 0 8px",
@@ -1241,7 +1241,7 @@ export default function PaymentManage({ subTab = "all" }) {
                   background: ds.red,
                   color: "#fff",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: "pointer",
                   fontFamily: ds.ff,
                   width: isMobile ? "100%" : "auto",

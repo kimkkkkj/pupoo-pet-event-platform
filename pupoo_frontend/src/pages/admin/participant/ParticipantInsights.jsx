@@ -96,14 +96,14 @@ function EventCard({ event, onSelect }) {
       </div>
       <div style={{ padding: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "flex-start" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: ds.ink, lineHeight: 1.4 }}>
+          <div style={{ fontSize: 16, fontWeight: 600, color: ds.ink, lineHeight: 1.4 }}>
             {event.eventName || event.name}
           </div>
           <Pill color={badge.c} bg={badge.bg}>
             {badge.l}
           </Pill>
         </div>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10, color: ds.ink4, fontSize: 12.5 }}>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10, color: ds.ink4, fontSize: 12 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
             <CalendarDays size={12} />
             {event.date || formatDateTime(event.startAt)}
@@ -133,7 +133,7 @@ function SectionCard({ title, children }) {
           padding: "14px 18px",
           borderBottom: `1px solid ${ds.line}`,
           fontSize: 14,
-          fontWeight: 700,
+          fontWeight: 600,
           color: ds.ink,
         }}
       >
@@ -237,7 +237,7 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
     return (
       <div>
         <div style={{ marginBottom: 18 }}>
-          <div style={{ fontSize: 18, fontWeight: 700, color: ds.ink }}>{meta.title}</div>
+          <div style={{ fontSize: 18, fontWeight: 600, color: ds.ink }}>{meta.title}</div>
           <div style={{ marginTop: 6, fontSize: 13, color: ds.ink4 }}>{meta.description}</div>
         </div>
 
@@ -284,8 +284,8 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
           border: `1px solid ${ds.line}`,
           background: ds.card,
           color: ds.ink3,
-          fontSize: 12.5,
-          fontWeight: 700,
+          fontSize: 12,
+          fontWeight: 600,
           cursor: "pointer",
           fontFamily: ds.ff,
         }}
@@ -296,7 +296,7 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
 
       <div style={{ marginBottom: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <div style={{ fontSize: 18, fontWeight: 700, color: ds.ink }}>
+          <div style={{ fontSize: 18, fontWeight: 600, color: ds.ink }}>
             {selectedEvent.eventName || selectedEvent.name}
           </div>
           <Pill
@@ -306,7 +306,7 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
             {(statusMap[selectedEvent.status] || statusMap.pending).l}
           </Pill>
         </div>
-        <div style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap", color: ds.ink4, fontSize: 12.5 }}>
+        <div style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap", color: ds.ink4, fontSize: 12 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
             <CalendarDays size={12} />
             {selectedEvent.date || formatDateTime(selectedEvent.startAt)}
@@ -349,8 +349,8 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                       key={label}
                       style={{
                         padding: "10px 14px",
-                        fontSize: 12.5,
-                        fontWeight: 700,
+                        fontSize: 12,
+                        fontWeight: 600,
                         color: ds.ink4,
                         textAlign: "left",
                       }}
@@ -363,9 +363,9 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
               <tbody>
                 {logs.map((log) => (
                   <tr key={log.logId} style={{ borderBottom: `1px solid ${ds.lineSoft}` }}>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink4 }}>{log.logId}</td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink }}>{log.qrId}</td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink }}>{log.boothName || "-"}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink4 }}>{log.logId}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink }}>{log.qrId}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink }}>{log.boothName || "-"}</td>
                     <td style={{ padding: "10px 14px" }}>
                       <Pill
                         color={log.checkType === "CHECKOUT" ? ds.red : ds.brandText}
@@ -374,7 +374,7 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                         {log.checkType}
                       </Pill>
                     </td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>
                       {formatDateTime(log.checkedAt)}
                     </td>
                   </tr>
@@ -396,8 +396,8 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                       key={label}
                       style={{
                         padding: "10px 14px",
-                        fontSize: 12.5,
-                        fontWeight: 700,
+                        fontSize: 12,
+                        fontWeight: 600,
                         color: ds.ink4,
                         textAlign: "left",
                       }}
@@ -410,16 +410,16 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
               <tbody>
                 {programs.map((program) => (
                   <tr key={program.programId} style={{ borderBottom: `1px solid ${ds.lineSoft}` }}>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink, fontWeight: 700 }}>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink, fontWeight: 600 }}>
                       {program.programTitle}
                     </td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>
                       {program.boothName || "-"}
                     </td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.appliedCount}</td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.approvedCount}</td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.checkedInCount}</td>
-                    <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.waitingCount}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.appliedCount}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.approvedCount}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.checkedInCount}</td>
+                    <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.waitingCount}</td>
                     <td style={{ padding: "10px 14px" }}>
                       <Pill
                         color={program.ended ? ds.red : program.started ? ds.green : ds.amber}
@@ -450,8 +450,8 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                   ["최종 갱신", formatDateTime(summary?.latestUpdatedAt)],
                 ].map(([label, value]) => (
                   <tr key={label} style={{ borderBottom: `1px solid ${ds.lineSoft}` }}>
-                    <td style={{ padding: "12px 14px", fontSize: 12.5, color: ds.ink4, width: "32%" }}>{label}</td>
-                    <td style={{ padding: "12px 14px", fontSize: 13, color: ds.ink, fontWeight: 700 }}>{value}</td>
+                    <td style={{ padding: "12px 14px", fontSize: 12, color: ds.ink4, width: "32%" }}>{label}</td>
+                    <td style={{ padding: "12px 14px", fontSize: 13, color: ds.ink, fontWeight: 600 }}>{value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -470,8 +470,8 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                         key={label}
                         style={{
                           padding: "10px 14px",
-                          fontSize: 12.5,
-                          fontWeight: 700,
+                          fontSize: 12,
+                          fontWeight: 600,
                           color: ds.ink4,
                           textAlign: "left",
                         }}
@@ -484,15 +484,15 @@ export default function ParticipantInsights({ mode = "checkin", initialEventId =
                 <tbody>
                   {programs.map((program) => (
                     <tr key={program.programId} style={{ borderBottom: `1px solid ${ds.lineSoft}` }}>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink, fontWeight: 700 }}>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink, fontWeight: 600 }}>
                         {program.programTitle}
                       </td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.category}</td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.boothName || "-"}</td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.appliedCount}</td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.approvedCount}</td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.checkedInCount}</td>
-                      <td style={{ padding: "10px 14px", fontSize: 12.5, color: ds.ink3 }}>{program.waitingCount}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.category}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.boothName || "-"}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.appliedCount}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.approvedCount}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.checkedInCount}</td>
+                      <td style={{ padding: "10px 14px", fontSize: 12, color: ds.ink3 }}>{program.waitingCount}</td>
                     </tr>
                   ))}
                 </tbody>

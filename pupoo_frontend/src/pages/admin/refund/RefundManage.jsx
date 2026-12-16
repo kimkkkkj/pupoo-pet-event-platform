@@ -47,7 +47,7 @@ const input = {
   background: ds.bg,
   color: ds.ink,
   padding: "0 14px",
-  fontSize: 13.5,
+  fontSize: 13,
   fontFamily: ds.ff,
   outline: "none",
 };
@@ -77,7 +77,7 @@ const detailButton = {
   background: "none",
   color: ds.ink3,
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   fontFamily: ds.ff,
   cursor: "pointer",
 };
@@ -137,7 +137,7 @@ function Badge({ value }) {
         background: meta.bg,
         color: meta.color,
         fontSize: 12,
-        fontWeight: 700,
+        fontWeight: 600,
       }}
     >
       {meta.label}
@@ -351,10 +351,10 @@ export default function RefundManage() {
             <div style={{ fontSize: 15, color: ds.ink2 }}>
               환불 <b style={{ color: ds.ink }}>{refundPage.totalElements}</b>건
               {pageStats.approved > 0 ? (
-                <span style={{ marginLeft: 8, fontSize: 13.5, color: ds.brandText }}>실행 대기 {pageStats.approved}건</span>
+                <span style={{ marginLeft: 8, fontSize: 13, color: ds.brandText }}>실행 대기 {pageStats.approved}건</span>
               ) : null}
             </div>
-            <div style={{ marginTop: 4, fontSize: 12.5, color: ds.ink4 }}>
+            <div style={{ marginTop: 4, fontSize: 12, color: ds.ink4 }}>
               행사 시작 전 환불은 자동 완료되고, 시작 후 환불은 승인 후 실행해야 처리됩니다.
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function RefundManage() {
         </div>
 
         {error ? (
-          <div style={{ padding: 18, color: ds.red, fontSize: 13, fontWeight: 700 }}>{error}</div>
+          <div style={{ padding: 18, color: ds.red, fontSize: 13, fontWeight: 600 }}>{error}</div>
         ) : null}
 
         {loading ? (
@@ -417,31 +417,31 @@ export default function RefundManage() {
                       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
                         <div style={{ minWidth: 0 }}>
                           <div><Badge value={item.status} /></div>
-                          <div style={{ fontSize: 12.5, color: ds.ink4, marginTop: 6 }}>환불 ID #{item.refundId}</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, marginTop: 6 }}>환불 ID #{item.refundId}</div>
                         </div>
                         <div style={{ fontSize: 12, color: ds.ink3, textAlign: "right" }}>
                           {fmtDateTime(item.requestedAt)}
                         </div>
                       </div>
                       <div style={{ display: "grid", gap: 6 }}>
-                        <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>행사</span>
-                        <div style={{ fontSize: 13, color: ds.ink, fontWeight: 700, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word", lineHeight: 1.45 }}>
+                        <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>행사</span>
+                        <div style={{ fontSize: 13, color: ds.ink, fontWeight: 600, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word", lineHeight: 1.45 }}>
                           {item.eventTitle || "행사 정보 없음"}
                         </div>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
                         <div style={{ display: "grid", gap: 4 }}>
-                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>결제 ID</span>
-                          <span style={{ fontSize: 12.5, color: ds.ink }}>#{item.paymentId}</span>
+                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>결제 ID</span>
+                          <span style={{ fontSize: 12, color: ds.ink }}>#{item.paymentId}</span>
                         </div>
                         <div style={{ display: "grid", gap: 4 }}>
-                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신청 ID</span>
-                          <span style={{ fontSize: 12.5, color: ds.ink }}>{item.eventApplyId ? `#${item.eventApplyId}` : "-"}</span>
+                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신청 ID</span>
+                          <span style={{ fontSize: 12, color: ds.ink }}>{item.eventApplyId ? `#${item.eventApplyId}` : "-"}</span>
                         </div>
                       </div>
                       <div style={{ display: "grid", gap: 4 }}>
-                        <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>환불 금액</span>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: ds.ink }}>{fmtAmount(item.refundAmount)}</span>
+                        <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>환불 금액</span>
+                        <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>{fmtAmount(item.refundAmount)}</span>
                       </div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         <button type="button" onClick={() => setSelectedId(item.refundId)} style={{ ...detailButton, width: "100%", justifyContent: "center" }}>
@@ -510,7 +510,7 @@ export default function RefundManage() {
                           borderBottom: `1px solid ${ds.line}`,
                           textAlign: "left",
                           fontSize: 12,
-                          fontWeight: 700,
+                          fontWeight: 600,
                           color: ds.ink3,
                           whiteSpace: "nowrap",
                         }}
@@ -543,7 +543,7 @@ export default function RefundManage() {
                                 gap: 6,
                                 color: item.eventId ? ds.brand : ds.ink4,
                                 fontSize: 13,
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 cursor: item.eventId ? "pointer" : "default",
                                 textAlign: "left",
                               }}
@@ -551,14 +551,14 @@ export default function RefundManage() {
                               <span>{item.eventTitle || "행사 정보 없음"}</span>
                               {item.eventId ? <ExternalLink size={13} /> : null}
                             </button>
-                            <span style={{ fontSize: 12.5, color: ds.ink4 }}>환불 ID #{item.refundId}</span>
+                            <span style={{ fontSize: 12, color: ds.ink4 }}>환불 ID #{item.refundId}</span>
                           </div>
                         </td>
                         <td style={{ padding: "14px", fontSize: 13, color: ds.ink }}>#{item.paymentId}</td>
                         <td style={{ padding: "14px", fontSize: 13, color: ds.ink }}>
                           {item.eventApplyId ? `#${item.eventApplyId}` : "-"}
                         </td>
-                        <td style={{ padding: "14px", fontSize: 13, fontWeight: 700, color: ds.ink }}>
+                        <td style={{ padding: "14px", fontSize: 13, fontWeight: 600, color: ds.ink }}>
                           {fmtAmount(item.refundAmount)}
                         </td>
                         <td style={{ padding: "14px", fontSize: 13, color: ds.ink3 }}>
@@ -752,7 +752,7 @@ export default function RefundManage() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: ds.ink }}>환불 상세</div>
+                  <div style={{ fontSize: 18, fontWeight: 600, color: ds.ink }}>환불 상세</div>
                   <div style={{ marginTop: 4, fontSize: 12, color: ds.ink4 }}>환불 ID #{selectedId}</div>
                 </div>
                 <button type="button" onClick={() => setSelectedId(null)} style={{ ...buttonBase, width: 36, padding: 0 }}>
@@ -767,7 +767,7 @@ export default function RefundManage() {
                     환불 상세를 불러오는 중입니다.
                   </div>
                 ) : detailError ? (
-                  <div style={{ color: ds.red, fontSize: 13, fontWeight: 700 }}>{detailError}</div>
+                  <div style={{ color: ds.red, fontSize: 13, fontWeight: 600 }}>{detailError}</div>
                 ) : active ? (
                   <>
                     <div
@@ -778,14 +778,14 @@ export default function RefundManage() {
                       }}
                     >
                       <div style={{ ...panel, padding: 14 }}>
-                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>상태</div>
+                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>상태</div>
                         <div style={{ marginTop: 8 }}>
                           <Badge value={active.status} />
                         </div>
                       </div>
                       <div style={{ ...panel, padding: 14 }}>
-                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>환불 금액</div>
-                        <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700, color: ds.ink }}>
+                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>환불 금액</div>
+                        <div style={{ marginTop: 8, fontSize: 18, fontWeight: 600, color: ds.ink }}>
                           {fmtAmount(active.refundAmount)}
                         </div>
                       </div>
@@ -793,9 +793,9 @@ export default function RefundManage() {
 
                     <div style={{ ...panel, padding: 16, display: "grid", gap: 12 }}>
                       <div>
-                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>행사</div>
+                        <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>행사</div>
                         <div style={{ marginTop: 6, display: "flex", alignItems: isMobile ? "flex-start" : "center", gap: 8, flexWrap: "wrap" }}>
-                          <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+                          <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
                             {active.eventTitle || "행사 정보 없음"}
                           </span>
                           {active.eventId ? (
@@ -810,7 +810,7 @@ export default function RefundManage() {
                                 alignItems: "center",
                                 gap: 4,
                                 fontSize: 12,
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 cursor: "pointer",
                                 padding: 0,
                               }}
@@ -823,28 +823,28 @@ export default function RefundManage() {
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 12 }}>
                         <div>
-                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>결제 ID</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>결제 ID</div>
                           <div style={{ marginTop: 6, fontSize: 14, color: ds.ink }}>#{active.paymentId}</div>
                         </div>
                         <div>
-                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신청 ID</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신청 ID</div>
                           <div style={{ marginTop: 6, fontSize: 14, color: ds.ink }}>
                             {active.eventApplyId ? `#${active.eventApplyId}` : "-"}
                           </div>
                         </div>
                         <div>
-                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>요청일</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>요청일</div>
                           <div style={{ marginTop: 6, fontSize: 14, color: ds.ink }}>{fmtDateTime(active.requestedAt)}</div>
                         </div>
                         <div>
-                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>완료일</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>완료일</div>
                           <div style={{ marginTop: 6, fontSize: 14, color: ds.ink }}>{fmtDateTime(active.completedAt)}</div>
                         </div>
                       </div>
                     </div>
 
                     <div style={{ ...panel, padding: 16 }}>
-                      <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>환불 사유</div>
+                      <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>환불 사유</div>
                       <div
                         style={{
                           marginTop: 8,

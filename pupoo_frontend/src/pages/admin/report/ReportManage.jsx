@@ -61,7 +61,7 @@ const input = {
   background: ds.bg,
   color: ds.ink,
   padding: "0 14px",
-  fontSize: 13.5,
+  fontSize: 13,
   fontFamily: ds.ff,
   outline: "none",
 };
@@ -71,7 +71,7 @@ const actionButton = {
   padding: "0 12px",
   borderRadius: 10,
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   cursor: "pointer",
   display: "inline-flex",
   alignItems: "center",
@@ -90,7 +90,7 @@ const detailButton = {
   background: "none",
   color: ds.ink3,
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   cursor: "pointer",
 };
 
@@ -114,7 +114,7 @@ function badge(meta, fallback) {
         background: resolved.bg,
         color: resolved.color,
         fontSize: 12,
-        fontWeight: 700,
+        fontWeight: 600,
       }}
     >
       {resolved.label}
@@ -432,7 +432,7 @@ export default function ReportManage() {
                       <div key={report.reportId} style={{ background: ds.card, borderRadius: 12, border: `1px solid ${ds.line}`, padding: 14, display: "grid", gap: 10 }}>
                         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: 13, color: ds.ink4, fontWeight: 700 }}>신고 #{report.reportId}</div>
+                            <div style={{ fontSize: 13, color: ds.ink4, fontWeight: 600 }}>신고 #{report.reportId}</div>
                             <div style={{ marginTop: 6 }}>{badge(statusMeta[report.status], report.status)}</div>
                           </div>
                           <div style={{ fontSize: 12, color: ds.ink4, flexShrink: 0 }}>{fmt(report.createdAt)}</div>
@@ -443,19 +443,19 @@ export default function ReportManage() {
                             <span style={{ fontSize: 12, color: ds.ink3 }}>#{report.targetId}</span>
                             <span style={{ fontSize: 12, color: ds.ink4 }}>현재 상태 {targetStatusLabel}</span>
                           </div>
-                          <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 700, lineHeight: 1.45, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                          <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 600, lineHeight: 1.45, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                             {targetTitle}
                           </div>
                         </div>
                         <div style={{ display: "grid", gap: 4 }}>
-                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신고자 / 사유</span>
-                          <div style={{ fontSize: 12.5, color: ds.inkW, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신고자 / 사유</span>
+                          <div style={{ fontSize: 12, color: ds.inkW, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                             #{report.reporterUserId} · {report.reasonLabel || report.reasonCode || "-"}
                           </div>
                         </div>
                         <div style={{ display: "grid", gap: 4 }}>
-                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신고 수</span>
-                          <div style={{ fontSize: 12.5, color: ds.ink3 }}>{report.totalReportCount}건 · 대기 {report.pendingReportCount}건</div>
+                          <span style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신고 수</span>
+                          <div style={{ fontSize: 12, color: ds.ink3 }}>{report.totalReportCount}건 · 대기 {report.pendingReportCount}건</div>
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                           <button type="button" onClick={() => openDetailModal(report)} style={{ ...detailButton, width: "100%" }}>
@@ -483,7 +483,7 @@ export default function ReportManage() {
                               </button>
                             </>
                           ) : (
-                            <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 700 }}>처리 완료</span>
+                            <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 600 }}>처리 완료</span>
                           )}
                         </div>
                       </div>
@@ -529,7 +529,7 @@ export default function ReportManage() {
 
                       return (
                         <tr key={report.reportId}>
-                          <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}`, fontSize: 13, color: ds.inkW, fontWeight: 700 }}>#{report.reportId}</td>
+                          <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}`, fontSize: 13, color: ds.inkW, fontWeight: 600 }}>#{report.reportId}</td>
                           <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}` }}>{badge(statusMeta[report.status], report.status)}</td>
                           <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}`, minWidth: 340 }}>
                             <div style={{ display: "grid", gap: 6 }}>
@@ -551,7 +551,7 @@ export default function ReportManage() {
                                   maxWidth: "100%",
                                   color: ds.inkW,
                                   fontSize: 13,
-                                  fontWeight: 700,
+                                  fontWeight: 600,
                                   lineHeight: 1.45,
                                   textDecoration: "none",
                                 }}
@@ -560,14 +560,14 @@ export default function ReportManage() {
                                   <ExternalLink size={13} style={{ flexShrink: 0, color: ds.brand }} />
                                 </a>
                               ) : (
-                                <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 700, lineHeight: 1.45 }}>{targetTitle}</div>
+                                <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 600, lineHeight: 1.45 }}>{targetTitle}</div>
                               )}
                             </div>
                           </td>
                           <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}` }}>#{report.reporterUserId}</td>
                           <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}`, maxWidth: 280 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                              <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: ds.inkW, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                              <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: ds.inkW, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                                 {report.reasonLabel || report.reasonCode || "-"}
                               </div>
                               <button
@@ -581,7 +581,7 @@ export default function ReportManage() {
                           </td>
                           <td style={{ padding: 14, borderBottom: `1px solid ${ds.lineSoft}` }}>
                             <div style={{ display: "grid", gap: 4 }}>
-                              <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 700 }}>{report.totalReportCount}건</div>
+                              <div style={{ fontSize: 13, color: ds.inkW, fontWeight: 600 }}>{report.totalReportCount}건</div>
                               <div style={{ fontSize: 12, color: ds.ink3 }}>대기 {report.pendingReportCount}건</div>
                             </div>
                           </td>
@@ -624,7 +624,7 @@ export default function ReportManage() {
                                   </button>
                                 </>
                               ) : (
-                                <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 700 }}>처리 완료</span>
+                                <span style={{ fontSize: 12, color: ds.ink3, fontWeight: 600 }}>처리 완료</span>
                               )}
                             </div>
                           </td>
@@ -715,7 +715,7 @@ export default function ReportManage() {
             <div style={{ width: isCompact ? "min(900px, calc(100vw - 24px))" : "min(900px, 100%)", maxHeight: isMobile ? "92vh" : "90vh", overflow: "auto", background: ds.card, borderRadius: 22, border: `1px solid ${ds.line}`, boxShadow: ds.sh3 }}>
               <div style={{ padding: isMobile ? "18px 18px 16px" : "24px 26px 20px", borderBottom: `1px solid ${ds.line}`, display: "flex", justifyContent: "space-between", gap: 16, flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "flex-start" : "center" }}>
                 <div style={{ display: "grid", gap: 10 }}>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: ds.inkW }}>신고 #{selected.reportId}</div>
+                  <div style={{ fontSize: 18, fontWeight: 600, color: ds.inkW }}>신고 #{selected.reportId}</div>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     {badge(statusMeta[active?.status], active?.status)}
                     {badge(targetMeta[active?.targetType], active?.targetType)}
@@ -758,7 +758,7 @@ export default function ReportManage() {
                               maxWidth: "100%",
                               color: ds.inkW,
                               fontSize: 14,
-                              fontWeight: 700,
+                              fontWeight: 600,
                               textDecoration: "none",
                               flexWrap: isMobile ? "wrap" : "nowrap",
                             }}
@@ -769,7 +769,7 @@ export default function ReportManage() {
                             <ExternalLink size={14} style={{ flexShrink: 0, color: ds.brand }} />
                           </a>
                         ) : (
-                          <div style={{ fontSize: 14, color: ds.inkW, fontWeight: 700 }}>
+                          <div style={{ fontSize: 14, color: ds.inkW, fontWeight: 600 }}>
                             {active?.targetTitle || `대상 #${active?.targetId || "-"}`}
                           </div>
                         )}
@@ -789,20 +789,20 @@ export default function ReportManage() {
                         ["사유 코드", active?.reasonLabel || active?.reasonCode || "-"],
                       ].map(([label, value]) => (
                         <div key={label} style={{ display: "grid", gap: 6 }}>
-                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>{label}</div>
+                          <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>{label}</div>
                           <div style={{ fontSize: 14, color: ds.ink }}>{value || "-"}</div>
                         </div>
                       ))}
                     </div>
 
                     <div style={{ ...panel, padding: 18 }}>
-                      <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 700 }}>신고 상세 사유</div>
+                      <div style={{ fontSize: 12, color: ds.ink4, fontWeight: 600 }}>신고 상세 사유</div>
                       <div style={{ marginTop: 8, fontSize: 14, color: ds.ink, lineHeight: 1.7 }}>{active?.reasonDetail || active?.reason || "-"}</div>
                     </div>
 
                     {active?.status === "PENDING" ? (
                       <div style={{ ...panel, padding: 18, display: "grid", gap: 12 }}>
-                        <div style={{ fontSize: 13, color: ds.ink2, fontWeight: 700 }}>처리 메모</div>
+                        <div style={{ fontSize: 13, color: ds.ink2, fontWeight: 600 }}>처리 메모</div>
                         <textarea
                           value={decisionReason}
                           onChange={(event) => setDecisionReason(event.target.value)}

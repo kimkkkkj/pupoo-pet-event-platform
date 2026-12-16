@@ -53,7 +53,7 @@ function CongestionLabel({ pct }) {
         alignItems: "center",
         gap: 4,
         fontSize: 12,
-        fontWeight: 700,
+        fontWeight: 600,
         padding: "2px 9px",
         borderRadius: 99,
         background: level.bg,
@@ -130,7 +130,7 @@ export default function RealtimeData() {
                 gap: 10,
               }}
             >
-              <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+              <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
                 체험 존 현황
               </span>
               <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
@@ -178,7 +178,7 @@ export default function RealtimeData() {
                       >
                         <span
                           style={{
-                            fontSize: 12.5,
+                            fontSize: 12,
                             fontWeight: 600,
                             color: ds.ink,
                           }}
@@ -215,7 +215,7 @@ export default function RealtimeData() {
                 gap: 10,
               }}
             >
-              <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+              <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
                 부스 혼잡도
               </span>
               <span style={{ fontSize: 12, fontWeight: 600, color: ds.ink4 }}>
@@ -240,7 +240,7 @@ export default function RealtimeData() {
                     }}
                   >
                     <span
-                      style={{ fontSize: 12.5, fontWeight: 600, color: ds.ink }}
+                      style={{ fontSize: 12, fontWeight: 600, color: ds.ink }}
                     >
                       {z.zone}
                     </span>
@@ -267,7 +267,7 @@ export default function RealtimeData() {
           <div
             style={{ padding: "12px 20px", borderBottom: `1px solid ${ds.line}` }}
           >
-            <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+            <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
               콘테스트 현황
             </span>
           </div>
@@ -299,7 +299,7 @@ export default function RealtimeData() {
                   </div>
                   <div>
                     <div
-                      style={{ fontSize: 12.5, fontWeight: 700, color: ds.ink }}
+                      style={{ fontSize: 12, fontWeight: 600, color: ds.ink }}
                     >
                       {c.name}
                     </div>
@@ -309,7 +309,7 @@ export default function RealtimeData() {
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: ds.ink }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>
                     {c.votes.toLocaleString()}
                     <span
                       style={{
@@ -328,7 +328,7 @@ export default function RealtimeData() {
                       alignItems: "center",
                       gap: 4,
                       fontSize: 12,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       padding: "2px 8px",
                       borderRadius: 99,
                       background: c.live ? ds.greenSoft : ds.amberSoft,

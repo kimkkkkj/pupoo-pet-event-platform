@@ -70,7 +70,7 @@ function MiniProgress({ value, max }) {
   return (
     <div style={{ width: 150 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 600, color: ds.ink }}>{pct}%</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: ds.ink }}>{pct}%</span>
         <span style={{ fontSize: 12, color: ds.ink4 }}>
           {value}/{max}명
         </span>
@@ -102,7 +102,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13.5,
+  fontSize: 13,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -220,7 +220,7 @@ function DateFilterInline({ startDate, endDate, onStartChange, onEndChange }) {
       >
         <span
           style={{
-            fontSize: 12.5,
+            fontSize: 12,
             color: startDate ? ds.ink : ds.ink4,
             fontWeight: startDate ? 600 : 500,
             whiteSpace: "nowrap",
@@ -276,7 +276,7 @@ function DateFilterInline({ startDate, endDate, onStartChange, onEndChange }) {
       >
         <span
           style={{
-            fontSize: 12.5,
+            fontSize: 12,
             color: endDate ? ds.ink : ds.ink4,
             fontWeight: endDate ? 600 : 500,
             whiteSpace: "nowrap",
@@ -560,14 +560,14 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
           >
             {isGeneratingPoster ? (
               <div style={{ display: "grid", gap: 14, padding: 24, width: "100%", boxSizing: "border-box" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 700, color: ds.ink }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600, color: ds.ink }}>
                   <AiSparkle size={18} tone="brand" /> 포스터를 만들고 있어요
                 </div>
                 {POSTER_STEPS.map((label, i) => {
                   const done = i < aiStep;
                   const current = i === aiStep;
                   return (
-                    <div key={label} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: done || current ? ds.ink2 : ds.ink4 }}>
+                    <div key={label} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: done || current ? ds.ink2 : ds.ink4 }}>
                       <span style={{ width: 20, height: 20, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                         {done ? (
                           <Check size={16} color={ds.green} strokeWidth={3} />
@@ -581,7 +581,7 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
                     </div>
                   );
                 })}
-                <div key={aiHint} role="status" aria-live="polite" style={{ fontSize: 12.5, color: ds.ink3, animation: "aiHintIn .4s ease" }}>
+                <div key={aiHint} role="status" aria-live="polite" style={{ fontSize: 12, color: ds.ink3, animation: "aiHintIn .4s ease" }}>
                   {aiHint}
                 </div>
                 <style>{"@keyframes aiHintIn { from { opacity: 0; transform: translateY(3px); } }"}</style>
@@ -604,7 +604,7 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
                 <span className="adm-ai-badge">
                   <AiSparkle size={24} />
                 </span>
-                <div style={{ fontSize: 17, fontWeight: 700, color: ds.ink, letterSpacing: -0.3 }}>AI가 포스터를 만들어요</div>
+                <div style={{ fontSize: 17, fontWeight: 600, color: ds.ink }}>AI가 포스터를 만들어요</div>
                 <div style={{ fontSize: 13, color: ds.ink3, lineHeight: 1.6 }}>
                   아래에 분위기만 적어 주세요
                   <br />
@@ -771,7 +771,7 @@ function EventFormModal({ item, onSave, onClose, isEdit }) {
             style={{
               position: "fixed", top: 20, right: 20, width: 40, height: 40,
               borderRadius: "50%", border: "none", background: "#FFFFFF",
-              color: "#181C20", cursor: "pointer", display: "flex",
+              color: "#141415", cursor: "pointer", display: "flex",
               alignItems: "center", justifyContent: "center",
             }}
             title="닫기"
@@ -882,7 +882,7 @@ function DetailModal({ item, onClose, onEdit, onDelete }) {
             maxWidth: "100%",
             minHeight: 420,
             position: "relative",
-            background: "#0E1114",
+            background: "#0F0F10",
             borderRight: `1px solid ${ds.line}`,
           }}
         >
@@ -910,7 +910,7 @@ function DetailModal({ item, onClose, onEdit, onDelete }) {
             >
               <ImagePlus size={28} color={ds.ink4} />
               <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink3 }}>등록된 포스터가 없어요</div>
-              <div style={{ fontSize: 12.5, color: ds.ink4, lineHeight: 1.5 }}>수정하기에서 포스터를 올리거나<br />AI로 만들 수 있어요</div>
+              <div style={{ fontSize: 12, color: ds.ink4, lineHeight: 1.5 }}>수정하기에서 포스터를 올리거나<br />AI로 만들 수 있어요</div>
             </div>
           )}
         </div>
@@ -919,13 +919,13 @@ function DetailModal({ item, onClose, onEdit, onDelete }) {
         <div style={{ flex: "1 1 360px", minWidth: 0, display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "16px 16px 0 24px" }}>
             <StatusBadge status={item.status} />
-            <span style={{ fontSize: 12.5, color: ds.ink4, fontFamily: "monospace" }}>{item.id}</span>
+            <span style={{ fontSize: 12, color: ds.ink4, fontFamily: "monospace" }}>{item.id}</span>
             <span style={{ flex: 1 }} />
             <IconButton icon={X} label="닫기" onClick={onClose} />
           </div>
 
           <div style={{ flex: 1, padding: "10px 24px 8px", overflowY: "auto" }}>
-            <h3 style={{ margin: "0 0 16px", fontSize: 21, fontWeight: 700, color: ds.ink, lineHeight: 1.35, wordBreak: "keep-all" }}>
+            <h3 style={{ margin: "0 0 16px", fontSize: 21, fontWeight: 600, color: ds.ink, lineHeight: 1.35, wordBreak: "keep-all" }}>
               {item.name}
             </h3>
             <InfoList
@@ -939,7 +939,7 @@ function DetailModal({ item, onClose, onEdit, onDelete }) {
                       <div>
                         {item.participants} / {capacity}명 <span style={{ color: ds.ink3 }}>({pct}%)</span>
                       </div>
-                      <div style={{ marginTop: 8, height: 6, borderRadius: 3, background: "#2A3038", overflow: "hidden" }}>
+                      <div style={{ marginTop: 8, height: 6, borderRadius: 3, background: "#2B2B2E", overflow: "hidden" }}>
                         <div style={{ width: `${Math.min(pct, 100)}%`, height: "100%", background: ds.brand }} />
                       </div>
                     </div>
@@ -1071,7 +1071,7 @@ function ActionMenu({ onEdit, onDelete, onDetail }) {
                 padding: "9px 14px",
                 border: "none",
                 background: "none",
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: 600,
                 color: a.color,
                 cursor: "pointer",
@@ -1545,12 +1545,12 @@ export default function EventManage({ subTab = "all" }) {
             >
               {/* 좌: 제목 + 건수 + 날짜필터 */}
               <div style={{ display: "flex", alignItems: isMobile ? "stretch" : "center", flexDirection: isMobile ? "column" : "row", gap: 10, flexWrap: "wrap", minWidth: 0, width: isMobile ? "100%" : "auto" }}>
-                <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+                <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
                   행사 목록
                 </span>
                 <span
                   style={{
-                    fontSize: 12.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: ds.ink4,
                     background: ds.lineSoft,
@@ -1657,7 +1657,7 @@ export default function EventManage({ subTab = "all" }) {
                             )}
                             <div style={{ minWidth: 0, flex: 1 }}>
                               <div style={{ minWidth: 0, flex: 1 }}>
-                                <div style={{ fontSize: 15, fontWeight: 700, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                                <div style={{ fontSize: 15, fontWeight: 600, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                   {r.name}
                                 </div>
                                 <div style={{ fontSize: 12, color: ds.ink4, fontFamily: "monospace", marginTop: 3 }}>
@@ -1666,7 +1666,7 @@ export default function EventManage({ subTab = "all" }) {
                               </div>
                             </div>
                           </div>
-                          <div style={{ display: "grid", gap: 6, fontSize: 12.5, color: ds.ink3 }}>
+                          <div style={{ display: "grid", gap: 6, fontSize: 12, color: ds.ink3 }}>
                             <div style={{ whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>{r.date}</div>
                             <div style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                               <MapPin size={12} color={ds.ink4} /> {r.location}
@@ -1675,7 +1675,7 @@ export default function EventManage({ subTab = "all" }) {
                           <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8 }}>
                             <div style={{ padding: "10px 12px", borderRadius: 10, background: ds.card, border: `1px solid ${ds.lineSoft}` }}>
                               <div style={{ fontSize: 12, color: ds.ink4, marginBottom: 3 }}>참가자</div>
-                              <div style={{ fontSize: 15, fontWeight: 700, color: ds.ink }}>{participants.toLocaleString()}</div>
+                              <div style={{ fontSize: 15, fontWeight: 600, color: ds.ink }}>{participants.toLocaleString()}</div>
                             </div>
                             <div style={{ display: "none", padding: "10px 12px", borderRadius: 10, background: ds.card, border: `1px solid ${ds.lineSoft}` }}>
                               <div style={{ fontSize: 12, color: ds.ink4, marginBottom: 3 }}>수용률</div>
@@ -1701,7 +1701,7 @@ export default function EventManage({ subTab = "all" }) {
                             }}
                           >
                             <MiniProgress value={participants} max={capacity} />
-                            <div style={{ fontSize: 16, fontWeight: 700, color: ds.ink, lineHeight: 1 }}>
+                            <div style={{ fontSize: 16, fontWeight: 600, color: ds.ink, lineHeight: 1 }}>
                               {participationPct}%
                             </div>
                             <div style={{ fontSize: 12, color: ds.ink4, lineHeight: 1.2, textAlign: "center", wordBreak: "keep-all" }}>
@@ -1731,7 +1731,7 @@ export default function EventManage({ subTab = "all" }) {
                               background: action.bg,
                               color: action.color,
                               fontSize: 12,
-                              fontWeight: 700,
+                              fontWeight: 600,
                               cursor: "pointer",
                               fontFamily: ds.ff,
                             }}
@@ -1783,13 +1783,13 @@ export default function EventManage({ subTab = "all" }) {
                         borderTop: `1px solid ${ds.line}`,
                         cursor: "pointer",
                         transition: "background .1s",
-                        background: isChecked ? ds.brandSoft : "transparent",
+                        background: isChecked ? ds.raised : "transparent",
                       }}
                       onMouseEnter={(e) =>
-                        (e.currentTarget.style.background = isChecked ? ds.brandSoft : ds.cardHover)
+                        (e.currentTarget.style.background = isChecked ? ds.raised : ds.cardHover)
                       }
                       onMouseLeave={(e) =>
-                        (e.currentTarget.style.background = isChecked ? ds.brandSoft : "transparent")
+                        (e.currentTarget.style.background = isChecked ? ds.raised : "transparent")
                       }
                     >
                       <td style={{ width: 44, padding: "14px 16px" }}>
@@ -1807,13 +1807,13 @@ export default function EventManage({ subTab = "all" }) {
                         </div>
                         <div style={{ fontSize: 12, color: ds.ink4, marginTop: 2 }}>{r.id}</div>
                       </td>
-                      <td style={{ padding: "14px 16px", fontSize: 13.5, color: ds.ink2, whiteSpace: "nowrap" }}>
+                      <td style={{ padding: "14px 16px", fontSize: 13, color: ds.ink2, whiteSpace: "nowrap" }}>
                         {r.date}
                       </td>
                       <td style={{ padding: "14px 16px" }}>
                         <span
                           title={r.location}
-                          style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13.5, color: ds.ink2, minWidth: 0 }}
+                          style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: ds.ink2, minWidth: 0 }}
                         >
                           <MapPin size={14} color={ds.ink4} style={{ flexShrink: 0 }} />
                           <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.location}</span>

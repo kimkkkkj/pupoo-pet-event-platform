@@ -39,7 +39,7 @@ const inputStyle = {
   padding: "10px 14px",
   borderRadius: 9,
   border: `1.5px solid ${ds.line}`,
-  fontSize: 13.5,
+  fontSize: 13,
   fontFamily: ds.ff,
   color: ds.ink,
   outline: "none",
@@ -94,7 +94,7 @@ function SpeakerAvatar({ speaker, size = 32 }) {
     return <img src={url} alt="" data-no-fallback="1" onError={() => setBroken(true)} style={{ ...box, objectFit: "cover", border: `1px solid ${ds.line}` }} />;
   }
   return (
-    <span style={{ ...box, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#2A3038", color: ds.ink2, fontSize: 13, fontWeight: 600 }}>
+    <span style={{ ...box, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#2B2B2E", color: ds.ink2, fontSize: 13, fontWeight: 600 }}>
       {(speaker?.speakerName || "?").slice(0, 1)}
     </span>
   );
@@ -259,7 +259,7 @@ function SessionFormModal({ item, onSave, onClose, isEdit, eventName }) {
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: ds.ink }}>
             <Mic size={15} color={ds.ink3} /> 연사
           </span>
-          <span style={{ fontSize: 12.5, color: ds.ink4 }}>세션마다 연사 한 명을 연결할 수 있어요</span>
+          <span style={{ fontSize: 12, color: ds.ink4 }}>세션마다 연사 한 명을 연결할 수 있어요</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, padding: 16, borderRadius: 12, background: ds.card, border: `1px solid ${ds.line}` }}>
           <button
@@ -273,7 +273,7 @@ function SessionFormModal({ item, onSave, onClose, isEdit, eventName }) {
               flexShrink: 0,
               borderRadius: "50%",
               overflow: "hidden",
-              border: speaker.preview ? `1px solid ${ds.line}` : "1px dashed #3A424C",
+              border: speaker.preview ? `1px solid ${ds.line}` : "1px dashed #3A3A3E",
               background: ds.bg,
               cursor: "pointer",
               padding: 0,
@@ -285,7 +285,7 @@ function SessionFormModal({ item, onSave, onClose, isEdit, eventName }) {
             {speaker.preview ? (
               <img src={speaker.preview} alt="연사 사진" data-no-fallback="1" onError={() => setSpeaker((p) => ({ ...p, preview: null }))} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             ) : (
-              <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, color: ds.ink4, fontSize: 11.5 }}>
+              <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, color: ds.ink4, fontSize: 12 }}>
                 <Camera size={18} />
                 사진
               </span>
@@ -658,7 +658,7 @@ const handleDeleteAll = async () => {
               <h3
                 style={{
                   fontSize: 17,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: ds.ink,
                   margin: 0,
                 }}
@@ -721,12 +721,12 @@ const handleDeleteAll = async () => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", minWidth: 0 }}>
-                <span style={{ fontSize: 14, fontWeight: 700, color: ds.ink }}>
+                <span style={{ fontSize: 14, fontWeight: 600, color: ds.ink }}>
                   세션/강연 목록
                 </span>
                 <span
                   style={{
-                    fontSize: 12.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: ds.ink4,
                     background: ds.lineSoft,
@@ -739,8 +739,8 @@ const handleDeleteAll = async () => {
                 {hasSelected && (
                   <span
                     style={{
-                      fontSize: 12.5,
-                      fontWeight: 700,
+                      fontSize: 12,
+                      fontWeight: 600,
                       color: ds.brand,
                       background: `${ds.brand}0C`,
                       padding: "4px 10px",
@@ -805,8 +805,8 @@ const handleDeleteAll = async () => {
                     border: "none",
                     background: ds.brand,
                     color: "#fff",
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     cursor: "pointer",
                     fontFamily: ds.ff,
                     width: isMobile ? "100%" : "auto",
@@ -862,7 +862,7 @@ const handleDeleteAll = async () => {
                                 />
                               )}
                               <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: 14, fontWeight: 700, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
+                                <div style={{ fontSize: 14, fontWeight: 600, color: ds.ink, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word" }}>
                                   {r.name}
                                 </div>
                                 <div style={{ fontSize: 12, color: ds.ink4, fontFamily: "monospace", marginTop: 2 }}>
@@ -875,7 +875,7 @@ const handleDeleteAll = async () => {
                                 {st.l}
                               </Pill>
                             </div>
-                            <div style={{ marginTop: 10, fontSize: 12.5, color: ds.ink3 }}>
+                            <div style={{ marginTop: 10, fontSize: 12, color: ds.ink3 }}>
                               참가 인원 {r.enrolled || 0}명
                             </div>
                           </div>
@@ -903,7 +903,7 @@ const handleDeleteAll = async () => {
                                 background: action.bg,
                                 color: action.color,
                                 fontSize: 12,
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 cursor: "pointer",
                                 fontFamily: ds.ff,
                               }}
@@ -945,7 +945,7 @@ const handleDeleteAll = async () => {
               <tbody>
                 {loadingItems ? (
                   <tr>
-                    <td colSpan={SESSION_COLS.length + 1} style={{ padding: "60px 0", textAlign: "center", fontSize: 13.5, color: ds.ink3 }}>
+                    <td colSpan={SESSION_COLS.length + 1} style={{ padding: "60px 0", textAlign: "center", fontSize: 13, color: ds.ink3 }}>
                       세션 정보를 불러오는 중...
                     </td>
                   </tr>
@@ -977,11 +977,11 @@ const handleDeleteAll = async () => {
                           <div title={r.name} style={{ fontSize: 14, fontWeight: 600, color: ds.ink, ...ELLIPSIS }}>{r.name}</div>
                           <div style={{ marginTop: 2, fontSize: 12, color: ds.ink4 }}>{r.id}</div>
                         </td>
-                        <td style={{ padding: "14px 16px", fontSize: 13.5, color: ds.ink2 }}>
+                        <td style={{ padding: "14px 16px", fontSize: 13, color: ds.ink2 }}>
                           {r.startAt ? (
                             <>
                               <div style={{ whiteSpace: "nowrap" }}>{fmtDay(r.startAt)}</div>
-                              <div style={{ marginTop: 2, fontSize: 12.5, color: ds.ink4, whiteSpace: "nowrap" }}>
+                              <div style={{ marginTop: 2, fontSize: 12, color: ds.ink4, whiteSpace: "nowrap" }}>
                                 {fmtTime(r.startAt)} – {fmtTime(r.endAt)}
                               </div>
                             </>
@@ -996,12 +996,12 @@ const handleDeleteAll = async () => {
                               <div style={{ minWidth: 0 }}>
                                 <div style={{ fontSize: 14, color: ds.ink, ...ELLIPSIS }}>{r.speaker.speakerName}</div>
                                 {r.speaker.speakerBio ? (
-                                  <div title={r.speaker.speakerBio} style={{ marginTop: 2, fontSize: 12.5, color: ds.ink4, ...ELLIPSIS }}>{r.speaker.speakerBio}</div>
+                                  <div title={r.speaker.speakerBio} style={{ marginTop: 2, fontSize: 12, color: ds.ink4, ...ELLIPSIS }}>{r.speaker.speakerBio}</div>
                                 ) : null}
                               </div>
                             </div>
                           ) : (
-                            <span style={{ fontSize: 13.5, color: ds.ink4 }}>연사 미정</span>
+                            <span style={{ fontSize: 13, color: ds.ink4 }}>연사 미정</span>
                           )}
                         </td>
                         <td style={{ padding: "14px 16px", fontSize: 14, color: ds.ink, textAlign: "right", whiteSpace: "nowrap" }}>
